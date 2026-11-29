@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Waktu Solat">
-  <title>Paparan Meja - Jam &amp; Waktu Solat Kuwana</title>
+  <title>Paparan Meja - Jam &amp; Waktu Solat</title>
   <style>
     /* Reset asas serasi iOS 12 Safari tanpa CSS Variables */
     * {
@@ -50,7 +50,7 @@
       opacity: 1;
     }
 
-    /* Gradien gelap berlapis untuk menaikkan kontras teks di atas foto masjid */
+    /* Gradien gelap berlapis untuk menaikkan kontras teks di atas foto latar belakang */
     .bg-overlay {
       position: fixed;
       top: 0;
@@ -292,7 +292,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* Panel Kanan: Jadual Weather Forecast (今日・明日) + Solat Seterusnya */
+    /* Panel Kanan: Jadual Weather Forecast (Kekal Bahasa Jepun) + Solat Seterusnya */
     .side-widgets {
       display: -webkit-box;
       display: -webkit-flex;
@@ -736,6 +736,41 @@
       flex-direction: column;
     }
 
+    .lang-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .lang-btn {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      background-color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    .lang-btn:last-child {
+      margin-right: 0;
+    }
+
+    .lang-btn.active-mode {
+      background-color: #059669;
+      border-color: #34d399;
+    }
+
     .modal-btn {
       background-color: #334155;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -752,6 +787,13 @@
     .modal-btn.active-mode {
       background-color: #059669;
       border-color: #34d399;
+    }
+
+    .album-status-note {
+      font-size: 12px;
+      color: #a7f3d0;
+      margin-top: -2px;
+      margin-bottom: 8px;
     }
 
     .loc-form-box {
@@ -858,10 +900,13 @@
   </style>
 </head>
 <body>
-  <!-- Dua Lapisan Slideshow Gambar Masjid Dunia -->
+  <!-- Dua Lapisan Slideshow Gambar Latar Belakang -->
   <div id="bgLayer1" class="bg-layer active"></div>
   <div id="bgLayer2" class="bg-layer"></div>
   <div class="bg-overlay"></div>
+
+  <!-- Input Tersembunyi untuk Pilih Gambar dari Album Photos iPad -->
+  <input type="file" id="ipadAlbumInput" accept="image/*" multiple style="display:none;">
 
   <!-- Elemen Audio Azan Gaya Makkah -->
   <audio id="azanAudio" preload="auto"></audio>
@@ -870,7 +915,7 @@
   <div class="main-container">
     <div>
       <div class="top-bar">
-        <div class="location-badge" id="locationLabel">Kuwana, Mie &bull; Jepun</div>
+        <div class="location-badge" id="locationLabel">Kuwana, Mie, Japan</div>
         <div class="status-group">
           <span class="status-text" id="apiStatus">Menyemak waktu solat...</span>
           <button type="button" class="pill-btn" id="unlockAudioBtn">Aktifkan Azan</button>
@@ -900,7 +945,7 @@
       </div>
 
       <div class="side-widgets">
-        <!-- Jadual Weather Forecast (今日・明日) Gaya Rujukan -->
+        <!-- Jadual Weather Forecast (Kekal Bahasa Jepun) -->
         <div class="weather-table-card" id="weatherBox">
           <div class="w-table-top">
             <span class="w-table-heading" id="weatherTitleJp">天気予報（今日・明日）</span>
@@ -965,7 +1010,7 @@
         <!-- Kad Kiraan Detik Solat Seterusnya -->
         <div class="next-prayer-box">
           <div class="next-left">
-            <div class="next-label">Solat Seterusnya</div>
+            <div class="next-label" id="nextPrayerLabel">Solat Seterusnya</div>
             <div class="next-name" id="nextPrayerName">--</div>
           </div>
           <div class="next-countdown" id="nextPrayerCountdown">--:--:--</div>
@@ -975,34 +1020,34 @@
 
     <div class="prayer-grid">
       <div class="prayer-card" id="card-Fajr">
-        <div class="prayer-name">Subuh</div>
+        <div class="prayer-name" id="name-Fajr">Subuh</div>
         <div class="prayer-time" id="time-Fajr">--:--</div>
-        <div class="prayer-badge">Seterusnya</div>
+        <div class="prayer-badge" id="badge-Fajr">Seterusnya</div>
       </div>
       <div class="prayer-card" id="card-Sunrise">
-        <div class="prayer-name">Syuruk</div>
+        <div class="prayer-name" id="name-Sunrise">Syuruk</div>
         <div class="prayer-time" id="time-Sunrise">--:--</div>
-        <div class="prayer-badge">Seterusnya</div>
+        <div class="prayer-badge" id="badge-Sunrise">Seterusnya</div>
       </div>
       <div class="prayer-card" id="card-Dhuhr">
-        <div class="prayer-name">Zohor</div>
+        <div class="prayer-name" id="name-Dhuhr">Zohor</div>
         <div class="prayer-time" id="time-Dhuhr">--:--</div>
-        <div class="prayer-badge">Seterusnya</div>
+        <div class="prayer-badge" id="badge-Dhuhr">Seterusnya</div>
       </div>
       <div class="prayer-card" id="card-Asr">
-        <div class="prayer-name">Asar</div>
+        <div class="prayer-name" id="name-Asr">Asar</div>
         <div class="prayer-time" id="time-Asr">--:--</div>
-        <div class="prayer-badge">Seterusnya</div>
+        <div class="prayer-badge" id="badge-Asr">Seterusnya</div>
       </div>
       <div class="prayer-card" id="card-Maghrib">
-        <div class="prayer-name">Maghrib</div>
+        <div class="prayer-name" id="name-Maghrib">Maghrib</div>
         <div class="prayer-time" id="time-Maghrib">--:--</div>
-        <div class="prayer-badge">Seterusnya</div>
+        <div class="prayer-badge" id="badge-Maghrib">Seterusnya</div>
       </div>
       <div class="prayer-card" id="card-Isha">
-        <div class="prayer-name">Isyak</div>
+        <div class="prayer-name" id="name-Isha">Isyak</div>
         <div class="prayer-time" id="time-Isha">--:--</div>
-        <div class="prayer-badge">Seterusnya</div>
+        <div class="prayer-badge" id="badge-Isha">Seterusnya</div>
       </div>
     </div>
   </div>
@@ -1013,12 +1058,19 @@
   <!-- Modal Tetapan -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-box">
-      <div class="modal-title">Tetapan Paparan &amp; Azan iPad</div>
-      <div class="modal-desc">
-        Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b>. Lokasi yang dipilih akan terus digunakan untuk <b>Waktu Solat</b> dan <b>Weather Forecast</b>.
+      <div class="modal-title" id="modalTitle">Tetapan Paparan &amp; Azan iPad</div>
+      <div class="modal-desc" id="modalDesc">
+        Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b>. Lokasi yang dipilih akan digunakan untuk <b>Waktu Solat</b> dan <b>Weather Forecast</b>.
       </div>
 
-      <div class="modal-section-label">Kemas Kini Lokasi</div>
+      <div class="modal-section-label" id="secLangLabel">Bahasa / Language / 言語</div>
+      <div class="lang-row">
+        <button type="button" class="lang-btn" id="btnLangMs">Bahasa Melayu</button>
+        <button type="button" class="lang-btn" id="btnLangEn">English</button>
+        <button type="button" class="lang-btn" id="btnLangJa">日本語</button>
+      </div>
+
+      <div class="modal-section-label" id="secLocLabel">Kemas Kini Lokasi</div>
       <div class="loc-form-box">
         <div class="loc-search-row">
           <input type="text" class="loc-search-input" id="inputLocSearch" placeholder="Taip nama lokasi (cth: kuwana, nagoya, tokyo)...">
@@ -1028,20 +1080,21 @@
         <div class="search-results-list" id="locSearchResults" style="display:none;"></div>
       </div>
 
-      <div class="modal-section-label">Azan Gaya Makkah</div>
+      <div class="modal-section-label" id="secBgLabel">Pilihan Gambar Background</div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" id="btnBgMosqueOnline">Gambar Masjid Dunia (Online)</button>
+        <button type="button" class="modal-btn" id="btnBgIpadAlbum">Gambar dari Album Photos iPad</button>
+        <div class="album-status-note" id="albumPhotoCountNote">Tiada gambar album dipilih lagi (menggunakan gambar masjid dunia).</div>
+      </div>
+
+      <div class="modal-section-label" id="secAzanLabel">Azan Gaya Makkah</div>
       <div class="modal-actions">
         <button type="button" class="modal-btn" id="btnAzanEnabled">Azan Penuh Makkah: Aktif</button>
         <button type="button" class="modal-btn" id="btnAzanDisabled">Azan Penuh Makkah: Senyap (Banner Sahaja)</button>
         <button type="button" class="modal-btn" id="btnTestAzan">Uji Main Azan Makkah Sekarang</button>
       </div>
 
-      <div class="modal-section-label">Sumber Gambar Masjid Dunia</div>
-      <div class="modal-actions">
-        <button type="button" class="modal-btn" id="btnMosqueOnline">Gambar Masjid Dunia (Online)</button>
-        <button type="button" class="modal-btn" id="btnMosqueLocal">Gambar Masjid Tempatan (masjid1.jpg - masjid5.jpg)</button>
-      </div>
-
-      <div class="modal-section-label">Mod Kecerahan</div>
+      <div class="modal-section-label" id="secDimLabel">Mod Kecerahan</div>
       <div class="modal-actions">
         <button type="button" class="modal-btn" id="btnDimNormal">Normal (Siang / Penuh)</button>
         <button type="button" class="modal-btn" id="btnDimAuto">Auto Malam (Malap selepas Isyak hingga Subuh)</button>
@@ -1059,7 +1112,7 @@
        KONFIGURASI UTAMA (ES5 TULEN - SERASI iOS 12 SAFARI)
        ===================================================================== */
     var DEFAULT_CONFIG = {
-      cityName: 'Kuwana, Mie \u2022 Jepun',
+      cityName: 'Kuwana, Mie, Japan',
       latitude: 35.0622,
       longitude: 136.6836,
       method: 3, // Muslim World League
@@ -1085,14 +1138,6 @@
       'https://images.unsplash.com/photo-1564769625905-52e9360835c9?auto=format&fit=crop&w=1024&q=80',
       'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1024&q=80',
       'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1024&q=80'
-    ];
-
-    var MOSQUE_LOCAL_IMAGES = [
-      'masjid1.jpg',
-      'masjid2.jpg',
-      'masjid3.jpg',
-      'masjid4.jpg',
-      'masjid5.jpg'
     ];
 
     var FALLBACK_TIMINGS = {
@@ -1124,36 +1169,239 @@
       sourceLabel: '9時〜15時 風速重視'
     };
 
+    var I18N = {
+      ms: {
+        htmlLang: 'ms',
+        unlockBtn: 'Aktifkan Azan',
+        audioReadyBtn: 'Azan Sedia',
+        audioOffBtn: 'Azan Mati',
+        settingsBtn: 'Tetapan',
+        playAzanBtn: 'Main Azan',
+        stopAzanBtn: 'Henti',
+        nextPrayerLabel: 'Solat Seterusnya',
+        badgeNext: 'Seterusnya',
+        badgeActive: 'Tengah Aktif',
+        checkingApi: 'Menyemak waktu solat...',
+        updatingApi: 'Mengemas kini...',
+        updatedAt: 'Dikemas kini ',
+        fallbackOffline: 'Mod sandaran (tiada sambungan)',
+        fallbackTimeout: 'Tamat masa (mod sandaran)',
+        hijriUnavailable: 'Tarikh Hijrah tidak tersedia',
+        hijriSuffix: ' H',
+        azanEnteredPrefix: 'Telah Masuk Waktu ',
+        azanTestPrefix: 'Uji Azan Penuh Makkah (',
+        azanSub: 'Azan penuh gaya Makkah',
+        azanMutedNote: 'Mod senyap aktif (tukar dalam Tetapan untuk mainkan audio azan)',
+        azanBlockedNote: 'Ketik "Main Azan" atau "Aktifkan Azan" jika audio disekat pelayar',
+        modalTitle: 'Tetapan Paparan & Azan iPad',
+        modalDesc: 'Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b>. Lokasi yang dipilih akan digunakan untuk <b>Waktu Solat</b> dan <b>Weather Forecast</b>.',
+        secLang: 'Bahasa / Language / 言語',
+        secLoc: 'Kemas Kini Lokasi',
+        locPlaceholder: 'Taip nama lokasi (cth: kuwana, nagoya, tokyo)...',
+        currentLocBtn: 'Lokasi Semasa',
+        locHintDefault: 'Taip sekurang-kurangnya 2 huruf untuk lihat pilihan lokasi, atau tekan "Lokasi Semasa".',
+        locHintActivePrefix: 'Lokasi aktif: ',
+        locHintSearching: 'Mencari lokasi "',
+        locHintNoResult: 'Tiada lokasi ditemui. Cuba taip nama bandar atau kawasan lain.',
+        locHintPick: 'Ketik pilihan lokasi di bawah untuk kemas kini waktu solat & cuaca:',
+        locHintDetecting: 'Mengesan lokasi semasa...',
+        locHintGeoUnsupported: 'Pelayar ini tidak menyokong Lokasi Semasa.',
+        locHintGeoFailed: 'Gagal mengesan lokasi semasa. Pastikan kebenaran lokasi dibenarkan atau taip nama lokasi.',
+        secBg: 'Pilihan Gambar Background',
+        bgMosqueOnline: 'Gambar Masjid Dunia (Online)',
+        bgIpadAlbum: 'Gambar dari Album Photos iPad',
+        albumCountNone: 'Tiada gambar album dipilih lagi (menggunakan gambar masjid dunia).',
+        albumCountPrefix: 'Gambar album dipilih: ',
+        albumCountSuffix: ' keping',
+        secAzan: 'Azan Gaya Makkah',
+        azanOn: 'Azan Penuh Makkah: Aktif',
+        azanOff: 'Azan Penuh Makkah: Senyap (Banner Sahaja)',
+        testAzan: 'Uji Main Azan Makkah Sekarang',
+        secDim: 'Mod Kecerahan',
+        dimNormal: 'Normal (Siang / Penuh)',
+        dimAuto: 'Auto Malam (Malap selepas Isyak hingga Subuh)',
+        dimManual: 'Malap Sentiasa',
+        closeBtn: 'Tutup',
+        prayers: {
+          Fajr: 'Subuh',
+          Sunrise: 'Syuruk',
+          Dhuhr: 'Zohor',
+          Asr: 'Asar',
+          Maghrib: 'Maghrib',
+          Isha: 'Isyak'
+        },
+        days: ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'],
+        months: [
+          'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+          'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+        ],
+        hijriMonths: [
+          'Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir',
+          'Jamadilawal', 'Jamadilakhir', 'Rejab', 'Syaaban',
+          'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijah'
+        ]
+      },
+      en: {
+        htmlLang: 'en',
+        unlockBtn: 'Enable Azan',
+        audioReadyBtn: 'Azan Ready',
+        audioOffBtn: 'Azan Off',
+        settingsBtn: 'Settings',
+        playAzanBtn: 'Play Azan',
+        stopAzanBtn: 'Stop',
+        nextPrayerLabel: 'Next Prayer',
+        badgeNext: 'Upcoming',
+        badgeActive: 'Active Now',
+        checkingApi: 'Checking prayer times...',
+        updatingApi: 'Updating...',
+        updatedAt: 'Updated ',
+        fallbackOffline: 'Fallback mode (no connection)',
+        fallbackTimeout: 'Timed out (fallback mode)',
+        hijriUnavailable: 'Hijri date unavailable',
+        hijriSuffix: ' AH',
+        azanEnteredPrefix: 'Prayer Time Entered: ',
+        azanTestPrefix: 'Test Full Makkah Azan (',
+        azanSub: 'Full Makkah style Azan',
+        azanMutedNote: 'Silent mode active (change in Settings to play Azan audio)',
+        azanBlockedNote: 'Tap "Play Azan" or "Enable Azan" if browser blocks autoplay',
+        modalTitle: 'iPad Display & Azan Settings',
+        modalDesc: 'Makkah Azan triggers at <b>Fajr, Dhuhr, Asr, Maghrib, and Isha</b>. Selected location is used for both <b>Prayer Times</b> and <b>Weather Forecast</b>.',
+        secLang: 'Bahasa / Language / 言語',
+        secLoc: 'Update Location',
+        locPlaceholder: 'Type location name (e.g. kuwana, nagoya, tokyo)...',
+        currentLocBtn: 'Current Location',
+        locHintDefault: 'Type at least 2 letters to see location options, or tap "Current Location".',
+        locHintActivePrefix: 'Active location: ',
+        locHintSearching: 'Searching location "',
+        locHintNoResult: 'No matching location found. Try another city or area name.',
+        locHintPick: 'Tap a location below to update prayer times & weather:',
+        locHintDetecting: 'Detecting current location...',
+        locHintGeoUnsupported: 'This browser does not support Current Location.',
+        locHintGeoFailed: 'Unable to detect current location. Check location permission or type a location.',
+        secBg: 'Background Image Source',
+        bgMosqueOnline: 'World Mosques (Online)',
+        bgIpadAlbum: 'Photos from iPad Album',
+        albumCountNone: 'No album photos selected yet (using world mosques).',
+        albumCountPrefix: 'Selected album photos: ',
+        albumCountSuffix: ' photo(s)',
+        secAzan: 'Makkah Style Azan',
+        azanOn: 'Full Makkah Azan: Enabled',
+        azanOff: 'Full Makkah Azan: Silent (Banner Only)',
+        testAzan: 'Test Play Makkah Azan Now',
+        secDim: 'Brightness Mode',
+        dimNormal: 'Normal (Full Brightness)',
+        dimAuto: 'Auto Night (Dim from Isha until Fajr)',
+        dimManual: 'Always Dim',
+        closeBtn: 'Close',
+        prayers: {
+          Fajr: 'Fajr',
+          Sunrise: 'Sunrise',
+          Dhuhr: 'Dhuhr',
+          Asr: 'Asr',
+          Maghrib: 'Maghrib',
+          Isha: 'Isha'
+        },
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        months: [
+          'January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'
+        ],
+        hijriMonths: [
+          'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
+          'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaban',
+          'Ramadan', 'Shawwal', 'Dhu al-Qidah', 'Dhu al-Hijjah'
+        ]
+      },
+      ja: {
+        htmlLang: 'ja',
+        unlockBtn: 'アザーン有効化',
+        audioReadyBtn: 'アザーン準備完了',
+        audioOffBtn: 'アザーン停止中',
+        settingsBtn: '設定',
+        playAzanBtn: '再生',
+        stopAzanBtn: '停止',
+        nextPrayerLabel: '次の礼拝時間',
+        badgeNext: '次',
+        badgeActive: '現在',
+        checkingApi: '礼拝時間を確認中...',
+        updatingApi: '更新中...',
+        updatedAt: '更新 ',
+        fallbackOffline: 'オフライン代替表示',
+        fallbackTimeout: '通信タイムアウト代替表示',
+        hijriUnavailable: 'ヒジュラ暦は利用できません',
+        hijriSuffix: '年（ヒジュラ）',
+        azanEnteredPrefix: '礼拝時刻になりました：',
+        azanTestPrefix: 'マッカ式アザーンテスト（',
+        azanSub: 'マッカ式フル・アザーン',
+        azanMutedNote: 'サイレントモード中（音声再生は設定から変更）',
+        azanBlockedNote: '自動再生が制限された場合は「再生」または「アザーン有効化」を押してください',
+        modalTitle: 'iPad 表示・アザーン設定',
+        modalDesc: '<b>ファジュル・ズフル・アスル・マグリブ・イシャー</b>の時刻にアザーンが鳴ります。選択した場所は<b>礼拝時間</b>と<b>天気予報</b>の両方に反映されます。',
+        secLang: '言語 / Language / Bahasa',
+        secLoc: '場所を更新',
+        locPlaceholder: '場所を入力（例：kuwana, nagoya, tokyo）...',
+        currentLocBtn: '現在地',
+        locHintDefault: '2文字以上入力すると候補が表示されます。「現在地」も使えます。',
+        locHintActivePrefix: '現在の設定場所：',
+        locHintSearching: '検索中："',
+        locHintNoResult: '候補が見つかりませんでした。別の地名をお試しください。',
+        locHintPick: '候補をタップすると礼拝時間と天気予報を更新します：',
+        locHintDetecting: '現在地を取得中...',
+        locHintGeoUnsupported: 'このブラウザは現在地取得に対応していません。',
+        locHintGeoFailed: '現在地を取得できませんでした。位置情報の許可を確認するか地名を入力してください。',
+        secBg: '背景画像の選択',
+        bgMosqueOnline: '世界のモスク（オンライン）',
+        bgIpadAlbum: 'iPad 写真アルバムから選択',
+        albumCountNone: 'アルバム画像は未選択です（世界のモスクを表示中）。',
+        albumCountPrefix: '選択中のアルバム画像：',
+        albumCountSuffix: '枚',
+        secAzan: 'マッカ式アザーン',
+        azanOn: 'フル・アザーン：オン',
+        azanOff: 'フル・アザーン：サイレント（通知のみ）',
+        testAzan: 'アザーンを今すぐテスト再生',
+        secDim: '明るさモード',
+        dimNormal: '通常（標準の明るさ）',
+        dimAuto: '自動ナイト（イシャー〜ファジュルまで減光）',
+        dimManual: '常時減光',
+        closeBtn: '閉じる',
+        prayers: {
+          Fajr: 'ファジュル',
+          Sunrise: '日の出',
+          Dhuhr: 'ズフル',
+          Asr: 'アスル',
+          Maghrib: 'マグリブ',
+          Isha: 'イシャー'
+        },
+        days: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+        months: [
+          '1月', '2月', '3月', '4月', '5月', '6月',
+          '7月', '8月', '9月', '10月', '11月', '12月'
+        ],
+        hijriMonths: [
+          'ムハッラム', 'サファル', 'ラビー・ウル・アウワル', 'ラビー・ウッ・サーニー',
+          'ジュマーダ・ル・ウーラー', 'ジュマーダ・ル・アーヒラ', 'ラジャブ', 'シャアバーン',
+          'ラマダーン', 'シャウワール', 'ズル・カアダ', 'ズル・ヒッジャ'
+        ]
+      }
+    };
+
     var PRAYER_KEYS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     var AZAN_PRAYER_KEYS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    var PRAYER_NAMES_MY = {
-      Fajr: 'Subuh',
-      Sunrise: 'Syuruk',
-      Dhuhr: 'Zohor',
-      Asr: 'Asar',
-      Maghrib: 'Maghrib',
-      Isha: 'Isyak'
-    };
-    var HARI_MY = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
     var HARI_JP_SHORT = ['日', '月', '火', '水', '木', '金', '土'];
-    var BULAN_MY = [
-      'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
-      'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
-    ];
-    var BULAN_HIJRAH_MY = [
-      'Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir',
-      'Jamadilawal', 'Jamadilakhir', 'Rejab', 'Syaaban',
-      'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijah'
-    ];
 
+    var currentLang = 'ms';
     var currentTimings = FALLBACK_TIMINGS;
     var weatherDataJp = {
       today: { cond: '晴れ', high: 12, low: 7, rainMm: 0, windDir: '北北東', windSpd: 2 },
       tomorrow: { cond: '晴れ', high: 14, low: 3, rainMm: 0, windDir: '北北東', windSpd: 2 },
       sourceLabel: '9時〜15時 風速重視'
     };
+    var lastHijriObj = null;
+    var lastStatusKind = 'checking';
+    var lastUpdatedTimeStr = '';
     var lastFetchedDateKey = '';
-    var photoMode = 'online';
+    var bgMode = 'online'; // 'online' | 'album'
+    var ipadAlbumUrls = [];
     var dimMode = 'auto';
     var azanEnabled = true;
     var audioUnlocked = false;
@@ -1187,6 +1435,10 @@
       } catch (e) {}
     }
 
+    function getPack() {
+      return I18N[currentLang] || I18N.ms;
+    }
+
     /* =====================================================================
        BANTUAN FORMAT MASA & TARIKH
        ===================================================================== */
@@ -1203,6 +1455,22 @@
       var d = dateObj.getDate();
       var w = HARI_JP_SHORT[dateObj.getDay()];
       return prefix + ' ' + m + '/' + d + '(' + w + ')';
+    }
+
+    function formatGregorianByLang(dateObj) {
+      var pack = getPack();
+      var dayName = pack.days[dateObj.getDay()];
+      var dayNum = dateObj.getDate();
+      var monthName = pack.months[dateObj.getMonth()];
+      var yearNum = dateObj.getFullYear();
+
+      if (currentLang === 'ja') {
+        return yearNum + '年' + monthName + dayNum + '日（' + dayName + '）';
+      }
+      if (currentLang === 'en') {
+        return dayName + ', ' + monthName + ' ' + dayNum + ', ' + yearNum;
+      }
+      return dayName + ', ' + dayNum + ' ' + monthName + ' ' + yearNum;
     }
 
     function cleanTimeString(rawTime) {
@@ -1226,11 +1494,100 @@
     }
 
     /* =====================================================================
+       KEMAS KINI TEKS MENGIKUT BAHASA (KECUALI WEATHER FORECAST)
+       ===================================================================== */
+    function renderApiStatusLabel() {
+      var pack = getPack();
+      var el = document.getElementById('apiStatus');
+      if (!el) return;
+      if (lastStatusKind === 'updating') {
+        el.textContent = pack.updatingApi;
+      } else if (lastStatusKind === 'updated' && lastUpdatedTimeStr) {
+        el.textContent = pack.updatedAt + lastUpdatedTimeStr;
+      } else if (lastStatusKind === 'offline') {
+        el.textContent = pack.fallbackOffline;
+      } else if (lastStatusKind === 'timeout') {
+        el.textContent = pack.fallbackTimeout;
+      } else {
+        el.textContent = pack.checkingApi;
+      }
+    }
+
+    function updateAlbumNoteText() {
+      var pack = getPack();
+      var noteEl = document.getElementById('albumPhotoCountNote');
+      if (!noteEl) return;
+      if (ipadAlbumUrls && ipadAlbumUrls.length > 0) {
+        noteEl.textContent = pack.albumCountPrefix + ipadAlbumUrls.length + pack.albumCountSuffix;
+      } else {
+        noteEl.textContent = pack.albumCountNone;
+      }
+    }
+
+    function applyLanguageUI() {
+      var pack = getPack();
+      document.documentElement.lang = pack.htmlLang;
+
+      document.getElementById('openSettingsBtn').textContent = pack.settingsBtn;
+      document.getElementById('playAzanNowBtn').textContent = pack.playAzanBtn;
+      document.getElementById('stopAzanBtn').textContent = pack.stopAzanBtn;
+      document.getElementById('nextPrayerLabel').textContent = pack.nextPrayerLabel;
+
+      var i;
+      for (i = 0; i < PRAYER_KEYS.length; i++) {
+        var key = PRAYER_KEYS[i];
+        var nameEl = document.getElementById('name-' + key);
+        if (nameEl && pack.prayers[key]) {
+          nameEl.textContent = pack.prayers[key];
+        }
+      }
+
+      document.getElementById('modalTitle').textContent = pack.modalTitle;
+      document.getElementById('modalDesc').innerHTML = pack.modalDesc;
+      document.getElementById('secLangLabel').textContent = pack.secLang;
+      document.getElementById('secLocLabel').textContent = pack.secLoc;
+      document.getElementById('inputLocSearch').placeholder = pack.locPlaceholder;
+      document.getElementById('btnUseCurrentLoc').textContent = pack.currentLocBtn;
+      document.getElementById('locSearchHint').textContent = pack.locHintDefault;
+
+      document.getElementById('secBgLabel').textContent = pack.secBg;
+      document.getElementById('btnBgMosqueOnline').textContent = pack.bgMosqueOnline;
+      document.getElementById('btnBgIpadAlbum').textContent = pack.bgIpadAlbum;
+      updateAlbumNoteText();
+
+      document.getElementById('secAzanLabel').textContent = pack.secAzan;
+      document.getElementById('btnAzanEnabled').textContent = pack.azanOn;
+      document.getElementById('btnAzanDisabled').textContent = pack.azanOff;
+      document.getElementById('btnTestAzan').textContent = pack.testAzan;
+
+      document.getElementById('secDimLabel').textContent = pack.secDim;
+      document.getElementById('btnDimNormal').textContent = pack.dimNormal;
+      document.getElementById('btnDimAuto').textContent = pack.dimAuto;
+      document.getElementById('btnDimManual').textContent = pack.dimManual;
+      document.getElementById('closeSettingsBtn').textContent = pack.closeBtn;
+
+      updateAudioBtnUI();
+      renderApiStatusLabel();
+      renderHijriDate(lastHijriObj);
+      updateClockAndCountdown();
+    }
+
+    function setLanguage(langCode) {
+      if (langCode !== 'ms' && langCode !== 'en' && langCode !== 'ja') {
+        langCode = 'ms';
+      }
+      currentLang = langCode;
+      savePref('kiosk_lang', currentLang);
+      syncSettingsUI();
+      applyLanguageUI();
+    }
+
+    /* =====================================================================
        PENGURUSAN LOKASI: CARIAN TAIP TERUS & LOKASI SEMASA
        ===================================================================== */
     function applyLocationHeader() {
       document.getElementById('locationLabel').textContent = CONFIG.cityName;
-      document.title = 'Paparan Meja - Jam & Waktu Solat ' + CONFIG.cityName;
+      document.title = 'Paparan Meja - ' + CONFIG.cityName;
     }
 
     function selectLocationAndRefresh(displayName, lat, lon, closeModal) {
@@ -1265,6 +1622,7 @@
     }
 
     function renderSearchResults(results) {
+      var pack = getPack();
       var listEl = document.getElementById('locSearchResults');
       var hintEl = document.getElementById('locSearchHint');
       if (!listEl) return;
@@ -1272,7 +1630,7 @@
       if (!results || results.length === 0) {
         listEl.style.display = 'none';
         listEl.innerHTML = '';
-        if (hintEl) hintEl.textContent = 'Tiada lokasi ditemui. Cuba taip nama bandar atau kawasan lain.';
+        if (hintEl) hintEl.textContent = pack.locHintNoResult;
         return;
       }
 
@@ -1285,7 +1643,6 @@
         if (r.admin1) subParts.push(r.admin1);
         if (r.country) subParts.push(r.country);
         var subText = subParts.join(', ');
-        var fullLabel = buildLocationLabelFromResult(r);
 
         html += '<div class="search-result-item" data-idx="' + i + '">' +
           '<strong>' + mainTitle + '</strong>' +
@@ -1295,7 +1652,7 @@
 
       listEl.innerHTML = html;
       listEl.style.display = 'block';
-      if (hintEl) hintEl.textContent = 'Ketik pilihan lokasi di bawah untuk kemas kini waktu solat & cuaca:';
+      if (hintEl) hintEl.textContent = pack.locHintPick;
 
       var items = listEl.getElementsByClassName('search-result-item');
       for (i = 0; i < items.length; i++) {
@@ -1313,6 +1670,7 @@
     }
 
     function searchLocationsByQuery(queryText) {
+      var pack = getPack();
       var trimmed = (queryText || '').replace(/^\s+|\s+$/g, '');
       var listEl = document.getElementById('locSearchResults');
       var hintEl = document.getElementById('locSearchHint');
@@ -1328,12 +1686,12 @@
           listEl.innerHTML = '';
         }
         if (hintEl) {
-          hintEl.textContent = 'Taip sekurang-kurangnya 2 huruf untuk lihat pilihan lokasi, atau tekan "Lokasi Semasa".';
+          hintEl.textContent = pack.locHintDefault;
         }
         return;
       }
 
-      if (hintEl) hintEl.textContent = 'Mencari lokasi "' + trimmed + '"...';
+      if (hintEl) hintEl.textContent = pack.locHintSearching + trimmed + '"...';
 
       var url = 'https://geocoding-api.open-meteo.com/v1/search' +
         '?name=' + encodeURIComponent(trimmed) +
@@ -1415,23 +1773,24 @@
     }
 
     function useCurrentDeviceLocation() {
+      var pack = getPack();
       var hintEl = document.getElementById('locSearchHint');
       if (!navigator.geolocation) {
-        if (hintEl) hintEl.textContent = 'Pelayar ini tidak menyokong Lokasi Semasa.';
+        if (hintEl) hintEl.textContent = pack.locHintGeoUnsupported;
         return;
       }
 
-      if (hintEl) hintEl.textContent = 'Mengesan lokasi semasa...';
+      if (hintEl) hintEl.textContent = pack.locHintDetecting;
 
       navigator.geolocation.getCurrentPosition(
         function (pos) {
           var lat = pos.coords.latitude;
           var lon = pos.coords.longitude;
-          reverseGeocodeCurrentLocation(lat, lon, 'Lokasi Semasa');
+          reverseGeocodeCurrentLocation(lat, lon, pack.currentLocBtn);
         },
         function () {
           if (hintEl) {
-            hintEl.textContent = 'Gagal mengesan lokasi semasa. Pastikan kebenaran lokasi dibenarkan atau taip nama lokasi.';
+            hintEl.textContent = pack.locHintGeoFailed;
           }
         },
         { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 }
@@ -1439,7 +1798,7 @@
     }
 
     /* =====================================================================
-       WEATHER FORECAST (今日・明日) + SIMBOL KANAK-KANAK (晴れ / 曇り / 雨)
+       WEATHER FORECAST (KEKAL BAHASA JEPUN: 今日・明日 / 晴れ・曇り・雨)
        ===================================================================== */
     function normalizeCondJp(condText) {
       var s = condText || '';
@@ -1661,16 +2020,17 @@
        LOGIK AZAN PENUH GAYA MAKKAH
        ===================================================================== */
     function updateAudioBtnUI() {
+      var pack = getPack();
       var btn = document.getElementById('unlockAudioBtn');
       if (!btn) return;
       if (!azanEnabled) {
-        btn.textContent = 'Azan Mati';
+        btn.textContent = pack.audioOffBtn;
         btn.className = 'pill-btn';
       } else if (audioUnlocked) {
-        btn.textContent = 'Azan Sedia';
+        btn.textContent = pack.audioReadyBtn;
         btn.className = 'pill-btn audio-ready';
       } else {
-        btn.textContent = 'Aktifkan Azan';
+        btn.textContent = pack.unlockBtn;
         btn.className = 'pill-btn';
       }
     }
@@ -1708,19 +2068,20 @@
     }
 
     function playMakkahAzan(prayerKey, isTest) {
+      var pack = getPack();
       activeAzanPrayer = prayerKey || 'Dhuhr';
-      var prayerLabel = PRAYER_NAMES_MY[activeAzanPrayer] || activeAzanPrayer;
+      var prayerLabel = pack.prayers[activeAzanPrayer] || activeAzanPrayer;
       var banner = document.getElementById('azanBanner');
       var titleEl = document.getElementById('azanBannerTitle');
       var subEl = document.getElementById('azanBannerSub');
 
       if (titleEl) {
         titleEl.textContent = isTest
-          ? ('Uji Azan Penuh Makkah (' + prayerLabel + ')')
-          : ('Telah Masuk Waktu ' + prayerLabel);
+          ? (pack.azanTestPrefix + prayerLabel + ')')
+          : (pack.azanEnteredPrefix + prayerLabel);
       }
       if (subEl) {
-        subEl.textContent = 'Azan penuh gaya Makkah \u2022 ' + CONFIG.cityName;
+        subEl.textContent = pack.azanSub + ' \u2022 ' + CONFIG.cityName;
       }
       if (banner) {
         banner.className = 'azan-banner visible';
@@ -1728,7 +2089,7 @@
 
       if (!azanEnabled && !isTest) {
         if (subEl) {
-          subEl.textContent = 'Mod senyap aktif (tukar dalam Tetapan untuk mainkan audio azan)';
+          subEl.textContent = pack.azanMutedNote;
         }
         return;
       }
@@ -1747,13 +2108,13 @@
             updateAudioBtnUI();
           }, function () {
             if (subEl) {
-              subEl.textContent = 'Ketik "Main Azan" atau "Aktifkan Azan" jika audio disekat pelayar';
+              subEl.textContent = pack.azanBlockedNote;
             }
           });
         }
       } catch (e) {
         if (subEl) {
-          subEl.textContent = 'Pastikan fail azan-makkah.mp3 tersedia & ketik "Main Azan"';
+          subEl.textContent = pack.azanBlockedNote;
         }
       }
     }
@@ -1801,6 +2162,7 @@
     }
 
     function updateClockAndCountdown() {
+      var pack = getPack();
       var now = new Date();
       var hours = padZero(now.getHours());
       var mins = padZero(now.getMinutes());
@@ -1808,12 +2170,7 @@
 
       document.getElementById('clockMain').textContent = hours + ':' + mins;
       document.getElementById('clockSec').textContent = secs;
-
-      var dayName = HARI_MY[now.getDay()];
-      var dayNum = now.getDate();
-      var monthName = BULAN_MY[now.getMonth()];
-      var yearNum = now.getFullYear();
-      document.getElementById('dateGregorian').textContent = dayName + ', ' + dayNum + ' ' + monthName + ' ' + yearNum;
+      document.getElementById('dateGregorian').textContent = formatGregorianByLang(now);
 
       var todayKey = getDateKey(now);
       if (lastFetchedDateKey !== '' && lastFetchedDateKey !== todayKey) {
@@ -1822,7 +2179,7 @@
       }
 
       applyDimMode(now);
-      updateUpcomingPrayer(now);
+      updateUpcomingPrayer(now, pack);
       checkPrayerAzanTrigger(now);
     }
 
@@ -1842,7 +2199,8 @@
       return activeKey;
     }
 
-    function updateUpcomingPrayer(now) {
+    function updateUpcomingPrayer(now, pack) {
+      if (!pack) pack = getPack();
       var currentTotalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       var nextKey = null;
       var diffSeconds = 0;
@@ -1881,21 +2239,21 @@
 
         if (!allPassedToday && pKey === nextKey) {
           cardEl.className = 'prayer-card upcoming';
-          if (badgeEl) badgeEl.textContent = 'Seterusnya';
+          if (badgeEl) badgeEl.textContent = pack.badgeNext;
           foundUpcoming = true;
         } else if (pKey === currentActiveKey) {
           cardEl.className = 'prayer-card active-prayer';
-          if (badgeEl) badgeEl.textContent = 'Tengah Aktif';
+          if (badgeEl) badgeEl.textContent = pack.badgeActive;
         } else if (!allPassedToday && !foundUpcoming) {
           cardEl.className = 'prayer-card past';
-          if (badgeEl) badgeEl.textContent = 'Seterusnya';
+          if (badgeEl) badgeEl.textContent = pack.badgeNext;
         } else {
           cardEl.className = 'prayer-card';
-          if (badgeEl) badgeEl.textContent = 'Seterusnya';
+          if (badgeEl) badgeEl.textContent = pack.badgeNext;
         }
       }
 
-      document.getElementById('nextPrayerName').textContent = PRAYER_NAMES_MY[nextKey] || nextKey;
+      document.getElementById('nextPrayerName').textContent = pack.prayers[nextKey] || nextKey;
       document.getElementById('nextPrayerCountdown').textContent = formatDuration(diffSeconds);
     }
 
@@ -1913,21 +2271,28 @@
           el.textContent = formatted;
         }
       }
-      updateUpcomingPrayer(new Date());
+      updateUpcomingPrayer(new Date(), getPack());
     }
 
     function renderHijriDate(hijriObj) {
+      var pack = getPack();
+      lastHijriObj = hijriObj;
       if (!hijriObj || !hijriObj.date) {
-        document.getElementById('dateHijri').textContent = 'Tarikh Hijrah tidak tersedia';
+        document.getElementById('dateHijri').textContent = pack.hijriUnavailable;
         return;
       }
       var day = hijriObj.day || '';
       var monthNum = hijriObj.month && hijriObj.month.number ? parseInt(hijriObj.month.number, 10) : 0;
       var monthName = (monthNum >= 1 && monthNum <= 12)
-        ? BULAN_HIJRAH_MY[monthNum - 1]
+        ? pack.hijriMonths[monthNum - 1]
         : (hijriObj.month && hijriObj.month.en ? hijriObj.month.en : '');
       var year = hijriObj.year || '';
-      document.getElementById('dateHijri').textContent = day + ' ' + monthName + ' ' + year + ' H';
+
+      if (currentLang === 'ja') {
+        document.getElementById('dateHijri').textContent = year + '年' + monthName + day + '日（ヒジュラ）';
+      } else {
+        document.getElementById('dateHijri').textContent = day + ' ' + monthName + ' ' + year + pack.hijriSuffix;
+      }
     }
 
     /* =====================================================================
@@ -1941,8 +2306,8 @@
         '&longitude=' + CONFIG.longitude +
         '&method=' + CONFIG.method;
 
-      var statusEl = document.getElementById('apiStatus');
-      statusEl.textContent = isManualRefresh ? 'Mengemas kini...' : 'Menyemak waktu solat...';
+      lastStatusKind = isManualRefresh ? 'updating' : 'checking';
+      renderApiStatusLabel();
 
       var xhr = new XMLHttpRequest();
       xhr.open('GET', url, true);
@@ -1958,37 +2323,51 @@
               renderTimings(json.data.timings);
               renderHijriDate(json.data.date ? json.data.date.hijri : null);
               lastFetchedDateKey = getDateKey(new Date());
-              statusEl.textContent = 'Dikemas kini ' + padZero(now.getHours()) + ':' + padZero(now.getMinutes());
+              lastUpdatedTimeStr = padZero(now.getHours()) + ':' + padZero(now.getMinutes());
+              lastStatusKind = 'updated';
+              renderApiStatusLabel();
               return;
             }
           } catch (e) {}
         }
 
         renderTimings(FALLBACK_TIMINGS);
-        statusEl.textContent = 'Mod sandaran (tiada sambungan)';
+        lastStatusKind = 'offline';
+        renderApiStatusLabel();
       };
 
       xhr.ontimeout = function () {
         renderTimings(FALLBACK_TIMINGS);
-        statusEl.textContent = 'Tamat masa (mod sandaran)';
+        lastStatusKind = 'timeout';
+        renderApiStatusLabel();
       };
 
       xhr.onerror = function () {
         renderTimings(FALLBACK_TIMINGS);
-        statusEl.textContent = 'Mod sandaran (luar talian)';
+        lastStatusKind = 'offline';
+        renderApiStatusLabel();
       };
 
       try {
         xhr.send(null);
       } catch (err) {
         renderTimings(FALLBACK_TIMINGS);
-        statusEl.textContent = 'Mod sandaran';
+        lastStatusKind = 'offline';
+        renderApiStatusLabel();
       }
     }
 
     /* =====================================================================
-       SLIDESHOW LATAR BELAKANG MASJID DUNIA
+       SLIDESHOW LATAR BELAKANG (MASJID ONLINE / ALBUM PHOTOS iPAD)
        ===================================================================== */
+    function rebuildActiveSlideList() {
+      if (bgMode === 'album' && ipadAlbumUrls && ipadAlbumUrls.length > 0) {
+        activeSlideList = ipadAlbumUrls;
+      } else {
+        activeSlideList = MOSQUE_ONLINE_IMAGES;
+      }
+    }
+
     function showSlide(index) {
       if (!activeSlideList || activeSlideList.length === 0) return;
       var safeIndex = ((index % activeSlideList.length) + activeSlideList.length) % activeSlideList.length;
@@ -2022,15 +2401,56 @@
       }, CONFIG.slideIntervalMs);
     }
 
+    function handleIpadAlbumFilesSelected(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      // Bersihkan URL objek lama untuk jimat memori iPad
+      var i;
+      for (i = 0; i < ipadAlbumUrls.length; i++) {
+        try {
+          if (window.URL && window.URL.revokeObjectURL) {
+            window.URL.revokeObjectURL(ipadAlbumUrls[i]);
+          }
+        } catch (e) {}
+      }
+
+      var newUrls = [];
+      for (i = 0; i < fileList.length; i++) {
+        var f = fileList[i];
+        if (f && f.type && f.type.indexOf('image/') === 0) {
+          try {
+            var objUrl = (window.URL && window.URL.createObjectURL)
+              ? window.URL.createObjectURL(f)
+              : '';
+            if (objUrl) newUrls.push(objUrl);
+          } catch (err) {}
+        }
+      }
+
+      if (newUrls.length > 0) {
+        ipadAlbumUrls = newUrls;
+        bgMode = 'album';
+        savePref('kiosk_bg_mode', 'album');
+        rebuildActiveSlideList();
+        updateAlbumNoteText();
+        syncSettingsUI();
+        startSlideshow();
+      }
+    }
+
     /* =====================================================================
        TETAPAN & KAWALAN UI
        ===================================================================== */
     function syncSettingsUI() {
+      document.getElementById('btnLangMs').className = (currentLang === 'ms') ? 'lang-btn active-mode' : 'lang-btn';
+      document.getElementById('btnLangEn').className = (currentLang === 'en') ? 'lang-btn active-mode' : 'lang-btn';
+      document.getElementById('btnLangJa').className = (currentLang === 'ja') ? 'lang-btn active-mode' : 'lang-btn';
+
+      document.getElementById('btnBgMosqueOnline').className = (bgMode === 'online') ? 'modal-btn active-mode' : 'modal-btn';
+      document.getElementById('btnBgIpadAlbum').className = (bgMode === 'album') ? 'modal-btn active-mode' : 'modal-btn';
+
       document.getElementById('btnAzanEnabled').className = azanEnabled ? 'modal-btn active-mode' : 'modal-btn';
       document.getElementById('btnAzanDisabled').className = !azanEnabled ? 'modal-btn active-mode' : 'modal-btn';
-
-      document.getElementById('btnMosqueOnline').className = (photoMode === 'online') ? 'modal-btn active-mode' : 'modal-btn';
-      document.getElementById('btnMosqueLocal').className = (photoMode === 'local') ? 'modal-btn active-mode' : 'modal-btn';
 
       document.getElementById('btnDimNormal').className = (dimMode === 'normal') ? 'modal-btn active-mode' : 'modal-btn';
       document.getElementById('btnDimAuto').className = (dimMode === 'auto') ? 'modal-btn active-mode' : 'modal-btn';
@@ -2047,12 +2467,25 @@
       syncSettingsUI();
     }
 
-    function setPhotoMode(mode) {
-      photoMode = mode;
-      activeSlideList = (mode === 'local') ? MOSQUE_LOCAL_IMAGES : MOSQUE_ONLINE_IMAGES;
-      savePref('kiosk_photo_mode', mode);
-      syncSettingsUI();
-      startSlideshow();
+    function setBgMode(mode) {
+      if (mode === 'album') {
+        if (ipadAlbumUrls && ipadAlbumUrls.length > 0) {
+          bgMode = 'album';
+          savePref('kiosk_bg_mode', 'album');
+          rebuildActiveSlideList();
+          syncSettingsUI();
+          startSlideshow();
+        } else {
+          var albumInput = document.getElementById('ipadAlbumInput');
+          if (albumInput) albumInput.click();
+        }
+      } else {
+        bgMode = 'online';
+        savePref('kiosk_bg_mode', 'online');
+        rebuildActiveSlideList();
+        syncSettingsUI();
+        startSlideshow();
+      }
     }
 
     function setDimMode(mode) {
@@ -2066,6 +2499,7 @@
       var modal = document.getElementById('settingsModal');
       var audioEl = document.getElementById('azanAudio');
       var searchInput = document.getElementById('inputLocSearch');
+      var albumInput = document.getElementById('ipadAlbumInput');
 
       document.getElementById('unlockAudioBtn').onclick = function () {
         unlockAndPrepareAudio();
@@ -2089,6 +2523,7 @@
       }
 
       document.getElementById('openSettingsBtn').onclick = function () {
+        var pack = getPack();
         syncSettingsUI();
         if (searchInput) {
           searchInput.value = '';
@@ -2100,7 +2535,7 @@
         }
         var hintEl = document.getElementById('locSearchHint');
         if (hintEl) {
-          hintEl.textContent = 'Lokasi aktif: ' + CONFIG.cityName + '. Taip nama lokasi untuk cari.';
+          hintEl.textContent = pack.locHintActivePrefix + CONFIG.cityName;
         }
         modal.className = 'modal-backdrop open';
       };
@@ -2114,6 +2549,18 @@
         if (target === modal) {
           modal.className = 'modal-backdrop';
         }
+      };
+
+      document.getElementById('btnLangMs').onclick = function () {
+        setLanguage('ms');
+      };
+
+      document.getElementById('btnLangEn').onclick = function () {
+        setLanguage('en');
+      };
+
+      document.getElementById('btnLangJa').onclick = function () {
+        setLanguage('ja');
       };
 
       if (searchInput) {
@@ -2132,6 +2579,23 @@
         useCurrentDeviceLocation();
       };
 
+      document.getElementById('btnBgMosqueOnline').onclick = function () {
+        setBgMode('online');
+      };
+
+      document.getElementById('btnBgIpadAlbum').onclick = function () {
+        if (albumInput) {
+          albumInput.click();
+        }
+      };
+
+      if (albumInput) {
+        albumInput.onchange = function () {
+          handleIpadAlbumFilesSelected(albumInput.files);
+          albumInput.value = '';
+        };
+      }
+
       document.getElementById('btnAzanEnabled').onclick = function () {
         setAzanEnabled(true);
       };
@@ -2143,14 +2607,6 @@
       document.getElementById('btnTestAzan').onclick = function () {
         modal.className = 'modal-backdrop';
         playMakkahAzan('Dhuhr', true);
-      };
-
-      document.getElementById('btnMosqueOnline').onclick = function () {
-        setPhotoMode('online');
-      };
-
-      document.getElementById('btnMosqueLocal').onclick = function () {
-        setPhotoMode('local');
       };
 
       document.getElementById('btnDimNormal').onclick = function () {
@@ -2170,6 +2626,11 @@
        INISIALISASI
        ===================================================================== */
     function initKiosk() {
+      var savedLang = loadPref('kiosk_lang', 'ms');
+      if (savedLang === 'ms' || savedLang === 'en' || savedLang === 'ja') {
+        currentLang = savedLang;
+      }
+
       var savedName = loadPref('kiosk_loc_name', DEFAULT_CONFIG.cityName);
       var savedLat = parseFloat(loadPref('kiosk_loc_lat', String(DEFAULT_CONFIG.latitude)));
       var savedLon = parseFloat(loadPref('kiosk_loc_lon', String(DEFAULT_CONFIG.longitude)));
@@ -2183,9 +2644,9 @@
       var savedAzan = loadPref('kiosk_azan_enabled', '1');
       azanEnabled = (savedAzan !== '0');
 
-      var savedPhoto = loadPref('kiosk_photo_mode', 'online');
-      photoMode = (savedPhoto === 'local') ? 'local' : 'online';
-      activeSlideList = (photoMode === 'local') ? MOSQUE_LOCAL_IMAGES : MOSQUE_ONLINE_IMAGES;
+      var savedBg = loadPref('kiosk_bg_mode', 'online');
+      bgMode = (savedBg === 'album' && ipadAlbumUrls.length > 0) ? 'album' : 'online';
+      rebuildActiveSlideList();
 
       var savedDim = loadPref('kiosk_dim_mode', 'auto');
       if (savedDim === 'normal' || savedDim === 'auto' || savedDim === 'manual') {
@@ -2194,6 +2655,7 @@
 
       bindEvents();
       syncSettingsUI();
+      applyLanguageUI();
       renderWeatherJp();
       renderTimings(FALLBACK_TIMINGS);
       updateClockAndCountdown();
