@@ -50,7 +50,7 @@
       opacity: 1;
     }
 
-    /* Gradien gelap berlapis untuk menaikkan kontras teks di atas foto */
+    /* Gradien gelap berlapis untuk menaikkan kontras teks di atas foto masjid */
     .bg-overlay {
       position: fixed;
       top: 0;
@@ -60,15 +60,15 @@
       z-index: 2;
       background: -webkit-linear-gradient(
         top,
-        rgba(7, 11, 20, 0.68) 0%,
-        rgba(7, 11, 20, 0.44) 48%,
-        rgba(7, 11, 20, 0.88) 100%
+        rgba(7, 11, 20, 0.72) 0%,
+        rgba(7, 11, 20, 0.48) 48%,
+        rgba(7, 11, 20, 0.90) 100%
       );
       background: linear-gradient(
         to bottom,
-        rgba(7, 11, 20, 0.68) 0%,
-        rgba(7, 11, 20, 0.44) 48%,
-        rgba(7, 11, 20, 0.88) 100%
+        rgba(7, 11, 20, 0.72) 0%,
+        rgba(7, 11, 20, 0.48) 48%,
+        rgba(7, 11, 20, 0.90) 100%
       );
     }
 
@@ -105,7 +105,7 @@
       z-index: 3;
       width: 100%;
       height: 100%;
-      padding: 32px 42px 30px 42px;
+      padding: 30px 42px 28px 42px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -133,14 +133,14 @@
 
     .location-badge {
       display: inline-block;
-      background-color: rgba(15, 23, 42, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 8px 18px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 500;
       letter-spacing: 0.4px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
     }
 
     .status-group {
@@ -159,19 +159,82 @@
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
-    .settings-btn {
-      background-color: rgba(15, 23, 42, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .pill-btn {
+      background-color: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #ffffff;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
+      margin-left: 8px;
       cursor: pointer;
     }
 
-    .settings-btn:active {
+    .pill-btn.audio-ready {
+      background-color: rgba(16, 185, 129, 0.35);
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+
+    .pill-btn:active {
       background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Banner Masuk Waktu / Sedang Azan */
+    .azan-banner {
+      display: none;
+      background-color: rgba(6, 78, 59, 0.9);
+      border: 2px solid #34d399;
+      border-radius: 20px;
+      padding: 14px 22px;
+      margin-top: 12px;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .azan-banner.visible {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .azan-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ecfdf5;
+    }
+
+    .azan-sub {
+      font-size: 14px;
+      color: #a7f3d0;
+      margin-top: 2px;
+    }
+
+    .azan-actions {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .azan-stop-btn {
+      background-color: #ef4444;
+      border: none;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 10px;
+      cursor: pointer;
     }
 
     /* Bahagian Tengah */
@@ -197,7 +260,7 @@
       font-weight: 700;
       line-height: 1;
       letter-spacing: -3px;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.82);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
       font-variant-numeric: tabular-nums;
     }
 
@@ -227,13 +290,13 @@
 
     /* Kad Kiraan Detik Solat Seterusnya */
     .next-prayer-box {
-      background-color: rgba(15, 23, 42, 0.74);
+      background-color: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 24px;
       padding: 24px 30px;
       text-align: right;
       min-width: 290px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
 
     .next-label {
@@ -275,7 +338,7 @@
       -webkit-box-flex: 1;
       -webkit-flex: 1;
       flex: 1;
-      background-color: rgba(15, 23, 42, 0.72);
+      background-color: rgba(15, 23, 42, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
       padding: 18px 10px;
@@ -294,7 +357,7 @@
     }
 
     .prayer-card.past {
-      background-color: rgba(15, 23, 42, 0.48);
+      background-color: rgba(15, 23, 42, 0.5);
       border-color: rgba(255, 255, 255, 0.1);
       opacity: 0.74;
     }
@@ -358,7 +421,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(0, 0, 0, 0.8);
+      background-color: rgba(0, 0, 0, 0.82);
       z-index: 20;
       -webkit-box-align: center;
       -webkit-align-items: center;
@@ -378,7 +441,7 @@
       background-color: #1e293b;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
-      width: 540px;
+      width: 560px;
       max-width: 92%;
       max-height: 90%;
       overflow-y: auto;
@@ -397,7 +460,7 @@
       font-size: 14px;
       color: #cbd5e1;
       line-height: 1.5;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-section-label {
@@ -406,7 +469,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       color: #93c5fd;
-      margin-top: 8px;
+      margin-top: 10px;
       margin-bottom: 8px;
     }
 
@@ -460,18 +523,35 @@
   </style>
 </head>
 <body>
-  <!-- Dua Lapisan Slideshow Gambar Latar Belakang -->
+  <!-- Dua Lapisan Slideshow Gambar Masjid Dunia -->
   <div id="bgLayer1" class="bg-layer active"></div>
   <div id="bgLayer2" class="bg-layer"></div>
   <div class="bg-overlay"></div>
 
+  <!-- Elemen Audio Azan Gaya Makkah -->
+  <audio id="azanAudio" preload="auto"></audio>
+
   <!-- Antaramuka Utama -->
   <div class="main-container">
-    <div class="top-bar">
-      <div class="location-badge" id="locationLabel">Kuwana, Mie &bull; Jepun</div>
-      <div class="status-group">
-        <span class="status-text" id="apiStatus">Menyemak waktu solat...</span>
-        <button type="button" class="settings-btn" id="openSettingsBtn">Tetapan</button>
+    <div>
+      <div class="top-bar">
+        <div class="location-badge" id="locationLabel">Kuwana, Mie &bull; Jepun</div>
+        <div class="status-group">
+          <span class="status-text" id="apiStatus">Menyemak waktu solat...</span>
+          <button type="button" class="pill-btn" id="unlockAudioBtn">Aktifkan Azan</button>
+          <button type="button" class="pill-btn" id="openSettingsBtn">Tetapan</button>
+        </div>
+      </div>
+
+      <div class="azan-banner" id="azanBanner">
+        <div>
+          <div class="azan-title" id="azanBannerTitle">Masuk Waktu Solat</div>
+          <div class="azan-sub" id="azanBannerSub">Azan penuh gaya Makkah</div>
+        </div>
+        <div class="azan-actions">
+          <button type="button" class="pill-btn audio-ready" id="playAzanNowBtn">Main Azan</button>
+          <button type="button" class="azan-stop-btn" id="stopAzanBtn">Henti</button>
+        </div>
       </div>
     </div>
 
@@ -531,15 +611,22 @@
   <!-- Modal Tetapan -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-box">
-      <div class="modal-title">Tetapan Paparan iPad</div>
+      <div class="modal-title">Tetapan Paparan &amp; Azan iPad</div>
       <div class="modal-desc">
-        Pilih sumber gambar latar belakang (bertukar setiap 15 saat) dan mod kecerahan skrin. Untuk gambar peribadi, letakkan fail <b>gambar1.jpg</b> hingga <b>gambar5.jpg</b> dalam folder yang sama dengan fail HTML ini.
+        Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b> (tidak berbunyi waktu Syuruk). Pastikan fail <b>azan-makkah.mp3</b> (dan <b>azan-subuh-makkah.mp3</b> jika mahu azan Subuh berasingan) ada di folder repo, serta <b>masjid1.jpg</b> hingga <b>masjid5.jpg</b> jika memilih gambar tempatan.
       </div>
 
-      <div class="modal-section-label">Sumber Gambar</div>
+      <div class="modal-section-label">Azan Gaya Makkah</div>
       <div class="modal-actions">
-        <button type="button" class="modal-btn" id="btnOnlinePhotos">Gambar Pemandangan Online (Lalai)</button>
-        <button type="button" class="modal-btn" id="btnLocalPhotos">Gambar Folder Tempatan (gambar1.jpg - gambar5.jpg)</button>
+        <button type="button" class="modal-btn" id="btnAzanEnabled">Azan Penuh Makkah: Aktif</button>
+        <button type="button" class="modal-btn" id="btnAzanDisabled">Azan Penuh Makkah: Senyap (Banner Sahaja)</button>
+        <button type="button" class="modal-btn" id="btnTestAzan">Uji Main Azan Makkah Sekarang</button>
+      </div>
+
+      <div class="modal-section-label">Sumber Gambar Masjid Dunia</div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" id="btnMosqueOnline">Gambar Masjid Dunia (Online)</button>
+        <button type="button" class="modal-btn" id="btnMosqueLocal">Gambar Masjid Tempatan (masjid1.jpg - masjid5.jpg)</button>
       </div>
 
       <div class="modal-section-label">Mod Kecerahan</div>
@@ -569,20 +656,27 @@
       slideIntervalMs: 15000
     };
 
-    var ONLINE_IMAGES = [
-      'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1024&q=80',
-      'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1024&q=80',
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1024&q=80',
-      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1024&q=80',
-      'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1024&q=80'
+    /* Letakkan fail MP3 azan penuh gaya Makkah ke folder repo (contoh: azan-makkah.mp3) */
+    var AZAN_AUDIO = {
+      regular: 'azan-makkah.mp3',
+      fajr: 'azan-subuh-makkah.mp3' // jika tiada, kod akan automatik guna regular
+    };
+
+    /* Gambar masjid-masjid di dunia (online + fallback tempatan masjid1.jpg - masjid5.jpg) */
+    var MOSQUE_ONLINE_IMAGES = [
+      'https://images.unsplash.com/photo-1591604125445-52c039b365bd?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1564769625905-52e9360835c9?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1024&q=80'
     ];
 
-    var LOCAL_IMAGES = [
-      'gambar1.jpg',
-      'gambar2.jpg',
-      'gambar3.jpg',
-      'gambar4.jpg',
-      'gambar5.jpg'
+    var MOSQUE_LOCAL_IMAGES = [
+      'masjid1.jpg',
+      'masjid2.jpg',
+      'masjid3.jpg',
+      'masjid4.jpg',
+      'masjid5.jpg'
     ];
 
     var FALLBACK_TIMINGS = {
@@ -595,6 +689,7 @@
     };
 
     var PRAYER_KEYS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+    var AZAN_PRAYER_KEYS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     var PRAYER_NAMES_MY = {
       Fajr: 'Subuh',
       Sunrise: 'Syuruk',
@@ -617,11 +712,15 @@
     var currentTimings = FALLBACK_TIMINGS;
     var lastFetchedDateKey = '';
     var photoMode = 'online';
-    var dimMode = 'auto'; // 'normal' | 'auto' | 'manual'
-    var activeSlideList = ONLINE_IMAGES;
+    var dimMode = 'auto';
+    var azanEnabled = true;
+    var audioUnlocked = false;
+    var activeSlideList = MOSQUE_ONLINE_IMAGES;
     var currentSlideIndex = 0;
     var activeBgLayer = 1;
     var slideTimer = null;
+    var lastTriggeredAzanKey = '';
+    var activeAzanPrayer = 'Dhuhr';
 
     /* =====================================================================
        STORAN SELAMAT (localStorage)
@@ -676,6 +775,129 @@
     }
 
     /* =====================================================================
+       LOGIK AZAN PENUH GAYA MAKKAH
+       ===================================================================== */
+    function updateAudioBtnUI() {
+      var btn = document.getElementById('unlockAudioBtn');
+      if (!btn) return;
+      if (!azanEnabled) {
+        btn.textContent = 'Azan Mati';
+        btn.className = 'pill-btn';
+      } else if (audioUnlocked) {
+        btn.textContent = 'Azan Sedia';
+        btn.className = 'pill-btn audio-ready';
+      } else {
+        btn.textContent = 'Aktifkan Azan';
+        btn.className = 'pill-btn';
+      }
+    }
+
+    function getAzanSrcForPrayer(prayerKey) {
+      if (prayerKey === 'Fajr' && AZAN_AUDIO.fajr) {
+        return AZAN_AUDIO.fajr;
+      }
+      return AZAN_AUDIO.regular;
+    }
+
+    function unlockAndPrepareAudio() {
+      audioUnlocked = true;
+      updateAudioBtnUI();
+      var audioEl = document.getElementById('azanAudio');
+      if (!audioEl) return;
+      try {
+        audioEl.src = getAzanSrcForPrayer(activeAzanPrayer);
+        audioEl.load();
+      } catch (e) {}
+    }
+
+    function stopAzan() {
+      var audioEl = document.getElementById('azanAudio');
+      var banner = document.getElementById('azanBanner');
+      if (audioEl) {
+        try {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        } catch (e) {}
+      }
+      if (banner) {
+        banner.className = 'azan-banner';
+      }
+    }
+
+    function playMakkahAzan(prayerKey, isTest) {
+      activeAzanPrayer = prayerKey || 'Dhuhr';
+      var prayerLabel = PRAYER_NAMES_MY[activeAzanPrayer] || activeAzanPrayer;
+      var banner = document.getElementById('azanBanner');
+      var titleEl = document.getElementById('azanBannerTitle');
+      var subEl = document.getElementById('azanBannerSub');
+
+      if (titleEl) {
+        titleEl.textContent = isTest
+          ? ('Uji Azan Penuh Makkah (' + prayerLabel + ')')
+          : ('Telah Masuk Waktu ' + prayerLabel);
+      }
+      if (subEl) {
+        subEl.textContent = 'Azan penuh gaya Makkah \u2022 ' + CONFIG.cityName;
+      }
+      if (banner) {
+        banner.className = 'azan-banner visible';
+      }
+
+      if (!azanEnabled && !isTest) {
+        if (subEl) {
+          subEl.textContent = 'Mod senyap aktif (tukar dalam Tetapan untuk mainkan audio azan)';
+        }
+        return;
+      }
+
+      var audioEl = document.getElementById('azanAudio');
+      if (!audioEl) return;
+
+      try {
+        audioEl.pause();
+        audioEl.src = getAzanSrcForPrayer(activeAzanPrayer);
+        audioEl.currentTime = 0;
+        var playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(function () {
+            audioUnlocked = true;
+            updateAudioBtnUI();
+          }, function () {
+            if (subEl) {
+              subEl.textContent = 'Ketik "Main Azan" atau "Aktifkan Azan" jika audio disekat pelayar';
+            }
+          });
+        }
+      } catch (e) {
+        if (subEl) {
+          subEl.textContent = 'Pastikan fail azan-makkah.mp3 tersedia & ketik "Main Azan"';
+        }
+      }
+    }
+
+    function checkPrayerAzanTrigger(now) {
+      var todayKey = getDateKey(now);
+      var hhmm = padZero(now.getHours()) + ':' + padZero(now.getMinutes());
+      var secs = now.getSeconds();
+      var i;
+
+      // Picu tepat pada detik 00-02 apabila minit sama dengan waktu solat (kecuali Syuruk)
+      if (secs <= 2) {
+        for (i = 0; i < AZAN_PRAYER_KEYS.length; i++) {
+          var key = AZAN_PRAYER_KEYS[i];
+          if (currentTimings[key] === hhmm) {
+            var triggerId = todayKey + '_' + key + '_' + hhmm;
+            if (lastTriggeredAzanKey !== triggerId) {
+              lastTriggeredAzanKey = triggerId;
+              playMakkahAzan(key, false);
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    /* =====================================================================
        JAM, MOD MALAP & KIRAAN DETIK SOLAT SETERUSNYA
        ===================================================================== */
     function applyDimMode(now) {
@@ -686,7 +908,6 @@
         var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
         var fajrSec = timeToSeconds(currentTimings.Fajr);
         var ishaSec = timeToSeconds(currentTimings.Isha);
-        // Malap selepas Isyak hingga Subuh keesokannya
         shouldDim = (nowSec >= ishaSec || nowSec < fajrSec);
       }
 
@@ -719,6 +940,7 @@
 
       applyDimMode(now);
       updateUpcomingPrayer(now);
+      checkPrayerAzanTrigger(now);
     }
 
     function updateUpcomingPrayer(now) {
@@ -856,7 +1078,7 @@
     }
 
     /* =====================================================================
-       SLIDESHOW LATAR BELAKANG (DUA LAPISAN CROSSFADE)
+       SLIDESHOW LATAR BELAKANG MASJID DUNIA
        ===================================================================== */
     function showSlide(index) {
       if (!activeSlideList || activeSlideList.length === 0) return;
@@ -895,22 +1117,30 @@
        TETAPAN & KAWALAN UI
        ===================================================================== */
     function syncSettingsUI() {
-      var btnOnline = document.getElementById('btnOnlinePhotos');
-      var btnLocal = document.getElementById('btnLocalPhotos');
-      btnOnline.className = (photoMode === 'online') ? 'modal-btn active-mode' : 'modal-btn';
-      btnLocal.className = (photoMode === 'local') ? 'modal-btn active-mode' : 'modal-btn';
+      document.getElementById('btnAzanEnabled').className = azanEnabled ? 'modal-btn active-mode' : 'modal-btn';
+      document.getElementById('btnAzanDisabled').className = !azanEnabled ? 'modal-btn active-mode' : 'modal-btn';
 
-      var btnNormal = document.getElementById('btnDimNormal');
-      var btnAuto = document.getElementById('btnDimAuto');
-      var btnManual = document.getElementById('btnDimManual');
-      btnNormal.className = (dimMode === 'normal') ? 'modal-btn active-mode' : 'modal-btn';
-      btnAuto.className = (dimMode === 'auto') ? 'modal-btn active-mode' : 'modal-btn';
-      btnManual.className = (dimMode === 'manual') ? 'modal-btn active-mode' : 'modal-btn';
+      document.getElementById('btnMosqueOnline').className = (photoMode === 'online') ? 'modal-btn active-mode' : 'modal-btn';
+      document.getElementById('btnMosqueLocal').className = (photoMode === 'local') ? 'modal-btn active-mode' : 'modal-btn';
+
+      document.getElementById('btnDimNormal').className = (dimMode === 'normal') ? 'modal-btn active-mode' : 'modal-btn';
+      document.getElementById('btnDimAuto').className = (dimMode === 'auto') ? 'modal-btn active-mode' : 'modal-btn';
+      document.getElementById('btnDimManual').className = (dimMode === 'manual') ? 'modal-btn active-mode' : 'modal-btn';
+      updateAudioBtnUI();
+    }
+
+    function setAzanEnabled(enabled) {
+      azanEnabled = !!enabled;
+      savePref('kiosk_azan_enabled', azanEnabled ? '1' : '0');
+      if (!azanEnabled) {
+        stopAzan();
+      }
+      syncSettingsUI();
     }
 
     function setPhotoMode(mode) {
       photoMode = mode;
-      activeSlideList = (mode === 'local') ? LOCAL_IMAGES : ONLINE_IMAGES;
+      activeSlideList = (mode === 'local') ? MOSQUE_LOCAL_IMAGES : MOSQUE_ONLINE_IMAGES;
       savePref('kiosk_photo_mode', mode);
       syncSettingsUI();
       startSlideshow();
@@ -925,6 +1155,28 @@
 
     function bindEvents() {
       var modal = document.getElementById('settingsModal');
+      var audioEl = document.getElementById('azanAudio');
+
+      document.getElementById('unlockAudioBtn').onclick = function () {
+        unlockAndPrepareAudio();
+      };
+
+      document.getElementById('playAzanNowBtn').onclick = function () {
+        playMakkahAzan(activeAzanPrayer, false);
+      };
+
+      document.getElementById('stopAzanBtn').onclick = function () {
+        stopAzan();
+      };
+
+      if (audioEl) {
+        audioEl.onended = function () {
+          var banner = document.getElementById('azanBanner');
+          if (banner) {
+            banner.className = 'azan-banner';
+          }
+        };
+      }
 
       document.getElementById('openSettingsBtn').onclick = function () {
         syncSettingsUI();
@@ -942,11 +1194,24 @@
         }
       };
 
-      document.getElementById('btnOnlinePhotos').onclick = function () {
+      document.getElementById('btnAzanEnabled').onclick = function () {
+        setAzanEnabled(true);
+      };
+
+      document.getElementById('btnAzanDisabled').onclick = function () {
+        setAzanEnabled(false);
+      };
+
+      document.getElementById('btnTestAzan').onclick = function () {
+        modal.className = 'modal-backdrop';
+        playMakkahAzan('Dhuhr', true);
+      };
+
+      document.getElementById('btnMosqueOnline').onclick = function () {
         setPhotoMode('online');
       };
 
-      document.getElementById('btnLocalPhotos').onclick = function () {
+      document.getElementById('btnMosqueLocal').onclick = function () {
         setPhotoMode('local');
       };
 
@@ -974,9 +1239,12 @@
     function initKiosk() {
       document.getElementById('locationLabel').textContent = CONFIG.cityName;
 
+      var savedAzan = loadPref('kiosk_azan_enabled', '1');
+      azanEnabled = (savedAzan !== '0');
+
       var savedPhoto = loadPref('kiosk_photo_mode', 'online');
       photoMode = (savedPhoto === 'local') ? 'local' : 'online';
-      activeSlideList = (photoMode === 'local') ? LOCAL_IMAGES : ONLINE_IMAGES;
+      activeSlideList = (photoMode === 'local') ? MOSQUE_LOCAL_IMAGES : MOSQUE_ONLINE_IMAGES;
 
       var savedDim = loadPref('kiosk_dim_mode', 'auto');
       if (savedDim === 'normal' || savedDim === 'auto' || savedDim === 'manual') {
@@ -991,7 +1259,6 @@
       fetchPrayerTimes(false);
 
       setInterval(updateClockAndCountdown, 1000);
-      // Semak semula waktu solat setiap 2 jam
       setInterval(function () {
         fetchPrayerTimes(false);
       }, 2 * 60 * 60 * 1000);
