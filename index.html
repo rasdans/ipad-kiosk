@@ -332,3 +332,672 @@
       background-color: rgba(16, 185, 129, 0.34);
       border: 2px solid #34d399;
       -webkit-transform: translateY(-6px);
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    }
+
+    .prayer-card.upcoming .prayer-name {
+      color: #a7f3d0;
+    }
+
+    .prayer-card.upcoming .prayer-time {
+      color: #ffffff;
+    }
+
+    .prayer-card.upcoming .prayer-badge {
+      visibility: visible;
+      background-color: #10b981;
+      color: #06281e;
+    }
+
+    /* Modal Tetapan */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 20;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      width: 540px;
+      max-width: 92%;
+      max-height: 90%;
+      overflow-y: auto;
+      padding: 26px 28px;
+      color: #f8fafc;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .modal-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #93c5fd;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .modal-actions {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+
+    .modal-btn {
+      background-color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .modal-btn.active-mode {
+      background-color: #059669;
+      border-color: #34d399;
+    }
+
+    .modal-close {
+      margin-top: 10px;
+      background-color: #475569;
+      border: none;
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    @media screen and (max-width: 900px) {
+      .digital-clock { font-size: 92px; }
+      .clock-seconds { font-size: 38px; }
+      .prayer-time { font-size: 24px; }
+      .next-prayer-box { min-width: 220px; padding: 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dua Lapisan Slideshow Gambar Latar Belakang -->
+  <div id="bgLayer1" class="bg-layer active"></div>
+  <div id="bgLayer2" class="bg-layer"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Antaramuka Utama -->
+  <div class="main-container">
+    <div class="top-bar">
+      <div class="location-badge" id="locationLabel">Kuwana, Mie &bull; Jepun</div>
+      <div class="status-group">
+        <span class="status-text" id="apiStatus">Menyemak waktu solat...</span>
+        <button type="button" class="settings-btn" id="openSettingsBtn">Tetapan</button>
+      </div>
+    </div>
+
+    <div class="center-hero">
+      <div class="clock-section">
+        <div class="digital-clock">
+          <span id="clockMain">00:00</span><span class="clock-seconds" id="clockSec">00</span>
+        </div>
+        <div class="date-gregorian" id="dateGregorian">Memuatkan tarikh...</div>
+        <div class="date-hijri" id="dateHijri">Memuatkan tarikh Hijrah...</div>
+      </div>
+
+      <div class="next-prayer-box">
+        <div class="next-label">Solat Seterusnya</div>
+        <div class="next-name" id="nextPrayerName">--</div>
+        <div class="next-countdown" id="nextPrayerCountdown">--:--:--</div>
+      </div>
+    </div>
+
+    <div class="prayer-grid">
+      <div class="prayer-card" id="card-Fajr">
+        <div class="prayer-name">Subuh</div>
+        <div class="prayer-time" id="time-Fajr">--:--</div>
+        <div class="prayer-badge">Seterusnya</div>
+      </div>
+      <div class="prayer-card" id="card-Sunrise">
+        <div class="prayer-name">Syuruk</div>
+        <div class="prayer-time" id="time-Sunrise">--:--</div>
+        <div class="prayer-badge">Seterusnya</div>
+      </div>
+      <div class="prayer-card" id="card-Dhuhr">
+        <div class="prayer-name">Zohor</div>
+        <div class="prayer-time" id="time-Dhuhr">--:--</div>
+        <div class="prayer-badge">Seterusnya</div>
+      </div>
+      <div class="prayer-card" id="card-Asr">
+        <div class="prayer-name">Asar</div>
+        <div class="prayer-time" id="time-Asr">--:--</div>
+        <div class="prayer-badge">Seterusnya</div>
+      </div>
+      <div class="prayer-card" id="card-Maghrib">
+        <div class="prayer-name">Maghrib</div>
+        <div class="prayer-time" id="time-Maghrib">--:--</div>
+        <div class="prayer-badge">Seterusnya</div>
+      </div>
+      <div class="prayer-card" id="card-Isha">
+        <div class="prayer-name">Isyak</div>
+        <div class="prayer-time" id="time-Isha">--:--</div>
+        <div class="prayer-badge">Seterusnya</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lapisan Mod Malap -->
+  <div class="dim-overlay" id="dimOverlay"></div>
+
+  <!-- Modal Tetapan -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div class="modal-title">Tetapan Paparan iPad</div>
+      <div class="modal-desc">
+        Pilih sumber gambar latar belakang (bertukar setiap 15 saat) dan mod kecerahan skrin. Untuk gambar peribadi, letakkan fail <b>gambar1.jpg</b> hingga <b>gambar5.jpg</b> dalam folder yang sama dengan fail HTML ini.
+      </div>
+
+      <div class="modal-section-label">Sumber Gambar</div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" id="btnOnlinePhotos">Gambar Pemandangan Online (Lalai)</button>
+        <button type="button" class="modal-btn" id="btnLocalPhotos">Gambar Folder Tempatan (gambar1.jpg - gambar5.jpg)</button>
+      </div>
+
+      <div class="modal-section-label">Mod Kecerahan</div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" id="btnDimNormal">Normal (Siang / Penuh)</button>
+        <button type="button" class="modal-btn" id="btnDimAuto">Auto Malam (Malap selepas Isyak hingga Subuh)</button>
+        <button type="button" class="modal-btn" id="btnDimManual">Malap Sentiasa</button>
+      </div>
+
+      <div class="modal-section-label">Data Waktu Solat</div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" id="btnRefreshApi">Kemas Kini Waktu Solat Sekarang</button>
+        <button type="button" class="modal-close" id="closeSettingsBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       KONFIGURASI UTAMA (ES5 TULEN - SERASI iOS 12 SAFARI)
+       ===================================================================== */
+    var CONFIG = {
+      cityName: 'Kuwana, Mie \u2022 Jepun',
+      latitude: 35.0622,
+      longitude: 136.6836,
+      method: 3, // Muslim World League
+      slideIntervalMs: 15000
+    };
+
+    var ONLINE_IMAGES = [
+      'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1024&q=80',
+      'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1024&q=80'
+    ];
+
+    var LOCAL_IMAGES = [
+      'gambar1.jpg',
+      'gambar2.jpg',
+      'gambar3.jpg',
+      'gambar4.jpg',
+      'gambar5.jpg'
+    ];
+
+    var FALLBACK_TIMINGS = {
+      Fajr: '05:12',
+      Sunrise: '06:38',
+      Dhuhr: '11:46',
+      Asr: '14:28',
+      Maghrib: '16:51',
+      Isha: '18:13'
+    };
+
+    var PRAYER_KEYS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+    var PRAYER_NAMES_MY = {
+      Fajr: 'Subuh',
+      Sunrise: 'Syuruk',
+      Dhuhr: 'Zohor',
+      Asr: 'Asar',
+      Maghrib: 'Maghrib',
+      Isha: 'Isyak'
+    };
+    var HARI_MY = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+    var BULAN_MY = [
+      'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+      'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+    ];
+    var BULAN_HIJRAH_MY = [
+      'Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir',
+      'Jamadilawal', 'Jamadilakhir', 'Rejab', 'Syaaban',
+      'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijah'
+    ];
+
+    var currentTimings = FALLBACK_TIMINGS;
+    var lastFetchedDateKey = '';
+    var photoMode = 'online';
+    var dimMode = 'auto'; // 'normal' | 'auto' | 'manual'
+    var activeSlideList = ONLINE_IMAGES;
+    var currentSlideIndex = 0;
+    var activeBgLayer = 1;
+    var slideTimer = null;
+
+    /* =====================================================================
+       STORAN SELAMAT (localStorage)
+       ===================================================================== */
+    function loadPref(key, defaultVal) {
+      try {
+        if (window.localStorage) {
+          var val = window.localStorage.getItem(key);
+          if (val !== null && val !== '') return val;
+        }
+      } catch (e) {}
+      return defaultVal;
+    }
+
+    function savePref(key, val) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, val);
+        }
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       BANTUAN FORMAT MASA & TARIKH
+       ===================================================================== */
+    function padZero(num) {
+      return num < 10 ? '0' + num : '' + num;
+    }
+
+    function getDateKey(dateObj) {
+      return dateObj.getFullYear() + '-' + padZero(dateObj.getMonth() + 1) + '-' + padZero(dateObj.getDate());
+    }
+
+    function cleanTimeString(rawTime) {
+      if (!rawTime) return '00:00';
+      return rawTime.split(' ')[0].substring(0, 5);
+    }
+
+    function timeToSeconds(hhmm) {
+      var parts = hhmm.split(':');
+      var h = parseInt(parts[0], 10) || 0;
+      var m = parseInt(parts[1], 10) || 0;
+      return h * 3600 + m * 60;
+    }
+
+    function formatDuration(totalSec) {
+      if (totalSec < 0) totalSec = 0;
+      var h = Math.floor(totalSec / 3600);
+      var m = Math.floor((totalSec % 3600) / 60);
+      var s = totalSec % 60;
+      return padZero(h) + ':' + padZero(m) + ':' + padZero(s);
+    }
+
+    /* =====================================================================
+       JAM, MOD MALAP & KIRAAN DETIK SOLAT SETERUSNYA
+       ===================================================================== */
+    function applyDimMode(now) {
+      var shouldDim = false;
+      if (dimMode === 'manual') {
+        shouldDim = true;
+      } else if (dimMode === 'auto') {
+        var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        var fajrSec = timeToSeconds(currentTimings.Fajr);
+        var ishaSec = timeToSeconds(currentTimings.Isha);
+        // Malap selepas Isyak hingga Subuh keesokannya
+        shouldDim = (nowSec >= ishaSec || nowSec < fajrSec);
+      }
+
+      if (shouldDim) {
+        document.body.className = 'dim-active';
+      } else {
+        document.body.className = '';
+      }
+    }
+
+    function updateClockAndCountdown() {
+      var now = new Date();
+      var hours = padZero(now.getHours());
+      var mins = padZero(now.getMinutes());
+      var secs = padZero(now.getSeconds());
+
+      document.getElementById('clockMain').textContent = hours + ':' + mins;
+      document.getElementById('clockSec').textContent = secs;
+
+      var dayName = HARI_MY[now.getDay()];
+      var dayNum = now.getDate();
+      var monthName = BULAN_MY[now.getMonth()];
+      var yearNum = now.getFullYear();
+      document.getElementById('dateGregorian').textContent = dayName + ', ' + dayNum + ' ' + monthName + ' ' + yearNum;
+
+      var todayKey = getDateKey(now);
+      if (lastFetchedDateKey !== '' && lastFetchedDateKey !== todayKey) {
+        fetchPrayerTimes(false);
+      }
+
+      applyDimMode(now);
+      updateUpcomingPrayer(now);
+    }
+
+    function updateUpcomingPrayer(now) {
+      var currentTotalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      var nextKey = null;
+      var diffSeconds = 0;
+      var i;
+
+      for (i = 0; i < PRAYER_KEYS.length; i++) {
+        var key = PRAYER_KEYS[i];
+        var pTime = currentTimings[key];
+        if (pTime) {
+          var pSec = timeToSeconds(pTime);
+          if (pSec > currentTotalSeconds) {
+            nextKey = key;
+            diffSeconds = pSec - currentTotalSeconds;
+            break;
+          }
+        }
+      }
+
+      var allPassedToday = false;
+      if (!nextKey) {
+        allPassedToday = true;
+        nextKey = 'Fajr';
+        var fajrSec = timeToSeconds(currentTimings.Fajr);
+        diffSeconds = (86400 - currentTotalSeconds) + fajrSec;
+      }
+
+      var foundUpcoming = false;
+      for (i = 0; i < PRAYER_KEYS.length; i++) {
+        var pKey = PRAYER_KEYS[i];
+        var cardEl = document.getElementById('card-' + pKey);
+        if (!cardEl) continue;
+
+        if (!allPassedToday && pKey === nextKey) {
+          cardEl.className = 'prayer-card upcoming';
+          foundUpcoming = true;
+        } else if (!allPassedToday && !foundUpcoming) {
+          cardEl.className = 'prayer-card past';
+        } else {
+          cardEl.className = 'prayer-card';
+        }
+      }
+
+      document.getElementById('nextPrayerName').textContent = PRAYER_NAMES_MY[nextKey] || nextKey;
+      document.getElementById('nextPrayerCountdown').textContent = formatDuration(diffSeconds);
+    }
+
+    /* =====================================================================
+       PAPARAN JADUAL WAKTU SOLAT & TARIKH HIJRAH
+       ===================================================================== */
+    function renderTimings(timings) {
+      var i;
+      for (i = 0; i < PRAYER_KEYS.length; i++) {
+        var key = PRAYER_KEYS[i];
+        var formatted = cleanTimeString(timings[key]);
+        currentTimings[key] = formatted;
+        var el = document.getElementById('time-' + key);
+        if (el) {
+          el.textContent = formatted;
+        }
+      }
+      updateUpcomingPrayer(new Date());
+    }
+
+    function renderHijriDate(hijriObj) {
+      if (!hijriObj || !hijriObj.date) {
+        document.getElementById('dateHijri').textContent = 'Tarikh Hijrah tidak tersedia';
+        return;
+      }
+      var day = hijriObj.day || '';
+      var monthNum = hijriObj.month && hijriObj.month.number ? parseInt(hijriObj.month.number, 10) : 0;
+      var monthName = (monthNum >= 1 && monthNum <= 12)
+        ? BULAN_HIJRAH_MY[monthNum - 1]
+        : (hijriObj.month && hijriObj.month.en ? hijriObj.month.en : '');
+      var year = hijriObj.year || '';
+      document.getElementById('dateHijri').textContent = day + ' ' + monthName + ' ' + year + ' H';
+    }
+
+    /* =====================================================================
+       AMBIL DATA WAKTU SOLAT DARI ALADHAN API (XHR ES5)
+       ===================================================================== */
+    function fetchPrayerTimes(isManualRefresh) {
+      var now = new Date();
+      var dateStr = padZero(now.getDate()) + '-' + padZero(now.getMonth() + 1) + '-' + now.getFullYear();
+      var url = 'https://api.aladhan.com/v1/timings/' + dateStr +
+        '?latitude=' + CONFIG.latitude +
+        '&longitude=' + CONFIG.longitude +
+        '&method=' + CONFIG.method;
+
+      var statusEl = document.getElementById('apiStatus');
+      statusEl.textContent = isManualRefresh ? 'Mengemas kini...' : 'Menyemak waktu solat...';
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.timeout = 8000;
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var json = JSON.parse(xhr.responseText);
+            if (json && json.code === 200 && json.data && json.data.timings) {
+              renderTimings(json.data.timings);
+              renderHijriDate(json.data.date ? json.data.date.hijri : null);
+              lastFetchedDateKey = getDateKey(new Date());
+              statusEl.textContent = 'Dikemas kini ' + padZero(now.getHours()) + ':' + padZero(now.getMinutes());
+              return;
+            }
+          } catch (e) {}
+        }
+
+        renderTimings(FALLBACK_TIMINGS);
+        statusEl.textContent = 'Mod sandaran (tiada sambungan)';
+      };
+
+      xhr.ontimeout = function () {
+        renderTimings(FALLBACK_TIMINGS);
+        statusEl.textContent = 'Tamat masa (mod sandaran)';
+      };
+
+      xhr.onerror = function () {
+        renderTimings(FALLBACK_TIMINGS);
+        statusEl.textContent = 'Mod sandaran (luar talian)';
+      };
+
+      try {
+        xhr.send(null);
+      } catch (err) {
+        renderTimings(FALLBACK_TIMINGS);
+        statusEl.textContent = 'Mod sandaran';
+      }
+    }
+
+    /* =====================================================================
+       SLIDESHOW LATAR BELAKANG (DUA LAPISAN CROSSFADE)
+       ===================================================================== */
+    function showSlide(index) {
+      if (!activeSlideList || activeSlideList.length === 0) return;
+      var safeIndex = ((index % activeSlideList.length) + activeSlideList.length) % activeSlideList.length;
+      currentSlideIndex = safeIndex;
+      var imgUrl = activeSlideList[currentSlideIndex];
+
+      var layer1 = document.getElementById('bgLayer1');
+      var layer2 = document.getElementById('bgLayer2');
+
+      if (activeBgLayer === 1) {
+        layer2.style.backgroundImage = 'url("' + imgUrl + '")';
+        layer2.className = 'bg-layer active';
+        layer1.className = 'bg-layer';
+        activeBgLayer = 2;
+      } else {
+        layer1.style.backgroundImage = 'url("' + imgUrl + '")';
+        layer1.className = 'bg-layer active';
+        layer2.className = 'bg-layer';
+        activeBgLayer = 1;
+      }
+    }
+
+    function startSlideshow() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+      showSlide(0);
+      slideTimer = setInterval(function () {
+        showSlide(currentSlideIndex + 1);
+      }, CONFIG.slideIntervalMs);
+    }
+
+    /* =====================================================================
+       TETAPAN & KAWALAN UI
+       ===================================================================== */
+    function syncSettingsUI() {
+      var btnOnline = document.getElementById('btnOnlinePhotos');
+      var btnLocal = document.getElementById('btnLocalPhotos');
+      btnOnline.className = (photoMode === 'online') ? 'modal-btn active-mode' : 'modal-btn';
+      btnLocal.className = (photoMode === 'local') ? 'modal-btn active-mode' : 'modal-btn';
+
+      var btnNormal = document.getElementById('btnDimNormal');
+      var btnAuto = document.getElementById('btnDimAuto');
+      var btnManual = document.getElementById('btnDimManual');
+      btnNormal.className = (dimMode === 'normal') ? 'modal-btn active-mode' : 'modal-btn';
+      btnAuto.className = (dimMode === 'auto') ? 'modal-btn active-mode' : 'modal-btn';
+      btnManual.className = (dimMode === 'manual') ? 'modal-btn active-mode' : 'modal-btn';
+    }
+
+    function setPhotoMode(mode) {
+      photoMode = mode;
+      activeSlideList = (mode === 'local') ? LOCAL_IMAGES : ONLINE_IMAGES;
+      savePref('kiosk_photo_mode', mode);
+      syncSettingsUI();
+      startSlideshow();
+    }
+
+    function setDimMode(mode) {
+      dimMode = mode;
+      savePref('kiosk_dim_mode', mode);
+      syncSettingsUI();
+      applyDimMode(new Date());
+    }
+
+    function bindEvents() {
+      var modal = document.getElementById('settingsModal');
+
+      document.getElementById('openSettingsBtn').onclick = function () {
+        syncSettingsUI();
+        modal.className = 'modal-backdrop open';
+      };
+
+      document.getElementById('closeSettingsBtn').onclick = function () {
+        modal.className = 'modal-backdrop';
+      };
+
+      modal.onclick = function (e) {
+        var target = e.target || e.srcElement;
+        if (target === modal) {
+          modal.className = 'modal-backdrop';
+        }
+      };
+
+      document.getElementById('btnOnlinePhotos').onclick = function () {
+        setPhotoMode('online');
+      };
+
+      document.getElementById('btnLocalPhotos').onclick = function () {
+        setPhotoMode('local');
+      };
+
+      document.getElementById('btnDimNormal').onclick = function () {
+        setDimMode('normal');
+      };
+
+      document.getElementById('btnDimAuto').onclick = function () {
+        setDimMode('auto');
+      };
+
+      document.getElementById('btnDimManual').onclick = function () {
+        setDimMode('manual');
+      };
+
+      document.getElementById('btnRefreshApi').onclick = function () {
+        fetchPrayerTimes(true);
+        modal.className = 'modal-backdrop';
+      };
+    }
+
+    /* =====================================================================
+       INISIALISASI
+       ===================================================================== */
+    function initKiosk() {
+      document.getElementById('locationLabel').textContent = CONFIG.cityName;
+
+      var savedPhoto = loadPref('kiosk_photo_mode', 'online');
+      photoMode = (savedPhoto === 'local') ? 'local' : 'online';
+      activeSlideList = (photoMode === 'local') ? LOCAL_IMAGES : ONLINE_IMAGES;
+
+      var savedDim = loadPref('kiosk_dim_mode', 'auto');
+      if (savedDim === 'normal' || savedDim === 'auto' || savedDim === 'manual') {
+        dimMode = savedDim;
+      }
+
+      bindEvents();
+      syncSettingsUI();
+      renderTimings(FALLBACK_TIMINGS);
+      updateClockAndCountdown();
+      startSlideshow();
+      fetchPrayerTimes(false);
+
+      setInterval(updateClockAndCountdown, 1000);
+      // Semak semula waktu solat setiap 2 jam
+      setInterval(function () {
+        fetchPrayerTimes(false);
+      }, 2 * 60 * 60 * 1000);
+    }
+
+    window.onload = initKiosk;
+  </script>
+</body>
+</html>
