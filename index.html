@@ -140,6 +140,7 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: 0.4px;
+      text-align: center;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
     }
 
@@ -168,6 +169,7 @@
       font-size: 14px;
       font-weight: 600;
       margin-left: 8px;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -234,6 +236,7 @@
       font-size: 14px;
       font-weight: 700;
       margin-left: 10px;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -323,7 +326,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Bahagian Bawah: 6 Kad Waktu Solat */
+    /* Bahagian Bawah: 6 Kad Waktu Solat (Teks Center Sepenuhnya) */
     .prayer-grid {
       display: -webkit-box;
       display: -webkit-flex;
@@ -331,6 +334,9 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
+      -webkit-box-align: stretch;
+      -webkit-align-items: stretch;
+      align-items: stretch;
       width: 100%;
     }
 
@@ -341,9 +347,22 @@
       background-color: rgba(15, 23, 42, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
-      padding: 18px 10px;
+      padding: 18px 8px;
       margin: 0 7px;
       text-align: center;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
       -webkit-transition: all 0.35s ease;
       transition: all 0.35s ease;
     }
@@ -359,18 +378,22 @@
     .prayer-card.past {
       background-color: rgba(15, 23, 42, 0.5);
       border-color: rgba(255, 255, 255, 0.1);
-      opacity: 0.74;
+      opacity: 0.72;
     }
 
     .prayer-name {
+      width: 100%;
+      text-align: center;
       font-size: 18px;
       font-weight: 600;
-      color: rgba(248, 250, 252, 0.88);
+      color: rgba(248, 250, 252, 0.9);
       letter-spacing: 0.5px;
       margin-bottom: 8px;
     }
 
     .prayer-time {
+      width: 100%;
+      text-align: center;
       font-size: 32px;
       font-weight: 700;
       color: #ffffff;
@@ -387,9 +410,35 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
+      text-align: center;
       visibility: hidden;
     }
 
+    /* Kad Waktu Solat Yang Sedang Aktif (Warna Biru/Emas Menyerlah) */
+    .prayer-card.active-prayer {
+      opacity: 1;
+      background-color: rgba(37, 99, 235, 0.45);
+      border: 2px solid #93c5fd;
+      -webkit-transform: translateY(-6px);
+      transform: translateY(-6px);
+      box-shadow: 0 10px 26px rgba(59, 130, 246, 0.45);
+    }
+
+    .prayer-card.active-prayer .prayer-name {
+      color: #fde047;
+    }
+
+    .prayer-card.active-prayer .prayer-time {
+      color: #ffffff;
+    }
+
+    .prayer-card.active-prayer .prayer-badge {
+      visibility: visible;
+      background-color: #facc15;
+      color: #1e293b;
+    }
+
+    /* Kad Waktu Solat Seterusnya (Hijau Zamrud) */
     .prayer-card.upcoming {
       opacity: 1;
       background-color: rgba(16, 185, 129, 0.34);
@@ -656,13 +705,11 @@
       slideIntervalMs: 15000
     };
 
-    /* Letakkan fail MP3 azan penuh gaya Makkah ke folder repo (contoh: azan-makkah.mp3) */
     var AZAN_AUDIO = {
       regular: 'azan-makkah.mp3',
-      fajr: 'azan-subuh-makkah.mp3' // jika tiada, kod akan automatik guna regular
+      fajr: 'azan-subuh-makkah.mp3'
     };
 
-    /* Gambar masjid-masjid di dunia (online + fallback tempatan masjid1.jpg - masjid5.jpg) */
     var MOSQUE_ONLINE_IMAGES = [
       'https://images.unsplash.com/photo-1591604125445-52c039b365bd?auto=format&fit=crop&w=1024&q=80',
       'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1024&q=80',
@@ -881,7 +928,6 @@
       var secs = now.getSeconds();
       var i;
 
-      // Picu tepat pada detik 00-02 apabila minit sama dengan waktu solat (kecuali Syuruk)
       if (secs <= 2) {
         for (i = 0; i < AZAN_PRAYER_KEYS.length; i++) {
           var key = AZAN_PRAYER_KEYS[i];
@@ -898,7 +944,7 @@
     }
 
     /* =====================================================================
-       JAM, MOD MALAP & KIRAAN DETIK SOLAT SETERUSNYA
+       JAM, MOD MALAP & KIRAAN DETIK SOLAT SETERUSNYA / AKTIF
        ===================================================================== */
     function applyDimMode(now) {
       var shouldDim = false;
@@ -943,6 +989,23 @@
       checkPrayerAzanTrigger(now);
     }
 
+    function getCurrentActivePrayerKey(currentTotalSeconds) {
+      var activeKey = null;
+      var i;
+      for (i = 0; i < PRAYER_KEYS.length; i++) {
+        var key = PRAYER_KEYS[i];
+        var pTime = currentTimings[key];
+        if (pTime && timeToSeconds(pTime) <= currentTotalSeconds) {
+          activeKey = key;
+        }
+      }
+      // Selepas Isyak sehingga sebelum Subuh esoknya, waktu Isyak masih aktif
+      if (!activeKey) {
+        activeKey = 'Isha';
+      }
+      return activeKey;
+    }
+
     function updateUpcomingPrayer(now) {
       var currentTotalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       var nextKey = null;
@@ -970,19 +1033,29 @@
         diffSeconds = (86400 - currentTotalSeconds) + fajrSec;
       }
 
+      var currentActiveKey = getCurrentActivePrayerKey(currentTotalSeconds);
       var foundUpcoming = false;
+
       for (i = 0; i < PRAYER_KEYS.length; i++) {
         var pKey = PRAYER_KEYS[i];
         var cardEl = document.getElementById('card-' + pKey);
         if (!cardEl) continue;
 
+        var badgeEl = cardEl.getElementsByClassName('prayer-badge')[0];
+
         if (!allPassedToday && pKey === nextKey) {
           cardEl.className = 'prayer-card upcoming';
+          if (badgeEl) badgeEl.textContent = 'Seterusnya';
           foundUpcoming = true;
+        } else if (pKey === currentActiveKey) {
+          cardEl.className = 'prayer-card active-prayer';
+          if (badgeEl) badgeEl.textContent = 'Tengah Aktif';
         } else if (!allPassedToday && !foundUpcoming) {
           cardEl.className = 'prayer-card past';
+          if (badgeEl) badgeEl.textContent = 'Seterusnya';
         } else {
           cardEl.className = 'prayer-card';
+          if (badgeEl) badgeEl.textContent = 'Seterusnya';
         }
       }
 
