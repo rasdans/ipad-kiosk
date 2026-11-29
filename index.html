@@ -397,7 +397,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Ikon Kanak-Kanak (SVG ringkas & jelas: 晴れ / 曇り / 雨) */
     .kid-icon-wrap {
       display: -webkit-box;
       display: -webkit-flex;
@@ -428,7 +427,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Suhu Tinggi (Merah) & Suhu Rendah (Biru) */
     .temp-stack {
       display: -webkit-box;
       display: -webkit-flex;
@@ -696,7 +694,7 @@
       background-color: #1e293b;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
-      width: 580px;
+      width: 560px;
       max-width: 92%;
       max-height: 90%;
       overflow-y: auto;
@@ -724,7 +722,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       color: #93c5fd;
-      margin-top: 10px;
+      margin-top: 12px;
       margin-bottom: 7px;
     }
 
@@ -756,38 +754,58 @@
       border-color: #34d399;
     }
 
-    .weather-edit-grid {
+    .loc-form-box {
+      background-color: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .loc-row-2 {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin-bottom: 8px;
     }
 
-    .weather-edit-col {
+    .loc-col {
       -webkit-box-flex: 1;
       -webkit-flex: 1;
       flex: 1;
-      background-color: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px;
     }
 
-    .weather-edit-col:first-child {
+    .loc-col:first-child {
       margin-right: 6px;
     }
 
-    .weather-edit-col:last-child {
+    .loc-col:last-child {
       margin-left: 6px;
     }
 
-    .w-day-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f8fafc;
+    .preset-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .preset-chip {
+      background-color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
     }
 
     .w-input-label {
@@ -800,7 +818,7 @@
 
     .w-input {
       width: 100%;
-      padding: 6px 8px;
+      padding: 7px 9px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background-color: #0f172a;
@@ -888,14 +906,11 @@
               </tr>
             </thead>
             <tbody>
-              <!-- Baris 1: 天気 (Simbol kanak-kanak + 晴れ / 曇り / 雨) -->
               <tr>
                 <td class="w-row-label">天気</td>
                 <td id="cellTodayWeather"></td>
                 <td id="cellTomorrowWeather"></td>
               </tr>
-
-              <!-- Baris 2: 気温 (最高 Merah / 最低 Biru) -->
               <tr>
                 <td class="w-row-label">気温<br>(℃)</td>
                 <td>
@@ -911,15 +926,11 @@
                   </div>
                 </td>
               </tr>
-
-              <!-- Baris 3: 降水量 -->
               <tr>
                 <td class="w-row-label">降水量</td>
                 <td class="w-cell-value" id="wTodayRain">0 mm</td>
                 <td class="w-cell-value" id="wTomorrowRain">0 mm</td>
               </tr>
-
-              <!-- Baris 4: 風向 / 風速（m/s） -->
               <tr>
                 <td class="w-row-label">風向<br>風速（m/s）</td>
                 <td>
@@ -994,7 +1005,35 @@
     <div class="modal-box">
       <div class="modal-title">Tetapan Paparan &amp; Azan iPad</div>
       <div class="modal-desc">
-        Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b>. Jadual cuaca memaparkan <b>今日</b> dan <b>明日</b> dengan simbol kanak-kanak (<b>晴れ / 曇り / 雨</b>), suhu tinggi merah &amp; rendah biru, <b>降水量</b>, serta <b>風向・風速（m/s）</b> (utamakan 9時〜15時).
+        Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b>. Lokasi yang dikemas kini akan digunakan secara automatik untuk <b>Waktu Solat</b> dan <b>Weather Forecast</b>.
+      </div>
+
+      <div class="modal-section-label">Kemas Kini Lokasi (Waktu Solat &amp; Weather Forecast)</div>
+      <div class="loc-form-box">
+        <label class="w-input-label" for="inputLocName">Nama Lokasi</label>
+        <input type="text" class="w-input" id="inputLocName" value="Kuwana, Mie &bull; Jepun">
+
+        <div class="loc-row-2">
+          <div class="loc-col">
+            <label class="w-input-label" for="inputLat">Latitude</label>
+            <input type="number" step="0.0001" class="w-input" id="inputLat" value="35.0622">
+          </div>
+          <div class="loc-col">
+            <label class="w-input-label" for="inputLon">Longitude</label>
+            <input type="number" step="0.0001" class="w-input" id="inputLon" value="136.6836">
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-chip" id="presetKuwana">Kuwana, Mie</button>
+          <button type="button" class="preset-chip" id="presetNagoya">Nagoya, Aichi</button>
+          <button type="button" class="preset-chip" id="presetTokyo">Tokyo</button>
+          <button type="button" class="preset-chip" id="presetShahAlam">Shah Alam</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="modal-btn active-mode" id="btnSaveLocation">Kemas Kini Lokasi</button>
+        </div>
       </div>
 
       <div class="modal-section-label">Azan Gaya Makkah</div>
@@ -1017,44 +1056,7 @@
         <button type="button" class="modal-btn" id="btnDimManual">Malap Sentiasa</button>
       </div>
 
-      <div class="modal-section-label">天気予報（今日・明日）設定 / Kemas Kini</div>
-      <div class="weather-edit-grid">
-        <div class="weather-edit-col">
-          <div class="w-day-label">今日（Today）</div>
-          <label class="w-input-label" for="editTodayCond">天気 (晴れ / 曇り / 雨)</label>
-          <input type="text" class="w-input" id="editTodayCond" value="晴れ">
-          <label class="w-input-label" for="editTodayHigh">最高気温 (℃ - 赤)</label>
-          <input type="number" class="w-input" id="editTodayHigh" value="12">
-          <label class="w-input-label" for="editTodayLow">最低気温 (℃ - 青)</label>
-          <input type="number" class="w-input" id="editTodayLow" value="7">
-          <label class="w-input-label" for="editTodayRain">降水量 (mm)</label>
-          <input type="number" step="0.1" class="w-input" id="editTodayRain" value="0">
-          <label class="w-input-label" for="editTodayWindDir">風向 (例: 北北東)</label>
-          <input type="text" class="w-input" id="editTodayWindDir" value="北北東">
-          <label class="w-input-label" for="editTodayWindSpd">9〜15時 最大風速 (m/s)</label>
-          <input type="number" step="0.1" class="w-input" id="editTodayWindSpd" value="2">
-        </div>
-
-        <div class="weather-edit-col">
-          <div class="w-day-label">明日（Tomorrow）</div>
-          <label class="w-input-label" for="editTomorrowCond">天気 (晴れ / 曇り / 雨)</label>
-          <input type="text" class="w-input" id="editTomorrowCond" value="晴れ">
-          <label class="w-input-label" for="editTomorrowHigh">最高気温 (℃ - 赤)</label>
-          <input type="number" class="w-input" id="editTomorrowHigh" value="14">
-          <label class="w-input-label" for="editTomorrowLow">最低気温 (℃ - 青)</label>
-          <input type="number" class="w-input" id="editTomorrowLow" value="3">
-          <label class="w-input-label" for="editTomorrowRain">降水量 (mm)</label>
-          <input type="number" step="0.1" class="w-input" id="editTomorrowRain" value="0">
-          <label class="w-input-label" for="editTomorrowWindDir">風向 (例: 北北東)</label>
-          <input type="text" class="w-input" id="editTomorrowWindDir" value="北北東">
-          <label class="w-input-label" for="editTomorrowWindSpd">9〜15時 最大風速 (m/s)</label>
-          <input type="number" step="0.1" class="w-input" id="editTomorrowWindSpd" value="2">
-        </div>
-      </div>
       <div class="modal-actions">
-        <button type="button" class="modal-btn" id="btnSaveWeatherManual">Simpan Data Cuaca Manual</button>
-        <button type="button" class="modal-btn" id="btnAutoFetchWeather">Muat Semula Cuaca Automatik</button>
-        <button type="button" class="modal-btn" id="btnRefreshApi">Kemas Kini Waktu Solat Sekarang</button>
         <button type="button" class="modal-close" id="closeSettingsBtn">Tutup</button>
       </div>
     </div>
@@ -1064,12 +1066,20 @@
     /* =====================================================================
        KONFIGURASI UTAMA (ES5 TULEN - SERASI iOS 12 SAFARI)
        ===================================================================== */
-    var CONFIG = {
+    var DEFAULT_CONFIG = {
       cityName: 'Kuwana, Mie \u2022 Jepun',
       latitude: 35.0622,
       longitude: 136.6836,
       method: 3, // Muslim World League
       slideIntervalMs: 15000
+    };
+
+    var CONFIG = {
+      cityName: DEFAULT_CONFIG.cityName,
+      latitude: DEFAULT_CONFIG.latitude,
+      longitude: DEFAULT_CONFIG.longitude,
+      method: DEFAULT_CONFIG.method,
+      slideIntervalMs: DEFAULT_CONFIG.slideIntervalMs
     };
 
     var AZAN_AUDIO = {
@@ -1150,7 +1160,6 @@
       tomorrow: { cond: '晴れ', high: 14, low: 3, rainMm: 0, windDir: '北北東', windSpd: 2 },
       sourceLabel: '9時〜15時 風速重視'
     };
-    var weatherManualOverride = false;
     var lastFetchedDateKey = '';
     var photoMode = 'online';
     var dimMode = 'auto';
@@ -1223,12 +1232,55 @@
     }
 
     /* =====================================================================
+       PENGURUSAN LOKASI (WAKTU SOLAT & WEATHER FORECAST)
+       ===================================================================== */
+    function applyLocationHeader() {
+      document.getElementById('locationLabel').textContent = CONFIG.cityName;
+      document.title = 'Paparan Meja - Jam & Waktu Solat ' + CONFIG.cityName;
+    }
+
+    function syncLocationInputs() {
+      document.getElementById('inputLocName').value = CONFIG.cityName;
+      document.getElementById('inputLat').value = CONFIG.latitude;
+      document.getElementById('inputLon').value = CONFIG.longitude;
+    }
+
+    function saveAndApplyLocation() {
+      var nameVal = (document.getElementById('inputLocName').value || '').replace(/^\s+|\s+$/g, '');
+      var latVal = parseFloat(document.getElementById('inputLat').value);
+      var lonVal = parseFloat(document.getElementById('inputLon').value);
+
+      if (isNaN(latVal) || latVal < -90 || latVal > 90) {
+        latVal = DEFAULT_CONFIG.latitude;
+      }
+      if (isNaN(lonVal) || lonVal < -180 || lonVal > 180) {
+        lonVal = DEFAULT_CONFIG.longitude;
+      }
+      if (!nameVal) {
+        nameVal = latVal.toFixed(2) + ', ' + lonVal.toFixed(2);
+      }
+
+      CONFIG.cityName = nameVal;
+      CONFIG.latitude = latVal;
+      CONFIG.longitude = lonVal;
+
+      savePref('kiosk_loc_name', CONFIG.cityName);
+      savePref('kiosk_loc_lat', String(CONFIG.latitude));
+      savePref('kiosk_loc_lon', String(CONFIG.longitude));
+
+      applyLocationHeader();
+      syncLocationInputs();
+      fetchPrayerTimes(true);
+      fetchWeatherForecastJp();
+    }
+
+    /* =====================================================================
        WEATHER FORECAST (今日・明日) + SIMBOL KANAK-KANAK (晴れ / 曇り / 雨)
        ===================================================================== */
     function normalizeCondJp(condText) {
       var s = condText || '';
       if (s.indexOf('雨') !== -1) return '雨';
-      if (s.indexOf('曇') !== -1 || s.indexOf(' mendung') !== -1) return '曇り';
+      if (s.indexOf('曇') !== -1) return '曇り';
       if (s.indexOf('晴') !== -1) return '晴れ';
       return '晴れ';
     }
@@ -1254,7 +1306,6 @@
     function getKidWeatherSvg(condJp) {
       var kind = normalizeCondJp(condJp);
       if (kind === '雨') {
-        // Ikon payung + titisan hujan mesra kanak-kanak
         return '<svg class="kid-icon-svg" viewBox="0 0 40 40" aria-hidden="true">' +
           '<path d="M8 19 C8 11, 32 11, 32 19 Z" fill="#60a5fa" stroke="#bfdbfe" stroke-width="1.5"/>' +
           '<line x1="20" y1="19" x2="20" y2="27" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>' +
@@ -1265,12 +1316,10 @@
           '</svg>';
       }
       if (kind === '曇り') {
-        // Ikon awan lembut mesra kanak-kanak
         return '<svg class="kid-icon-svg" viewBox="0 0 40 40" aria-hidden="true">' +
           '<path d="M12 29 H29 A6.5 6.5 0 0 0 29.5 16 A8 8 0 0 0 14 14.5 A5.5 5.5 0 0 0 12 29 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>' +
           '</svg>';
       }
-      // Lalai: 晴れ (matahari ceria mesra kanak-kanak)
       return '<svg class="kid-icon-svg" viewBox="0 0 40 40" aria-hidden="true">' +
         '<circle cx="20" cy="20" r="8" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>' +
         '<line x1="20" y1="4" x2="20" y2="9" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>' +
@@ -1333,54 +1382,6 @@
       document.getElementById('wTomorrowWindSpd').textContent = formatWindSpd(weatherDataJp.tomorrow.windSpd);
     }
 
-    function syncWeatherInputsFromState() {
-      document.getElementById('editTodayCond').value = normalizeCondJp(weatherDataJp.today.cond);
-      document.getElementById('editTodayHigh').value = Math.round(weatherDataJp.today.high);
-      document.getElementById('editTodayLow').value = Math.round(weatherDataJp.today.low);
-      document.getElementById('editTodayRain').value = weatherDataJp.today.rainMm || 0;
-      document.getElementById('editTodayWindDir').value = weatherDataJp.today.windDir || '北北東';
-      document.getElementById('editTodayWindSpd').value = weatherDataJp.today.windSpd || 2;
-
-      document.getElementById('editTomorrowCond').value = normalizeCondJp(weatherDataJp.tomorrow.cond);
-      document.getElementById('editTomorrowHigh').value = Math.round(weatherDataJp.tomorrow.high);
-      document.getElementById('editTomorrowLow').value = Math.round(weatherDataJp.tomorrow.low);
-      document.getElementById('editTomorrowRain').value = weatherDataJp.tomorrow.rainMm || 0;
-      document.getElementById('editTomorrowWindDir').value = weatherDataJp.tomorrow.windDir || '北北東';
-      document.getElementById('editTomorrowWindSpd').value = weatherDataJp.tomorrow.windSpd || 2;
-    }
-
-    function saveWeatherManual() {
-      weatherDataJp.today.cond = normalizeCondJp(document.getElementById('editTodayCond').value);
-      weatherDataJp.today.high = parseFloat(document.getElementById('editTodayHigh').value);
-      weatherDataJp.today.low = parseFloat(document.getElementById('editTodayLow').value);
-      weatherDataJp.today.rainMm = parseFloat(document.getElementById('editTodayRain').value);
-      weatherDataJp.today.windDir = (document.getElementById('editTodayWindDir').value || '北北東').replace(/^\s+|\s+$/g, '');
-      weatherDataJp.today.windSpd = parseFloat(document.getElementById('editTodayWindSpd').value);
-
-      weatherDataJp.tomorrow.cond = normalizeCondJp(document.getElementById('editTomorrowCond').value);
-      weatherDataJp.tomorrow.high = parseFloat(document.getElementById('editTomorrowHigh').value);
-      weatherDataJp.tomorrow.low = parseFloat(document.getElementById('editTomorrowLow').value);
-      weatherDataJp.tomorrow.rainMm = parseFloat(document.getElementById('editTomorrowRain').value);
-      weatherDataJp.tomorrow.windDir = (document.getElementById('editTomorrowWindDir').value || '北北東').replace(/^\s+|\s+$/g, '');
-      weatherDataJp.tomorrow.windSpd = parseFloat(document.getElementById('editTomorrowWindSpd').value);
-
-      if (isNaN(weatherDataJp.today.high)) weatherDataJp.today.high = DEFAULT_WEATHER_JP.today.high;
-      if (isNaN(weatherDataJp.today.low)) weatherDataJp.today.low = DEFAULT_WEATHER_JP.today.low;
-      if (isNaN(weatherDataJp.today.rainMm)) weatherDataJp.today.rainMm = 0;
-      if (isNaN(weatherDataJp.today.windSpd)) weatherDataJp.today.windSpd = DEFAULT_WEATHER_JP.today.windSpd;
-
-      if (isNaN(weatherDataJp.tomorrow.high)) weatherDataJp.tomorrow.high = DEFAULT_WEATHER_JP.tomorrow.high;
-      if (isNaN(weatherDataJp.tomorrow.low)) weatherDataJp.tomorrow.low = DEFAULT_WEATHER_JP.tomorrow.low;
-      if (isNaN(weatherDataJp.tomorrow.rainMm)) weatherDataJp.tomorrow.rainMm = 0;
-      if (isNaN(weatherDataJp.tomorrow.windSpd)) weatherDataJp.tomorrow.windSpd = DEFAULT_WEATHER_JP.tomorrow.windSpd;
-
-      weatherDataJp.sourceLabel = '手動設定';
-      weatherManualOverride = true;
-      savePref('kiosk_weather_manual_flag', '1');
-      savePref('kiosk_weather_jp_json', JSON.stringify(weatherDataJp));
-      renderWeatherJp();
-    }
-
     function computeWind9to15ForDay(hourlyObj, dayDateStr, fallbackDir, fallbackSpd) {
       if (!hourlyObj || !hourlyObj.time || !hourlyObj.wind_speed_10m) {
         return { dir: fallbackDir, spd: fallbackSpd };
@@ -1412,18 +1413,13 @@
       };
     }
 
-    function fetchWeatherForecastJp(forceAuto) {
-      if (weatherManualOverride && !forceAuto) {
-        renderWeatherJp();
-        return;
-      }
-
+    function fetchWeatherForecastJp() {
       var url = 'https://api.open-meteo.com/v1/forecast' +
         '?latitude=' + CONFIG.latitude +
         '&longitude=' + CONFIG.longitude +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum' +
         '&hourly=wind_speed_10m,wind_direction_10m' +
-        '&timezone=Asia%2FTokyo' +
+        '&timezone=auto' +
         '&forecast_days=2';
 
       var xhr = new XMLHttpRequest();
@@ -1475,7 +1471,6 @@
 
               weatherDataJp.sourceLabel = '9時〜15時 風速重視';
               renderWeatherJp();
-              syncWeatherInputsFromState();
               return;
             }
           } catch (e) {}
@@ -1659,7 +1654,7 @@
       var todayKey = getDateKey(now);
       if (lastFetchedDateKey !== '' && lastFetchedDateKey !== todayKey) {
         fetchPrayerTimes(false);
-        fetchWeatherForecastJp(false);
+        fetchWeatherForecastJp();
       }
 
       applyDimMode(now);
@@ -1877,7 +1872,7 @@
       document.getElementById('btnDimAuto').className = (dimMode === 'auto') ? 'modal-btn active-mode' : 'modal-btn';
       document.getElementById('btnDimManual').className = (dimMode === 'manual') ? 'modal-btn active-mode' : 'modal-btn';
       updateAudioBtnUI();
-      syncWeatherInputsFromState();
+      syncLocationInputs();
     }
 
     function setAzanEnabled(enabled) {
@@ -1902,6 +1897,12 @@
       savePref('kiosk_dim_mode', mode);
       syncSettingsUI();
       applyDimMode(new Date());
+    }
+
+    function setPresetFields(name, lat, lon) {
+      document.getElementById('inputLocName').value = name;
+      document.getElementById('inputLat').value = lat;
+      document.getElementById('inputLon').value = lon;
     }
 
     function bindEvents() {
@@ -1945,6 +1946,27 @@
         }
       };
 
+      document.getElementById('presetKuwana').onclick = function () {
+        setPresetFields('Kuwana, Mie \u2022 Jepun', 35.0622, 136.6836);
+      };
+
+      document.getElementById('presetNagoya').onclick = function () {
+        setPresetFields('Nagoya, Aichi \u2022 Jepun', 35.1815, 136.9066);
+      };
+
+      document.getElementById('presetTokyo').onclick = function () {
+        setPresetFields('Tokyo \u2022 Jepun', 35.6762, 139.6503);
+      };
+
+      document.getElementById('presetShahAlam').onclick = function () {
+        setPresetFields('Shah Alam, Selangor', 3.0733, 101.5185);
+      };
+
+      document.getElementById('btnSaveLocation').onclick = function () {
+        saveAndApplyLocation();
+        modal.className = 'modal-backdrop';
+      };
+
       document.getElementById('btnAzanEnabled').onclick = function () {
         setAzanEnabled(true);
       };
@@ -1977,31 +1999,21 @@
       document.getElementById('btnDimManual').onclick = function () {
         setDimMode('manual');
       };
-
-      document.getElementById('btnSaveWeatherManual').onclick = function () {
-        saveWeatherManual();
-        modal.className = 'modal-backdrop';
-      };
-
-      document.getElementById('btnAutoFetchWeather').onclick = function () {
-        weatherManualOverride = false;
-        savePref('kiosk_weather_manual_flag', '0');
-        fetchWeatherForecastJp(true);
-        modal.className = 'modal-backdrop';
-      };
-
-      document.getElementById('btnRefreshApi').onclick = function () {
-        fetchPrayerTimes(true);
-        fetchWeatherForecastJp(false);
-        modal.className = 'modal-backdrop';
-      };
     }
 
     /* =====================================================================
        INISIALISASI
        ===================================================================== */
     function initKiosk() {
-      document.getElementById('locationLabel').textContent = CONFIG.cityName;
+      var savedName = loadPref('kiosk_loc_name', DEFAULT_CONFIG.cityName);
+      var savedLat = parseFloat(loadPref('kiosk_loc_lat', String(DEFAULT_CONFIG.latitude)));
+      var savedLon = parseFloat(loadPref('kiosk_loc_lon', String(DEFAULT_CONFIG.longitude)));
+
+      CONFIG.cityName = savedName || DEFAULT_CONFIG.cityName;
+      CONFIG.latitude = !isNaN(savedLat) ? savedLat : DEFAULT_CONFIG.latitude;
+      CONFIG.longitude = !isNaN(savedLon) ? savedLon : DEFAULT_CONFIG.longitude;
+
+      applyLocationHeader();
 
       var savedAzan = loadPref('kiosk_azan_enabled', '1');
       azanEnabled = (savedAzan !== '0');
@@ -2015,17 +2027,6 @@
         dimMode = savedDim;
       }
 
-      weatherManualOverride = (loadPref('kiosk_weather_manual_flag', '0') === '1');
-      var savedWeatherJson = loadPref('kiosk_weather_jp_json', '');
-      if (savedWeatherJson) {
-        try {
-          var parsedW = JSON.parse(savedWeatherJson);
-          if (parsedW && parsedW.today && parsedW.tomorrow) {
-            weatherDataJp = parsedW;
-          }
-        } catch (e) {}
-      }
-
       bindEvents();
       syncSettingsUI();
       renderWeatherJp();
@@ -2033,12 +2034,12 @@
       updateClockAndCountdown();
       startSlideshow();
       fetchPrayerTimes(false);
-      fetchWeatherForecastJp(false);
+      fetchWeatherForecastJp();
 
       setInterval(updateClockAndCountdown, 1000);
       setInterval(function () {
         fetchPrayerTimes(false);
-        fetchWeatherForecastJp(false);
+        fetchWeatherForecastJp();
       }, 2 * 60 * 60 * 1000);
     }
 
