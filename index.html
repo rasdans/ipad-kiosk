@@ -2042,16 +2042,28 @@
       return AZAN_AUDIO.regular;
     }
 
+
     function unlockAndPrepareAudio() {
-      audioUnlocked = true;
-      updateAudioBtnUI();
-      var audioEl = document.getElementById('azanAudio');
-      if (!audioEl) return;
-      try {
-        audioEl.src = getAzanSrcForPrayer(activeAzanPrayer);
-        audioEl.load();
-      } catch (e) {}
-    }
+  if (audioUnlocked) {
+    // Jika sudah aktif/sedia, klik semula akan nyahaktif dan tukar balik ke "Aktifkan Azan"
+    audioUnlocked = false;
+    setAzanEnabled(false);
+    stopAzan();
+    return;
+  }
+
+  // Aktifkan semula azan & muat audio
+  audioUnlocked = true;
+  setAzanEnabled(true);
+  updateAudioBtnUI();
+
+  var audioEl = document.getElementById('azanAudio');
+  if (!audioEl) return;
+  try {
+    audioEl.src = getAzanSrcForPrayer(activeAzanPrayer);
+    audioEl.load();
+  } catch (e) {}
+}
 
     function stopAzan() {
       var audioEl = document.getElementById('azanAudio');
@@ -2500,7 +2512,7 @@
       var audioEl = document.getElementById('azanAudio');
       var searchInput = document.getElementById('inputLocSearch');
       var albumInput = document.getElementById('ipadAlbumInput');
-
+      
       document.getElementById('unlockAudioBtn').onclick = function () {
         unlockAndPrepareAudio();
       };
