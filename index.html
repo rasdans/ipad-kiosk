@@ -1,0 +1,840 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ms"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Tetapan Viewport &amp; Mod Skrin Penuh iOS Safari (iPad Mini 2 / iOS 12) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-title" content="Waktu Solat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Paparan Meja - Jam &amp; Waktu Solat Kuwana&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Reset asas serasi iOS 12 Safari tanpa CSS Variables */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html, body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #0b0f17;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Dua lapisan latar belakang bergilir untuk elak skrin berkelip &amp; jimat RAM */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bg-layer {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-size: cover;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-position: center center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-repeat: no-repeat;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-transition: opacity 1.8s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 1.8s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-transform: translateZ(0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateZ(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bg-layer.active {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Lapisan gelap bergradien supaya teks putih sentiasa jelas dibaca */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bg-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: -webkit-linear-gradient(top, rgba(8, 12, 20, 0.55) 0%, rgba(8, 12, 20, 0.35) 50%, rgba(8, 12, 20, 0.85) 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(to bottom, rgba(8, 12, 20, 0.55) 0%, rgba(8, 12, 20, 0.35) 50%, rgba(8, 12, 20, 0.85) 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Bekas utama susun atur landskap (1024x768) */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.main-container {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 34px 44px 32px 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-orient: vertical;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-direction: normal;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-pack: justify;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Bahagian Atas: Lokasi &amp; Status */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.top-bar {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-pack: justify;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.location-badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(15, 23, 42, 0.55);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.18);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-group {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-text {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255, 255, 255, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-right: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.settings-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(15, 23, 42, 0.55);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.22);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.settings-btn:active {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(255, 255, 255, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Bahagian Tengah: Jam Besar, Tarikh &amp; Kiraan Detik Solat Seterusnya */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.center-hero {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-pack: justify;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: auto 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.clock-section {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.digital-clock {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 132px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: -3px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-variant-numeric: tabular-nums;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.clock-seconds {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 52px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255, 255, 255, 0.85);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-left: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.date-gregorian {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.date-hijri {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fde68a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Kad Kiraan Detik Solat Seterusnya */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.next-prayer-box {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(15, 23, 42, 0.65);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.22);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: right;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-width: 280px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.next-label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 1.5px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #93c5fd;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.next-name {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 38px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.next-countdown {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fde047;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-variant-numeric: tabular-nums;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Bahagian Bawah: 6 Kad Waktu Solat */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-grid {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-pack: justify;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(15, 23, 42, 0.62);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.16);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 18px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 7px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-transition: all 0.35s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.35s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-card:first-child {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-card:last-child {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-right: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-name {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255, 255, 255, 0.85);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-time {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-variant-numeric: tabular-nums;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 3px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>visibility: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Sorotan (Highlight) untuk Waktu Solat Seterusnya */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-card.upcoming {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(16, 185, 129, 0.32);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #34d399;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-transform: translateY(-6px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-6px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-card.upcoming .prayer-name {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #a7f3d0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-card.upcoming .prayer-time {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prayer-card.upcoming .prayer-badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>visibility: visible;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #10b981;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #06281e;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Modal Tetapan Ringkas */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(0, 0, 0, 0.78);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 20;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-pack: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop.open {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-box {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 520px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 90%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-desc {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #cbd5e1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-actions {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: -webkit-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-orient: vertical;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-box-direction: normal;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #334155;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255, 255, 255, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-btn.active-mode {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #059669;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #34d399;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-close {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #475569;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Penyesuaian skrin lebih kecil jika dibuka dalam tetingkap biasa */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media screen and (max-width: 900px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.digital-clock { font-size: 92px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.clock-seconds { font-size: 38px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.prayer-time { font-size: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.next-prayer-box { min-width: 220px; padding: 18px 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Dua Lapisan Slideshow Gambar Latar Belakang --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="bgLayer1" class="bg-layer active"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="bgLayer2" class="bg-layer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="bg-overlay"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Antaramuka Utama --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="main-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Bar Atas --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="top-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="location-badge" id="locationLabel"&gt;Kuwana, Mie • Jepun&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="status-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="status-text" id="apiStatus"&gt;Menyemak waktu solat...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="settings-btn" id="openSettingsBtn"&gt;Tetapan&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Bahagian Tengah: Jam &amp; Solat Seterusnya --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="center-hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="clock-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="digital-clock"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="clockMain"&gt;00:00&lt;/span&gt;&lt;span class="clock-seconds" id="clockSec"&gt;00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="date-gregorian" id="dateGregorian"&gt;Memuatkan tarikh...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="date-hijri" id="dateHijri"&gt;Memuatkan tarikh Hijrah...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="next-prayer-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="next-label"&gt;Solat Seterusnya&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="next-name" id="nextPrayerName"&gt;--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="next-countdown" id="nextPrayerCountdown"&gt;--:--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Bahagian Bawah: Jadual Waktu Solat --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="prayer-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prayer-card" id="card-Fajr"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-name"&gt;Subuh&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-time" id="time-Fajr"&gt;--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-badge"&gt;Seterusnya&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prayer-card" id="card-Sunrise"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-name"&gt;Syuruk&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-time" id="time-Sunrise"&gt;--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-badge"&gt;Seterusnya&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prayer-card" id="card-Dhuhr"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-name"&gt;Zohor&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-time" id="time-Dhuhr"&gt;--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-badge"&gt;Seterusnya&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prayer-card" id="card-Asr"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-name"&gt;Asar&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-time" id="time-Asr"&gt;--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-badge"&gt;Seterusnya&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prayer-card" id="card-Maghrib"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-name"&gt;Maghrib&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-time" id="time-Maghrib"&gt;--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-badge"&gt;Seterusnya&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prayer-card" id="card-Isha"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-name"&gt;Isyak&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-time" id="time-Isha"&gt;--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prayer-badge"&gt;Seterusnya&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Modal Tetapan Sumber Gambar &amp; Kemas Kini --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal-backdrop" id="settingsModal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="modal-title"&gt;Tetapan Paparan iPad&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="modal-desc"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Pilih sumber gambar latar belakang (bertukar setiap 15 saat). Untuk gambar peribadi, letakkan fail &lt;b&gt;gambar1.jpg&lt;/b&gt; hingga &lt;b&gt;gambar5.jpg&lt;/b&gt; dalam folder yang sama dengan fail HTML ini.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="modal-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="modal-btn" id="btnOnlinePhotos"&gt;Guna Gambar Pemandangan Online (Lalai)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="modal-btn" id="btnLocalPhotos"&gt;Guna Gambar Folder Tempatan (gambar1.jpg - gambar5.jpg)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="modal-btn" id="btnRefreshApi"&gt;Kemas Kini Waktu Solat Sekarang&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="modal-close" id="closeSettingsBtn"&gt;Tutup&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =====================================================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>KONFIGURASI UTAMA (BOLEH UBAH DI SINI)</p>
+<p class="p1"><span class="Apple-converted-space">       </span>Kod ditulis dalam ES5 tulen supaya 100% serasi dengan iPad Mini 2 (iOS 12)</p>
+<p class="p1"><span class="Apple-converted-space">       </span>===================================================================== */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>var CONFIG = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cityName: 'Kuwana, Mie • Jepun',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>latitude: 35.0622,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>longitude: 136.6836,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>method: 3, // 3 = Muslim World League (Standard Jepun)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>slideIntervalMs: 15000 // Tukar gambar setiap 15 saat (15000 ms)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Senarai gambar pemandangan online (saiz dioptimumkan untuk iPad 1024px)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var ONLINE_IMAGES = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;w=1024&amp;q=80',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&amp;fit=crop&amp;w=1024&amp;q=80',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1024&amp;q=80',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=1024&amp;q=80',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&amp;fit=crop&amp;w=1024&amp;q=80'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Senarai nama fail gambar peribadi (jika disimpan dalam folder sama)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var LOCAL_IMAGES = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'gambar1.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'gambar2.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'gambar3.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'gambar4.jpg',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'gambar5.jpg'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Jadual sandaran (fallback) jika tiada internet semasa mula dibuka</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var FALLBACK_TIMINGS = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Fajr: '05:12',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Sunrise: '06:38',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Dhuhr: '11:46',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Asr: '14:28',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Maghrib: '16:51',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Isha: '18:13'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>var PRAYER_KEYS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var PRAYER_NAMES_MY = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Fajr: 'Subuh',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Sunrise: 'Syuruk',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Dhuhr: 'Zohor',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Asr: 'Asar',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Maghrib: 'Maghrib',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Isha: 'Isyak'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>var HARI_MY = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var BULAN_MY = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>var currentTimings = FALLBACK_TIMINGS;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var lastFetchedDateKey = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var photoMode = 'online';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var activeSlideList = ONLINE_IMAGES;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var currentSlideIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var activeBgLayer = 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var slideTimer = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =====================================================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>FUNGSI BANTUAN FORMAT MASA &amp; TARIKH</p>
+<p class="p1"><span class="Apple-converted-space">       </span>===================================================================== */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function padZero(num) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return num &lt; 10 ? '0' + num : '' + num;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getDateKey(dateObj) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return dateObj.getFullYear() + '-' + padZero(dateObj.getMonth() + 1) + '-' + padZero(dateObj.getDate());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function cleanTimeString(rawTime) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!rawTime) return '00:00';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Buang teks zon masa seperti " (JST)" jika ada</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return rawTime.split(' ')[0].substring(0, 5);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function timeToMinutes(hhmm) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var parts = hhmm.split(':');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =====================================================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>JAM DIGITAL &amp; KIRAAN DETIK SOLAT SETERUSNYA</p>
+<p class="p1"><span class="Apple-converted-space">       </span>===================================================================== */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateClockAndCountdown() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var hours = padZero(now.getHours());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var mins = padZero(now.getMinutes());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var secs = padZero(now.getSeconds());</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('clockMain').textContent = hours + ':' + mins;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('clockSec').textContent = secs;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>var dayName = HARI_MY[now.getDay()];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var dayNum = now.getDate();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var monthName = BULAN_MY[now.getMonth()];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var yearNum = now.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('dateGregorian').textContent = dayName + ', ' + dayNum + ' ' + monthName + ' ' + yearNum;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Semak jika hari sudah bertukar (tengah malam) untuk muat turun jadual baru</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var todayKey = getDateKey(now);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastFetchedDateKey !== '' &amp;&amp; lastFetchedDateKey !== todayKey) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fetchPrayerTimes(false);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateUpcomingPrayer(now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateUpcomingPrayer(now) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var currentTotalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var nextKey = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var diffSeconds = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var i;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (i = 0; i &lt; PRAYER_KEYS.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var key = PRAYER_KEYS[i];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var pTime = currentTimings[key];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (pTime) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>var pSeconds = timeToMinutes(pTime) * 60;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (pSeconds &gt; currentTotalSeconds) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>nextKey = key;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>diffSeconds = pSeconds - currentTotalSeconds;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Jika semua waktu hari ini sudah berlalu (selepas Isyak), waktu seterusnya ialah Subuh esok</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!nextKey) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>nextKey = 'Fajr';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var fajrSeconds = timeToMinutes(currentTimings.Fajr) * 60;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>diffSeconds = (86400 - currentTotalSeconds) + fajrSeconds;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Kemas kini sorotan kad</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (i = 0; i &lt; PRAYER_KEYS.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var cardEl = document.getElementById('card-' + PRAYER_KEYS[i]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (cardEl) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (PRAYER_KEYS[i] === nextKey) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cardEl.className = 'prayer-card upcoming';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cardEl.className = 'prayer-card';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Kemas kini kotak kiraan detik</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var remH = Math.floor(diffSeconds / 3600);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var remM = Math.floor((diffSeconds % 3600) / 60);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var remS = diffSeconds % 60;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('nextPrayerName').textContent = PRAYER_NAMES_MY[nextKey] + ' (' + currentTimings[nextKey] + ')';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('nextPrayerCountdown').textContent = '-' + padZero(remH) + ':' + padZero(remM) + ':' + padZero(remS);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =====================================================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>JADUAL WAKTU SOLAT (ALADHAN API + CACHE LOCALSTORAGE)</p>
+<p class="p1"><span class="Apple-converted-space">       </span>===================================================================== */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderPrayerTimes(timings, hijriText, statusMsg) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentTimings = timings;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var i;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (i = 0; i &lt; PRAYER_KEYS.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var key = PRAYER_KEYS[i];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var el = document.getElementById('time-' + key);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (el &amp;&amp; timings[key]) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>el.textContent = timings[key];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (hijriText) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('dateHijri').textContent = hijriText;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (statusMsg) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('apiStatus').textContent = statusMsg;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateUpcomingPrayer(new Date());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function fetchPrayerTimes(forceNetwork) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var todayKey = getDateKey(now);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var cacheKey = 'kuwana_prayer_' + todayKey;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Cuba baca dari cache terlebih dahulu supaya paparan pantas</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!forceNetwork) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>var cachedRaw = localStorage.getItem(cacheKey);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (cachedRaw) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>var cachedData = JSON.parse(cachedRaw);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lastFetchedDateKey = todayKey;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderPrayerTimes(cachedData.timings, cachedData.hijri, 'Jadual: ' + todayKey);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (e) {}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('apiStatus').textContent = 'Mengemas kini waktu solat...';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Format tarikh DD-MM-YYYY untuk Aladhan API</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var apiDate = padZero(now.getDate()) + '-' + padZero(now.getMonth() + 1) + '-' + now.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var url = 'https://api.aladhan.com/v1/timings/' + apiDate +</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'?latitude=' + CONFIG.latitude +</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'&amp;longitude=' + CONFIG.longitude +</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'&amp;method=' + CONFIG.method;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Gunakan XMLHttpRequest untuk keserasian maksimum pada iOS 12 Safari</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var xhr = new XMLHttpRequest();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>xhr.open('GET', url, true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>xhr.timeout = 10000;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>xhr.onreadystatechange = function () {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (xhr.readyState === 4) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (xhr.status === 200) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>var res = JSON.parse(xhr.responseText);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (res &amp;&amp; res.data &amp;&amp; res.data.timings) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>var raw = res.data.timings;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>var cleanTimings = {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Fajr: cleanTimeString(raw.Fajr),</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Sunrise: cleanTimeString(raw.Sunrise),</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Dhuhr: cleanTimeString(raw.Dhuhr),</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Asr: cleanTimeString(raw.Asr),</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Maghrib: cleanTimeString(raw.Maghrib),</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Isha: cleanTimeString(raw.Isha)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>var hijriStr = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (res.data.date &amp;&amp; res.data.date.hijri) {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>var h = res.data.date.hijri;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>hijriStr = h.day + ' ' + h.month.en + ' ' + h.year + 'H';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>lastFetchedDateKey = todayKey;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>localStorage.setItem(cacheKey, JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>timings: cleanTimings,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>hijri: hijriStr</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (storageErr) {}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderPrayerTimes(cleanTimings, hijriStr, 'Dikemas kini • ' + todayKey);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (parseErr) {}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Jika gagal sambung internet, guna jadual sandaran</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lastFetchedDateKey = todayKey;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderPrayerTimes(FALLBACK_TIMINGS, 'Jadual Luar Talian (Kuwana)', 'Mod Luar Talian');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>xhr.onerror = function () {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lastFetchedDateKey = todayKey;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderPrayerTimes(FALLBACK_TIMINGS, 'Jadual Luar Talian (Kuwana)', 'Mod Luar Talian');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>xhr.send();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =====================================================================</p>
+<p class="p1"><span class="Apple-converted-space">       </span>SLIDESHOW GAMBAR LATAR BELAKANG (TANPA KELIPAN / DOUBLE BUFFER)</p>
+<p class="p1"><span class="Apple-converted-space">       </span>===================================================================== */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showSlide(index) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!activeSlideList || activeSlideList.length === 0) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var safeIndex = index % activeSlideList.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var imgUrl = activeSlideList[safeIndex];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Pramuat (preload) gambar dalam memori sebelum tukar lapisan</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var preloader = new Image();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>preloader.onload = function () {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var layer1 = document.getElementById('bgLayer1');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var layer2 = document.getElementById('bgLayer2');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (activeBgLayer === 1) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>layer2.style.backgroundImage = 'url("' + imgUrl + '")';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>layer2.className = 'bg-layer active';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>layer1.className = 'bg-layer';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>activeBgLayer = 2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>layer1.style.backgroundImage = 'url("' + imgUrl + '")';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>layer1.className = 'bg-layer active';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>layer2.className = 'bg-layer';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>activeBgLayer = 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>preloader.onerror = function () {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Jika gambar gagal dimuatkan, langkau ke gambar seterusnya tanpa skrin kosong</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (activeSlideList.length &gt; 1) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>currentSlideIndex = (safeIndex + 1) % activeSlideList.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>preloader.src = imgUrl;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startSlideshow(mode) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>photoMode = mode;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem('kuwana_photo_mode', mode);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>activeSlideList = (mode === 'local') ? LOCAL_IMAGES : ONLINE_IMAGES;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentSlideIndex = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Kemas kini butang aktif dalam modal tetapan</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('btnOnlinePhotos').className = (mode === 'online') ? 'modal-btn active-mode' : 'modal-btn';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('btnLocalPhotos').className = (mode === 'local') ? 'modal-btn active-mode' : 'modal-btn';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (slideTimer) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clearInterval(slideTimer);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>showSlide(0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>slideTimer = setInterval(function () {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentSlideIndex = (currentSlideIndex + 1) % activeSlideList.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showSlide(currentSlideIndex);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, CONFIG.slideIntervalMs);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* =====================================================================</p>
+<p class="p2"><span class="Apple-converted-space">       </span></p>
+</body>
+</html>
