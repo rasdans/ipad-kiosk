@@ -25,7 +25,7 @@
       overflow: hidden;
       background-color: #090d16;
       color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     /* Dua lapisan latar belakang berselang-seli untuk elak berkelip & jimat RAM */
@@ -60,14 +60,14 @@
       z-index: 2;
       background: -webkit-linear-gradient(
         top,
-        rgba(7, 11, 20, 0.72) 0%,
-        rgba(7, 11, 20, 0.48) 48%,
+        rgba(7, 11, 20, 0.74) 0%,
+        rgba(7, 11, 20, 0.50) 48%,
         rgba(7, 11, 20, 0.90) 100%
       );
       background: linear-gradient(
         to bottom,
-        rgba(7, 11, 20, 0.72) 0%,
-        rgba(7, 11, 20, 0.48) 48%,
+        rgba(7, 11, 20, 0.74) 0%,
+        rgba(7, 11, 20, 0.50) 48%,
         rgba(7, 11, 20, 0.90) 100%
       );
     }
@@ -105,7 +105,7 @@
       z-index: 3;
       width: 100%;
       height: 100%;
-      padding: 30px 42px 28px 42px;
+      padding: 24px 38px 24px 38px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -133,11 +133,11 @@
 
     .location-badge {
       display: inline-block;
-      background-color: rgba(15, 23, 42, 0.72);
+      background-color: rgba(15, 23, 42, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.4px;
       text-align: center;
@@ -154,19 +154,19 @@
     }
 
     .status-text {
-      font-size: 14px;
+      font-size: 13px;
       color: rgba(241, 245, 249, 0.88);
-      margin-right: 12px;
+      margin-right: 10px;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
     .pill-btn {
-      background-color: rgba(15, 23, 42, 0.72);
+      background-color: rgba(15, 23, 42, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.26);
       color: #ffffff;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       margin-left: 8px;
       text-align: center;
@@ -186,11 +186,11 @@
     /* Banner Masuk Waktu / Sedang Azan */
     .azan-banner {
       display: none;
-      background-color: rgba(6, 78, 59, 0.9);
+      background-color: rgba(6, 78, 59, 0.92);
       border: 2px solid #34d399;
-      border-radius: 20px;
-      padding: 14px 22px;
-      margin-top: 12px;
+      border-radius: 18px;
+      padding: 12px 20px;
+      margin-top: 10px;
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
@@ -207,13 +207,13 @@
     }
 
     .azan-title {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: #ecfdf5;
     }
 
     .azan-sub {
-      font-size: 14px;
+      font-size: 13px;
       color: #a7f3d0;
       margin-top: 2px;
     }
@@ -231,16 +231,16 @@
       background-color: #ef4444;
       border: none;
       color: #ffffff;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      margin-left: 10px;
+      margin-left: 8px;
       text-align: center;
       cursor: pointer;
     }
 
-    /* Bahagian Tengah */
+    /* Bahagian Tengah: Jam di Kiri, Weather Forecast (Jepun) & Solat Seterusnya di Kanan */
     .center-hero {
       display: -webkit-box;
       display: -webkit-flex;
@@ -256,10 +256,13 @@
 
     .clock-section {
       text-align: left;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
     }
 
     .digital-clock {
-      font-size: 132px;
+      font-size: 116px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: -3px;
@@ -268,7 +271,7 @@
     }
 
     .clock-seconds {
-      font-size: 52px;
+      font-size: 46px;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       margin-left: 8px;
@@ -276,52 +279,209 @@
     }
 
     .date-gregorian {
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 500;
-      margin-top: 12px;
+      margin-top: 10px;
       color: #f8fafc;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
     }
 
     .date-hijri {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 500;
-      margin-top: 6px;
+      margin-top: 5px;
       color: #fde68a;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
+    /* Panel Kanan: Weather Forecast (Bahasa Jepun) + Solat Seterusnya */
+    .side-widgets {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      width: 485px;
+      max-width: 53%;
+    }
+
+    .weather-box {
+      background-color: rgba(15, 23, 42, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .weather-header {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .weather-title-jp {
+      font-size: 15px;
+      font-weight: 700;
+      color: #93c5fd;
+      letter-spacing: 0.4px;
+    }
+
+    .weather-wind-jp {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fde047;
+      background-color: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .weather-days-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .weather-day-card {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      background-color: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: left;
+      -webkit-transition: all 0.3s ease;
+      transition: all 0.3s ease;
+    }
+
+    .weather-day-card:first-child {
+      margin-right: 6px;
+    }
+
+    .weather-day-card:last-child {
+      margin-left: 6px;
+    }
+
+    .weather-day-card.focus-day {
+      background-color: rgba(37, 99, 235, 0.28);
+      border-color: rgba(147, 197, 253, 0.65);
+    }
+
+    .weather-day-card.dim-day {
+      opacity: 0.78;
+    }
+
+    .w-day-top {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .w-day-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .w-phase-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .w-cond-jp {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .w-temp-jp {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .w-hi {
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .w-lo {
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .w-wind-sub {
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Kad Kiraan Detik Solat Seterusnya */
     .next-prayer-box {
-      background-color: rgba(15, 23, 42, 0.78);
+      background-color: rgba(15, 23, 42, 0.80);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 24px;
-      padding: 24px 30px;
-      text-align: right;
-      min-width: 290px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      border-radius: 22px;
+      padding: 16px 22px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .next-left {
+      text-align: left;
     }
 
     .next-label {
-      font-size: 14px;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       color: #93c5fd;
       font-weight: 600;
     }
 
     .next-name {
-      font-size: 38px;
+      font-size: 32px;
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 2px;
       color: #ffffff;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
 
     .next-countdown {
-      font-size: 24px;
-      font-weight: 600;
-      margin-top: 8px;
+      font-size: 26px;
+      font-weight: 700;
       color: #fde047;
       font-variant-numeric: tabular-nums;
     }
@@ -347,7 +507,7 @@
       background-color: rgba(15, 23, 42, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
-      padding: 18px 8px;
+      padding: 16px 8px;
       margin: 0 7px;
       text-align: center;
       display: -webkit-box;
@@ -384,17 +544,17 @@
     .prayer-name {
       width: 100%;
       text-align: center;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       color: rgba(248, 250, 252, 0.9);
       letter-spacing: 0.5px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .prayer-time {
       width: 100%;
       text-align: center;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -403,7 +563,7 @@
 
     .prayer-badge {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 7px;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -490,26 +650,26 @@
       background-color: #1e293b;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
-      width: 560px;
+      width: 580px;
       max-width: 92%;
       max-height: 90%;
       overflow-y: auto;
-      padding: 26px 28px;
+      padding: 24px 28px;
       color: #f8fafc;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
     .modal-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .modal-desc {
-      font-size: 14px;
+      font-size: 13px;
       color: #cbd5e1;
       line-height: 1.5;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-section-label {
@@ -519,7 +679,7 @@
       letter-spacing: 1px;
       color: #93c5fd;
       margin-top: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .modal-actions {
@@ -536,12 +696,12 @@
       background-color: #334155;
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: 14px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       text-align: left;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       cursor: pointer;
     }
 
@@ -550,24 +710,70 @@
       border-color: #34d399;
     }
 
+    .weather-edit-grid {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .weather-edit-col {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .weather-edit-col:first-child {
+      margin-right: 6px;
+    }
+
+    .weather-edit-col:last-child {
+      margin-left: 6px;
+    }
+
+    .w-input-label {
+      display: block;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 6px;
+      margin-bottom: 3px;
+    }
+
+    .w-input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
     .modal-close {
-      margin-top: 10px;
+      margin-top: 8px;
       background-color: #475569;
       border: none;
       color: #ffffff;
       padding: 12px;
       border-radius: 14px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       text-align: center;
       cursor: pointer;
     }
 
-    @media screen and (max-width: 900px) {
-      .digital-clock { font-size: 92px; }
-      .clock-seconds { font-size: 38px; }
+    @media screen and (max-width: 960px) {
+      .digital-clock { font-size: 88px; }
+      .clock-seconds { font-size: 36px; }
+      .side-widgets { width: 380px; }
       .prayer-time { font-size: 24px; }
-      .next-prayer-box { min-width: 220px; padding: 18px 20px; }
     }
   </style>
 </head>
@@ -613,10 +819,48 @@
         <div class="date-hijri" id="dateHijri">Memuatkan tarikh Hijrah...</div>
       </div>
 
-      <div class="next-prayer-box">
-        <div class="next-label">Solat Seterusnya</div>
-        <div class="next-name" id="nextPrayerName">--</div>
-        <div class="next-countdown" id="nextPrayerCountdown">--:--:--</div>
+      <div class="side-widgets">
+        <!-- Ruang Weather Forecast (Bahasa Jepun) -->
+        <div class="weather-box" id="weatherBox">
+          <div class="weather-header">
+            <span class="weather-title-jp" id="weatherTitleJp">桑名市 天気予報（今日・明日）</span>
+            <span class="weather-wind-jp" id="weatherStatusJp">9〜15時 最大風速</span>
+          </div>
+          <div class="weather-days-row">
+            <div class="weather-day-card" id="cardWeatherToday">
+              <div class="w-day-top">
+                <span class="w-day-label" id="wTodayLabel">今日の天気</span>
+                <span class="w-phase-tag" id="wTodayPhase">本日</span>
+              </div>
+              <div class="w-cond-jp" id="wTodayCond">晴れ</div>
+              <div class="w-temp-jp">
+                最高 <span class="w-hi" id="wTodayHigh">12℃</span> / 最低 <span class="w-lo" id="wTodayLow">7℃</span>
+              </div>
+              <div class="w-wind-sub" id="wTodayWind">9〜15時 最大風速: 2 m/s</div>
+            </div>
+
+            <div class="weather-day-card" id="cardWeatherTomorrow">
+              <div class="w-day-top">
+                <span class="w-day-label" id="wTomorrowLabel">明日の天気</span>
+                <span class="w-phase-tag" id="wTomorrowPhase">翌日</span>
+              </div>
+              <div class="w-cond-jp" id="wTomorrowCond">晴れ</div>
+              <div class="w-temp-jp">
+                最高 <span class="w-hi" id="wTomorrowHigh">14℃</span> / 最低 <span class="w-lo" id="wTomorrowLow">3℃</span>
+              </div>
+              <div class="w-wind-sub" id="wTomorrowWind">9〜15時 最大風速: 2 m/s</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kad Kiraan Detik Solat Seterusnya -->
+        <div class="next-prayer-box">
+          <div class="next-left">
+            <div class="next-label">Solat Seterusnya</div>
+            <div class="next-name" id="nextPrayerName">--</div>
+          </div>
+          <div class="next-countdown" id="nextPrayerCountdown">--:--:--</div>
+        </div>
       </div>
     </div>
 
@@ -662,7 +906,7 @@
     <div class="modal-box">
       <div class="modal-title">Tetapan Paparan &amp; Azan iPad</div>
       <div class="modal-desc">
-        Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b> (tidak berbunyi waktu Syuruk). Pastikan fail <b>azan-makkah.mp3</b> (dan <b>azan-subuh-makkah.mp3</b> jika mahu azan Subuh berasingan) ada di folder repo, serta <b>masjid1.jpg</b> hingga <b>masjid5.jpg</b> jika memilih gambar tempatan.
+        Azan gaya Makkah akan dipicu apabila masuk waktu <b>Subuh, Zohor, Asar, Maghrib, dan Isyak</b>. Ruang cuaca memaparkan ramalan <b>今日・明日</b> dalam Bahasa Jepun (最高/最低気温, 晴れ/曇り/雨, serta 9時〜15時 最大風速).
       </div>
 
       <div class="modal-section-label">Azan Gaya Makkah</div>
@@ -685,8 +929,35 @@
         <button type="button" class="modal-btn" id="btnDimManual">Malap Sentiasa</button>
       </div>
 
-      <div class="modal-section-label">Data Waktu Solat</div>
+      <div class="modal-section-label">天気予報（今日・明日）設定 / Kemas Kini</div>
+      <div class="weather-edit-grid">
+        <div class="weather-edit-col">
+          <div class="w-day-label">今日（Today）</div>
+          <label class="w-input-label" for="editTodayCond">天気 (晴れ/曇り/雨)</label>
+          <input type="text" class="w-input" id="editTodayCond" value="晴れ">
+          <label class="w-input-label" for="editTodayHigh">最高気温 (℃)</label>
+          <input type="number" class="w-input" id="editTodayHigh" value="12">
+          <label class="w-input-label" for="editTodayLow">最低気温 (℃)</label>
+          <input type="number" class="w-input" id="editTodayLow" value="7">
+          <label class="w-input-label" for="editTodayWind">9〜15時 最大風速 (m/s)</label>
+          <input type="number" step="0.1" class="w-input" id="editTodayWind" value="2">
+        </div>
+
+        <div class="weather-edit-col">
+          <div class="w-day-label">明日（Tomorrow）</div>
+          <label class="w-input-label" for="editTomorrowCond">天気 (晴れ/曇り/雨)</label>
+          <input type="text" class="w-input" id="editTomorrowCond" value="晴れ">
+          <label class="w-input-label" for="editTomorrowHigh">最高気温 (℃)</label>
+          <input type="number" class="w-input" id="editTomorrowHigh" value="14">
+          <label class="w-input-label" for="editTomorrowLow">最低気温 (℃)</label>
+          <input type="number" class="w-input" id="editTomorrowLow" value="3">
+          <label class="w-input-label" for="editTomorrowWind">9〜15時 最大風速 (m/s)</label>
+          <input type="number" step="0.1" class="w-input" id="editTomorrowWind" value="2">
+        </div>
+      </div>
       <div class="modal-actions">
+        <button type="button" class="modal-btn" id="btnSaveWeatherManual">Simpan Data Cuaca Manual</button>
+        <button type="button" class="modal-btn" id="btnAutoFetchWeather">Muat Semula Cuaca Automatik</button>
         <button type="button" class="modal-btn" id="btnRefreshApi">Kemas Kini Waktu Solat Sekarang</button>
         <button type="button" class="modal-close" id="closeSettingsBtn">Tutup</button>
       </div>
@@ -735,6 +1006,22 @@
       Isha: '18:13'
     };
 
+    var DEFAULT_WEATHER_JP = {
+      today: {
+        cond: '晴れ',
+        high: 12,
+        low: 7,
+        wind9to15: 2
+      },
+      tomorrow: {
+        cond: '晴れ',
+        high: 14,
+        low: 3,
+        wind9to15: 2
+      },
+      sourceLabel: '9〜15時 最大風速'
+    };
+
     var PRAYER_KEYS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     var AZAN_PRAYER_KEYS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     var PRAYER_NAMES_MY = {
@@ -757,6 +1044,12 @@
     ];
 
     var currentTimings = FALLBACK_TIMINGS;
+    var weatherDataJp = {
+      today: { cond: '晴れ', high: 12, low: 7, wind9to15: 2 },
+      tomorrow: { cond: '晴れ', high: 14, low: 3, wind9to15: 2 },
+      sourceLabel: '9〜15時 最大風速'
+    };
+    var weatherManualOverride = false;
     var lastFetchedDateKey = '';
     var photoMode = 'online';
     var dimMode = 'auto';
@@ -801,6 +1094,10 @@
       return dateObj.getFullYear() + '-' + padZero(dateObj.getMonth() + 1) + '-' + padZero(dateObj.getDate());
     }
 
+    function formatShortMonthDay(dateObj) {
+      return (dateObj.getMonth() + 1) + '/' + dateObj.getDate();
+    }
+
     function cleanTimeString(rawTime) {
       if (!rawTime) return '00:00';
       return rawTime.split(' ')[0].substring(0, 5);
@@ -819,6 +1116,233 @@
       var m = Math.floor((totalSec % 3600) / 60);
       var s = totalSec % 60;
       return padZero(h) + ':' + padZero(m) + ':' + padZero(s);
+    }
+
+    /* =====================================================================
+       WEATHER FORECAST BAHASA JEPUN (今日・明日 / 9時〜15時 最大風速)
+       ===================================================================== */
+    function mapWeatherCodeToJp(code, rainMm) {
+      if (rainMm && rainMm > 0.2) return '雨';
+      if (code === 0 || code === 1) return '晴れ';
+      if (code === 2 || code === 3 || code === 45 || code === 48) return '曇り';
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) {
+        return '雨';
+      }
+      if (code >= 71 && code <= 77) return '雪';
+      return '晴れ';
+    }
+
+    function formatWindMs(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return '2 m/s';
+      var rounded = Math.round(num * 10) / 10;
+      return rounded + ' m/s';
+    }
+
+    function updateWeatherTimeContext(nowObj) {
+      var hr = nowObj.getHours();
+      var todayCard = document.getElementById('cardWeatherToday');
+      var tomorrowCard = document.getElementById('cardWeatherTomorrow');
+      var statusBadge = document.getElementById('weatherStatusJp');
+      var todayPhase = document.getElementById('wTodayPhase');
+      var tomorrowPhase = document.getElementById('wTomorrowPhase');
+
+      var tomorrowObj = new Date(nowObj.getTime() + 24 * 60 * 60 * 1000);
+      document.getElementById('wTodayLabel').textContent = '今日の天気 (' + formatShortMonthDay(nowObj) + ')';
+      document.getElementById('wTomorrowLabel').textContent = '明日の天気 (' + formatShortMonthDay(tomorrowObj) + ')';
+
+      var isEveningOrNight = (hr >= 18 || hr < 5);
+      var is9to15Window = (hr >= 9 && hr <= 15);
+
+      if (statusBadge) {
+        if (is9to15Window) {
+          statusBadge.textContent = '9〜15時 測定中';
+        } else if (isEveningOrNight) {
+          statusBadge.textContent = '夜〜翌日備え';
+        } else {
+          statusBadge.textContent = '9〜15時 最大風速';
+        }
+      }
+
+      if (todayPhase && tomorrowPhase) {
+        if (hr < 9) {
+          todayPhase.textContent = '朝・日中';
+          tomorrowPhase.textContent = '翌日';
+        } else if (is9to15Window) {
+          todayPhase.textContent = '日中9〜15時';
+          tomorrowPhase.textContent = '翌日';
+        } else if (hr < 18) {
+          todayPhase.textContent = '本日終了間近';
+          tomorrowPhase.textContent = '翌日予報';
+        } else {
+          todayPhase.textContent = '本日夜';
+          tomorrowPhase.textContent = '次の注目';
+        }
+      }
+
+      if (todayCard && tomorrowCard) {
+        if (isEveningOrNight) {
+          todayCard.className = 'weather-day-card dim-day';
+          tomorrowCard.className = 'weather-day-card focus-day';
+        } else {
+          todayCard.className = 'weather-day-card focus-day';
+          tomorrowCard.className = 'weather-day-card';
+        }
+      }
+    }
+
+    function renderWeatherJp() {
+      document.getElementById('weatherTitleJp').textContent = '桑名市 天気予報（今日・明日）';
+
+      document.getElementById('wTodayCond').textContent = weatherDataJp.today.cond;
+      document.getElementById('wTodayHigh').textContent = Math.round(weatherDataJp.today.high) + '℃';
+      document.getElementById('wTodayLow').textContent = Math.round(weatherDataJp.today.low) + '℃';
+      document.getElementById('wTodayWind').textContent = '9〜15時 最大風速: ' + formatWindMs(weatherDataJp.today.wind9to15);
+
+      document.getElementById('wTomorrowCond').textContent = weatherDataJp.tomorrow.cond;
+      document.getElementById('wTomorrowHigh').textContent = Math.round(weatherDataJp.tomorrow.high) + '℃';
+      document.getElementById('wTomorrowLow').textContent = Math.round(weatherDataJp.tomorrow.low) + '℃';
+      document.getElementById('wTomorrowWind').textContent = '9〜15時 最大風速: ' + formatWindMs(weatherDataJp.tomorrow.wind9to15);
+
+      updateWeatherTimeContext(new Date());
+    }
+
+    function syncWeatherInputsFromState() {
+      document.getElementById('editTodayCond').value = weatherDataJp.today.cond;
+      document.getElementById('editTodayHigh').value = Math.round(weatherDataJp.today.high);
+      document.getElementById('editTodayLow').value = Math.round(weatherDataJp.today.low);
+      document.getElementById('editTodayWind').value = weatherDataJp.today.wind9to15;
+
+      document.getElementById('editTomorrowCond').value = weatherDataJp.tomorrow.cond;
+      document.getElementById('editTomorrowHigh').value = Math.round(weatherDataJp.tomorrow.high);
+      document.getElementById('editTomorrowLow').value = Math.round(weatherDataJp.tomorrow.low);
+      document.getElementById('editTomorrowWind').value = weatherDataJp.tomorrow.wind9to15;
+    }
+
+    function saveWeatherManual() {
+      weatherDataJp.today.cond = (document.getElementById('editTodayCond').value || '晴れ').replace(/^\s+|\s+$/g, '');
+      weatherDataJp.today.high = parseFloat(document.getElementById('editTodayHigh').value);
+      weatherDataJp.today.low = parseFloat(document.getElementById('editTodayLow').value);
+      weatherDataJp.today.wind9to15 = parseFloat(document.getElementById('editTodayWind').value);
+
+      weatherDataJp.tomorrow.cond = (document.getElementById('editTomorrowCond').value || '晴れ').replace(/^\s+|\s+$/g, '');
+      weatherDataJp.tomorrow.high = parseFloat(document.getElementById('editTomorrowHigh').value);
+      weatherDataJp.tomorrow.low = parseFloat(document.getElementById('editTomorrowLow').value);
+      weatherDataJp.tomorrow.wind9to15 = parseFloat(document.getElementById('editTomorrowWind').value);
+
+      if (isNaN(weatherDataJp.today.high)) weatherDataJp.today.high = DEFAULT_WEATHER_JP.today.high;
+      if (isNaN(weatherDataJp.today.low)) weatherDataJp.today.low = DEFAULT_WEATHER_JP.today.low;
+      if (isNaN(weatherDataJp.today.wind9to15)) weatherDataJp.today.wind9to15 = DEFAULT_WEATHER_JP.today.wind9to15;
+
+      if (isNaN(weatherDataJp.tomorrow.high)) weatherDataJp.tomorrow.high = DEFAULT_WEATHER_JP.tomorrow.high;
+      if (isNaN(weatherDataJp.tomorrow.low)) weatherDataJp.tomorrow.low = DEFAULT_WEATHER_JP.tomorrow.low;
+      if (isNaN(weatherDataJp.tomorrow.wind9to15)) weatherDataJp.tomorrow.wind9to15 = DEFAULT_WEATHER_JP.tomorrow.wind9to15;
+
+      weatherDataJp.sourceLabel = '9〜15時 風速（手動）';
+      weatherManualOverride = true;
+      savePref('kiosk_weather_manual_flag', '1');
+      savePref('kiosk_weather_jp_json', JSON.stringify(weatherDataJp));
+      renderWeatherJp();
+    }
+
+    function computeMaxWind9to15ForDay(hourlyObj, dayDateStr, fallbackWind) {
+      if (!hourlyObj || !hourlyObj.time || !hourlyObj.wind_speed_10m) {
+        return fallbackWind;
+      }
+      var maxWind = null;
+      var i;
+      for (i = 0; i < hourlyObj.time.length; i++) {
+        var tStr = hourlyObj.time[i];
+        if (tStr && tStr.indexOf(dayDateStr + 'T') === 0) {
+          var hr = parseInt(tStr.substring(11, 13), 10);
+          if (hr >= 9 && hr <= 15) {
+            var kmh = parseFloat(hourlyObj.wind_speed_10m[i]);
+            if (!isNaN(kmh)) {
+              var ms = kmh / 3.6;
+              if (maxWind === null || ms > maxWind) {
+                maxWind = ms;
+              }
+            }
+          }
+        }
+      }
+      return maxWind !== null ? (Math.round(maxWind * 10) / 10) : fallbackWind;
+    }
+
+    function fetchWeatherForecastJp(forceAuto) {
+      if (weatherManualOverride && !forceAuto) {
+        renderWeatherJp();
+        return;
+      }
+
+      var url = 'https://api.open-meteo.com/v1/forecast' +
+        '?latitude=' + CONFIG.latitude +
+        '&longitude=' + CONFIG.longitude +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum' +
+        '&hourly=wind_speed_10m' +
+        '&timezone=Asia%2FTokyo' +
+        '&forecast_days=2';
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.timeout = 8000;
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var data = JSON.parse(xhr.responseText);
+            if (data && data.daily && data.daily.time && data.daily.time.length >= 2) {
+              var d0 = data.daily.time[0];
+              var d1 = data.daily.time[1];
+
+              weatherDataJp.today.cond = mapWeatherCodeToJp(
+                data.daily.weather_code ? data.daily.weather_code[0] : 0,
+                data.daily.precipitation_sum ? data.daily.precipitation_sum[0] : 0
+              );
+              weatherDataJp.today.high = data.daily.temperature_2m_max[0];
+              weatherDataJp.today.low = data.daily.temperature_2m_min[0];
+              weatherDataJp.today.wind9to15 = computeMaxWind9to15ForDay(
+                data.hourly,
+                d0,
+                DEFAULT_WEATHER_JP.today.wind9to15
+              );
+
+              weatherDataJp.tomorrow.cond = mapWeatherCodeToJp(
+                data.daily.weather_code ? data.daily.weather_code[1] : 0,
+                data.daily.precipitation_sum ? data.daily.precipitation_sum[1] : 0
+              );
+              weatherDataJp.tomorrow.high = data.daily.temperature_2m_max[1];
+              weatherDataJp.tomorrow.low = data.daily.temperature_2m_min[1];
+              weatherDataJp.tomorrow.wind9to15 = computeMaxWind9to15ForDay(
+                data.hourly,
+                d1,
+                DEFAULT_WEATHER_JP.tomorrow.wind9to15
+              );
+
+              weatherDataJp.sourceLabel = '9〜15時 最大風速';
+              renderWeatherJp();
+              syncWeatherInputsFromState();
+              return;
+            }
+          } catch (e) {}
+        }
+        renderWeatherJp();
+      };
+
+      xhr.onerror = function () {
+        renderWeatherJp();
+      };
+
+      xhr.ontimeout = function () {
+        renderWeatherJp();
+      };
+
+      try {
+        xhr.send(null);
+      } catch (err) {
+        renderWeatherJp();
+      }
     }
 
     /* =====================================================================
@@ -982,8 +1506,10 @@
       var todayKey = getDateKey(now);
       if (lastFetchedDateKey !== '' && lastFetchedDateKey !== todayKey) {
         fetchPrayerTimes(false);
+        fetchWeatherForecastJp(false);
       }
 
+      updateWeatherTimeContext(now);
       applyDimMode(now);
       updateUpcomingPrayer(now);
       checkPrayerAzanTrigger(now);
@@ -999,7 +1525,6 @@
           activeKey = key;
         }
       }
-      // Selepas Isyak sehingga sebelum Subuh esoknya, waktu Isyak masih aktif
       if (!activeKey) {
         activeKey = 'Isha';
       }
@@ -1200,6 +1725,7 @@
       document.getElementById('btnDimAuto').className = (dimMode === 'auto') ? 'modal-btn active-mode' : 'modal-btn';
       document.getElementById('btnDimManual').className = (dimMode === 'manual') ? 'modal-btn active-mode' : 'modal-btn';
       updateAudioBtnUI();
+      syncWeatherInputsFromState();
     }
 
     function setAzanEnabled(enabled) {
@@ -1300,8 +1826,21 @@
         setDimMode('manual');
       };
 
+      document.getElementById('btnSaveWeatherManual').onclick = function () {
+        saveWeatherManual();
+        modal.className = 'modal-backdrop';
+      };
+
+      document.getElementById('btnAutoFetchWeather').onclick = function () {
+        weatherManualOverride = false;
+        savePref('kiosk_weather_manual_flag', '0');
+        fetchWeatherForecastJp(true);
+        modal.className = 'modal-backdrop';
+      };
+
       document.getElementById('btnRefreshApi').onclick = function () {
         fetchPrayerTimes(true);
+        fetchWeatherForecastJp(false);
         modal.className = 'modal-backdrop';
       };
     }
@@ -1324,16 +1863,30 @@
         dimMode = savedDim;
       }
 
+      weatherManualOverride = (loadPref('kiosk_weather_manual_flag', '0') === '1');
+      var savedWeatherJson = loadPref('kiosk_weather_jp_json', '');
+      if (savedWeatherJson) {
+        try {
+          var parsedW = JSON.parse(savedWeatherJson);
+          if (parsedW && parsedW.today && parsedW.tomorrow) {
+            weatherDataJp = parsedW;
+          }
+        } catch (e) {}
+      }
+
       bindEvents();
       syncSettingsUI();
+      renderWeatherJp();
       renderTimings(FALLBACK_TIMINGS);
       updateClockAndCountdown();
       startSlideshow();
       fetchPrayerTimes(false);
+      fetchWeatherForecastJp(false);
 
       setInterval(updateClockAndCountdown, 1000);
       setInterval(function () {
         fetchPrayerTimes(false);
+        fetchWeatherForecastJp(false);
       }, 2 * 60 * 60 * 1000);
     }
 
