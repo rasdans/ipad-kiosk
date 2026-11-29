@@ -105,7 +105,7 @@
       z-index: 3;
       width: 100%;
       height: 100%;
-      padding: 22px 36px 22px 36px;
+      padding: 18px 32px 18px 32px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -189,8 +189,8 @@
       background-color: rgba(6, 78, 59, 0.92);
       border: 2px solid #34d399;
       border-radius: 18px;
-      padding: 12px 20px;
-      margin-top: 10px;
+      padding: 10px 18px;
+      margin-top: 8px;
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
@@ -207,13 +207,13 @@
     }
 
     .azan-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: #ecfdf5;
     }
 
     .azan-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: #a7f3d0;
       margin-top: 2px;
     }
@@ -254,13 +254,17 @@
       margin: auto 0;
     }
 
-    .clock-section {
+    /* Kolum Kiri: Jam, Tarikh & Senarai 5 Events Kalendar */
+    .left-column {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
       text-align: left;
-      margin-right: 20px;
+      margin-right: 22px;
     }
 
     .digital-clock {
-      font-size: 108px;
+      font-size: 94px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: -3px;
@@ -269,7 +273,7 @@
     }
 
     .clock-seconds {
-      font-size: 42px;
+      font-size: 36px;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       margin-left: 8px;
@@ -277,19 +281,119 @@
     }
 
     .date-gregorian {
-      font-size: 23px;
+      font-size: 20px;
       font-weight: 500;
-      margin-top: 8px;
+      margin-top: 5px;
       color: #f8fafc;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
     }
 
     .date-hijri {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 500;
-      margin-top: 4px;
+      margin-top: 2px;
       color: #fde68a;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Kad 5 Events Kalendar di Bawah Tarikh */
+    .calendar-events-card {
+      margin-top: 10px;
+      background-color: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .cal-card-header {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      padding-bottom: 5px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cal-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #93c5fd;
+      text-transform: uppercase;
+    }
+
+    .cal-card-status {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .cal-events-list {
+      list-style: none;
+    }
+
+    .cal-event-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 4px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .cal-event-row:last-child {
+      border-bottom: none;
+    }
+
+    .cal-col-date {
+      width: 66px;
+      font-weight: 700;
+      color: #fde68a;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cal-col-day {
+      width: 62px;
+      font-weight: 600;
+      color: #a7f3d0;
+      white-space: nowrap;
+    }
+
+    .cal-col-time {
+      width: 82px;
+      font-weight: 600;
+      color: #93c5fd;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cal-col-title {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      font-weight: 600;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cal-empty-msg {
+      padding: 8px 4px;
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: center;
     }
 
     /* Panel Kanan: Jadual Weather Forecast (Kekal Bahasa Jepun) + Solat Seterusnya */
@@ -301,8 +405,8 @@
       -webkit-box-direction: normal;
       -webkit-flex-direction: column;
       flex-direction: column;
-      width: 515px;
-      max-width: 56%;
+      width: 500px;
+      max-width: 53%;
     }
 
     .weather-table-card {
@@ -350,7 +454,7 @@
     .w-grid-table th,
     .w-grid-table td {
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 6px;
+      padding: 5px 6px;
       text-align: center;
       vertical-align: middle;
     }
@@ -414,14 +518,14 @@
     }
 
     .kid-icon-svg {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .kid-cond-text {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: #ffffff;
       letter-spacing: 0.5px;
@@ -438,17 +542,17 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .temp-high-red {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: #f87171;
     }
 
     .temp-low-blue {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: #60a5fa;
     }
@@ -464,17 +568,17 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .wind-dir-jp {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: #f8fafc;
     }
 
     .wind-spd-jp {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: #fde047;
     }
@@ -490,7 +594,7 @@
       background-color: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 18px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -516,7 +620,7 @@
     }
 
     .next-name {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       margin-top: 1px;
       color: #ffffff;
@@ -524,13 +628,13 @@
     }
 
     .next-countdown {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
       color: #fde047;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Bahagian Bawah: 6 Kad Waktu Solat (Teks Center Sepenuhnya) */
+    /* Bahagian Bawah: 6 Kad Waktu Solat */
     .prayer-grid {
       display: -webkit-box;
       display: -webkit-flex;
@@ -551,7 +655,7 @@
       background-color: rgba(15, 23, 42, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
-      padding: 15px 8px;
+      padding: 13px 8px;
       margin: 0 7px;
       text-align: center;
       display: -webkit-box;
@@ -588,17 +692,17 @@
     .prayer-name {
       width: 100%;
       text-align: center;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       color: rgba(248, 250, 252, 0.9);
       letter-spacing: 0.5px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .prayer-time {
       width: 100%;
       text-align: center;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -607,7 +711,7 @@
 
     .prayer-badge {
       display: inline-block;
-      margin-top: 7px;
+      margin-top: 6px;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -618,7 +722,6 @@
       visibility: hidden;
     }
 
-    /* Kad Waktu Solat Yang Sedang Aktif (Warna Biru/Emas Menyerlah) */
     .prayer-card.active-prayer {
       opacity: 1;
       background-color: rgba(37, 99, 235, 0.45);
@@ -642,7 +745,6 @@
       color: #1e293b;
     }
 
-    /* Kad Waktu Solat Seterusnya (Hijau Zamrud) */
     .prayer-card.upcoming {
       opacity: 1;
       background-color: rgba(16, 185, 129, 0.34);
@@ -892,9 +994,9 @@
     }
 
     @media screen and (max-width: 960px) {
-      .digital-clock { font-size: 84px; }
-      .clock-seconds { font-size: 34px; }
-      .side-widgets { width: 410px; }
+      .digital-clock { font-size: 76px; }
+      .clock-seconds { font-size: 30px; }
+      .side-widgets { width: 400px; }
       .prayer-time { font-size: 24px; }
     }
   </style>
@@ -936,12 +1038,23 @@
     </div>
 
     <div class="center-hero">
-      <div class="clock-section">
+      <div class="left-column">
         <div class="digital-clock">
           <span id="clockMain">00:00</span><span class="clock-seconds" id="clockSec">00</span>
         </div>
         <div class="date-gregorian" id="dateGregorian">Memuatkan tarikh...</div>
         <div class="date-hijri" id="dateHijri">Memuatkan tarikh Hijrah...</div>
+
+        <!-- Ruangan 5 Events Kalendar (Tarikh, Hari, Masa, Event) -->
+        <div class="calendar-events-card" id="calendarEventsCard">
+          <div class="cal-card-header">
+            <span class="cal-card-title" id="calCardTitle">Kalendar (5 Events)</span>
+            <span class="cal-card-status" id="calCardStatus">Menyemak...</span>
+          </div>
+          <ul class="cal-events-list" id="calEventsList">
+            <li class="cal-empty-msg" id="calEmptyMsg">Memuatkan jadual...</li>
+          </ul>
+        </div>
       </div>
 
       <div class="side-widgets">
@@ -1116,7 +1229,8 @@
       latitude: 35.0622,
       longitude: 136.6836,
       method: 3, // Muslim World League
-      slideIntervalMs: 15000
+      slideIntervalMs: 15000,
+      calendarWebAppUrl: 'https://script.google.com/macros/s/AKfycbyVrDWAOANrp34Sl7odT7D2kXB9h7tDuOzxnYqkcdUEKLIBfvynyALOO5nNUo3etkUW/exec'
     };
 
     var CONFIG = {
@@ -1124,7 +1238,8 @@
       latitude: DEFAULT_CONFIG.latitude,
       longitude: DEFAULT_CONFIG.longitude,
       method: DEFAULT_CONFIG.method,
-      slideIntervalMs: DEFAULT_CONFIG.slideIntervalMs
+      slideIntervalMs: DEFAULT_CONFIG.slideIntervalMs,
+      calendarWebAppUrl: DEFAULT_CONFIG.calendarWebAppUrl
     };
 
     var AZAN_AUDIO = {
@@ -1188,6 +1303,12 @@
         fallbackTimeout: 'Tamat masa (mod sandaran)',
         hijriUnavailable: 'Tarikh Hijrah tidak tersedia',
         hijriSuffix: ' H',
+        calTitle: 'Kalendar (5 Events)',
+        calChecking: 'Menyemak...',
+        calSynced: 'Google Script',
+        calUnavailable: 'Gagal memuatkan kalendar',
+        calEmpty: 'Tiada acara dalam tempoh terdekat.',
+        calAllDay: 'Sepanjang hari',
         azanEnteredPrefix: 'Telah Masuk Waktu ',
         azanTestPrefix: 'Uji Azan Penuh Makkah (',
         azanSub: 'Azan penuh gaya Makkah',
@@ -1259,6 +1380,12 @@
         fallbackTimeout: 'Timed out (fallback mode)',
         hijriUnavailable: 'Hijri date unavailable',
         hijriSuffix: ' AH',
+        calTitle: 'Calendar (5 Events)',
+        calChecking: 'Checking...',
+        calSynced: 'Google Script',
+        calUnavailable: 'Unable to load calendar',
+        calEmpty: 'No upcoming events.',
+        calAllDay: 'All day',
         azanEnteredPrefix: 'Prayer Time Entered: ',
         azanTestPrefix: 'Test Full Makkah Azan (',
         azanSub: 'Full Makkah style Azan',
@@ -1301,10 +1428,10 @@
           Maghrib: 'Maghrib',
           Isha: 'Isha'
         },
-        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
         months: [
-          'January', 'February', 'March', 'April', 'May', 'June',
-          'July', 'August', 'September', 'October', 'November', 'December'
+          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
         ],
         hijriMonths: [
           'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
@@ -1330,6 +1457,12 @@
         fallbackTimeout: '通信タイムアウト代替表示',
         hijriUnavailable: 'ヒジュラ暦は利用できません',
         hijriSuffix: '年（ヒジュラ）',
+        calTitle: 'カレンダー（5件）',
+        calChecking: '確認中...',
+        calSynced: 'Google Script',
+        calUnavailable: 'カレンダーを読み込めません',
+        calEmpty: '予定はありません。',
+        calAllDay: '終日',
         azanEnteredPrefix: '礼拝時刻になりました：',
         azanTestPrefix: 'マッカ式アザーンテスト（',
         azanSub: 'マッカ式フル・アザーン',
@@ -1372,7 +1505,7 @@
           Maghrib: 'マグリブ',
           Isha: 'イシャー'
         },
-        days: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+        days: ['日', '月', '火', '水', '木', '金', '土'],
         months: [
           '1月', '2月', '3月', '4月', '5月', '6月',
           '7月', '8月', '9月', '10月', '11月', '12月'
@@ -1396,11 +1529,13 @@
       tomorrow: { cond: '晴れ', high: 14, low: 3, rainMm: 0, windDir: '北北東', windSpd: 2 },
       sourceLabel: '9時〜15時 風速重視'
     };
+    var calendarEventsRaw = [];
+    var calendarStatusKind = 'checking'; // 'checking' | 'synced' | 'unavailable'
     var lastHijriObj = null;
     var lastStatusKind = 'checking';
     var lastUpdatedTimeStr = '';
     var lastFetchedDateKey = '';
-    var bgMode = 'online'; // 'online' | 'album'
+    var bgMode = 'online';
     var ipadAlbumUrls = [];
     var dimMode = 'auto';
     var azanEnabled = true;
@@ -1493,6 +1628,154 @@
       return padZero(h) + ':' + padZero(m) + ':' + padZero(s);
     }
 
+    function escapeHtmlText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =====================================================================
+       PAPARAN 5 EVENTS KALENDAR (FORMAT: TARIKH, HARI, MASA, EVENT)
+       ===================================================================== */
+    function formatEventDateShort(dateObj) {
+      return padZero(dateObj.getDate()) + '/' + padZero(dateObj.getMonth() + 1);
+    }
+
+    function formatEventDayLabel(dateObj) {
+      var pack = getPack();
+      return pack.days[dateObj.getDay()] || '--';
+    }
+
+    function formatEventTimeLabel(ev) {
+      var pack = getPack();
+      if (ev.allDay) {
+        return pack.calAllDay;
+      }
+      var startObj = new Date(ev.start);
+      if (isNaN(startObj.getTime())) return '--:--';
+      return padZero(startObj.getHours()) + ':' + padZero(startObj.getMinutes());
+    }
+
+    function renderCalendarEvents() {
+      var pack = getPack();
+      var titleEl = document.getElementById('calCardTitle');
+      var statusEl = document.getElementById('calCardStatus');
+      var listEl = document.getElementById('calEventsList');
+
+      if (titleEl) titleEl.textContent = pack.calTitle;
+
+      if (statusEl) {
+        if (calendarStatusKind === 'synced') statusEl.textContent = pack.calSynced;
+        else if (calendarStatusKind === 'unavailable') statusEl.textContent = pack.calUnavailable;
+        else statusEl.textContent = pack.calChecking;
+      }
+
+      if (!listEl) return;
+
+      if (!calendarEventsRaw || calendarEventsRaw.length === 0) {
+        var emptyText = (calendarStatusKind === 'unavailable')
+          ? pack.calUnavailable
+          : (calendarStatusKind === 'checking' ? pack.calChecking : pack.calEmpty);
+        listEl.innerHTML = '<li class="cal-empty-msg">' + escapeHtmlText(emptyText) + '</li>';
+        return;
+      }
+
+      var nowMs = new Date().getTime();
+      var upcoming = [];
+      var i;
+      for (i = 0; i < calendarEventsRaw.length; i++) {
+        var ev = calendarEventsRaw[i];
+        var st = new Date(ev.start);
+        if (!isNaN(st.getTime()) && st.getTime() >= nowMs - 30 * 60 * 1000) {
+          upcoming.push({
+            title: ev.title || '(Event)',
+            startObj: st,
+            allDay: !!ev.allDay
+          });
+        }
+      }
+
+      upcoming.sort(function (a, b) {
+        return a.startObj.getTime() - b.startObj.getTime();
+      });
+
+      var topFive = upcoming.slice(0, 5);
+      if (topFive.length === 0) {
+        listEl.innerHTML = '<li class="cal-empty-msg">' + escapeHtmlText(pack.calEmpty) + '</li>';
+        return;
+      }
+
+      var html = '';
+      for (i = 0; i < topFive.length; i++) {
+        var item = topFive[i];
+        var dStr = formatEventDateShort(item.startObj);
+        var dayStr = formatEventDayLabel(item.startObj);
+        var tStr = formatEventTimeLabel(item);
+        html += '<li class="cal-event-row">' +
+          '<span class="cal-col-date">' + escapeHtmlText(dStr) + '</span>' +
+          '<span class="cal-col-day">' + escapeHtmlText(dayStr) + '</span>' +
+          '<span class="cal-col-time">' + escapeHtmlText(tStr) + '</span>' +
+          '<span class="cal-col-title">' + escapeHtmlText(item.title) + '</span>' +
+          '</li>';
+      }
+
+      listEl.innerHTML = html;
+    }
+
+    function fetchCalendarEvents() {
+      var endpoint = (CONFIG.calendarWebAppUrl || '').replace(/^\s+|\s+$/g, '');
+      if (!endpoint) {
+        calendarStatusKind = 'unavailable';
+        calendarEventsRaw = [];
+        renderCalendarEvents();
+        return;
+      }
+
+      calendarStatusKind = 'checking';
+      renderCalendarEvents();
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', endpoint, true);
+      xhr.timeout = 8000;
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var json = JSON.parse(xhr.responseText);
+            if (json && json.events && json.events.length !== undefined) {
+              calendarEventsRaw = json.events;
+              calendarStatusKind = 'synced';
+              renderCalendarEvents();
+              return;
+            }
+          } catch (e) {}
+        }
+        calendarStatusKind = 'unavailable';
+        renderCalendarEvents();
+      };
+
+      xhr.onerror = function () {
+        calendarStatusKind = 'unavailable';
+        renderCalendarEvents();
+      };
+
+      xhr.ontimeout = function () {
+        calendarStatusKind = 'unavailable';
+        renderCalendarEvents();
+      };
+
+      try {
+        xhr.send(null);
+      } catch (err) {
+        calendarStatusKind = 'unavailable';
+        renderCalendarEvents();
+      }
+    }
+
     /* =====================================================================
        KEMAS KINI TEKS MENGIKUT BAHASA (KECUALI WEATHER FORECAST)
        ===================================================================== */
@@ -1569,6 +1852,7 @@
       updateAudioBtnUI();
       renderApiStatusLabel();
       renderHijriDate(lastHijriObj);
+      renderCalendarEvents();
       updateClockAndCountdown();
     }
 
@@ -1645,8 +1929,8 @@
         var subText = subParts.join(', ');
 
         html += '<div class="search-result-item" data-idx="' + i + '">' +
-          '<strong>' + mainTitle + '</strong>' +
-          (subText ? '<span class="search-result-sub">' + subText + '</span>' : '') +
+          '<strong>' + escapeHtmlText(mainTitle) + '</strong>' +
+          (subText ? '<span class="search-result-sub">' + escapeHtmlText(subText) + '</span>' : '') +
           '</div>';
       }
 
@@ -2042,28 +2326,24 @@
       return AZAN_AUDIO.regular;
     }
 
-
     function unlockAndPrepareAudio() {
-  if (audioUnlocked) {
-    // Jika sudah aktif/sedia, klik semula akan nyahaktif dan tukar balik ke "Aktifkan Azan"
-    audioUnlocked = false;
-    setAzanEnabled(false);
-    stopAzan();
-    return;
-  }
+      if (audioUnlocked) {
+        audioUnlocked = false;
+        setAzanEnabled(false);
+        stopAzan();
+        return;
+      }
 
-  // Aktifkan semula azan & muat audio
-  audioUnlocked = true;
-  setAzanEnabled(true);
-  updateAudioBtnUI();
-
-  var audioEl = document.getElementById('azanAudio');
-  if (!audioEl) return;
-  try {
-    audioEl.src = getAzanSrcForPrayer(activeAzanPrayer);
-    audioEl.load();
-  } catch (e) {}
-}
+      audioUnlocked = true;
+      setAzanEnabled(true);
+      updateAudioBtnUI();
+      var audioEl = document.getElementById('azanAudio');
+      if (!audioEl) return;
+      try {
+        audioEl.src = getAzanSrcForPrayer(activeAzanPrayer);
+        audioEl.load();
+      } catch (e) {}
+    }
 
     function stopAzan() {
       var audioEl = document.getElementById('azanAudio');
@@ -2188,6 +2468,7 @@
       if (lastFetchedDateKey !== '' && lastFetchedDateKey !== todayKey) {
         fetchPrayerTimes(false);
         fetchWeatherForecastJp();
+        fetchCalendarEvents();
       }
 
       applyDimMode(now);
@@ -2416,7 +2697,6 @@
     function handleIpadAlbumFilesSelected(fileList) {
       if (!fileList || fileList.length === 0) return;
 
-      // Bersihkan URL objek lama untuk jimat memori iPad
       var i;
       for (i = 0; i < ipadAlbumUrls.length; i++) {
         try {
@@ -2512,7 +2792,7 @@
       var audioEl = document.getElementById('azanAudio');
       var searchInput = document.getElementById('inputLocSearch');
       var albumInput = document.getElementById('ipadAlbumInput');
-      
+
       document.getElementById('unlockAudioBtn').onclick = function () {
         unlockAndPrepareAudio();
       };
@@ -2674,12 +2954,14 @@
       startSlideshow();
       fetchPrayerTimes(false);
       fetchWeatherForecastJp();
+      fetchCalendarEvents();
 
       setInterval(updateClockAndCountdown, 1000);
       setInterval(function () {
         fetchPrayerTimes(false);
         fetchWeatherForecastJp();
-      }, 2 * 60 * 60 * 1000);
+        fetchCalendarEvents();
+      }, 15 * 60 * 1000);
     }
 
     window.onload = initKiosk;
