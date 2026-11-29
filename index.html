@@ -105,7 +105,7 @@
       z-index: 3;
       width: 100%;
       height: 100%;
-      padding: 18px 32px 18px 32px;
+      padding: 16px 32px 16px 32px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -242,6 +242,9 @@
 
     /* Bahagian Tengah */
     .center-hero {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -251,20 +254,34 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      margin: auto 0;
+      min-height: 0;
+      padding: 8px 0 12px 0;
     }
 
-    /* Kolum Kiri: Jam, Tarikh & Senarai 5 Events Kalendar */
+    /* Kolum Kiri: Jam, Tarikh & Acara Akan Datang */
     .left-column {
       -webkit-box-flex: 1;
       -webkit-flex: 1;
       flex: 1;
+      height: 100%;
       text-align: left;
-      margin-right: 22px;
+      margin-right: 18px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .digital-clock {
-      font-size: 94px;
+      font-size: 88px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: -3px;
@@ -273,7 +290,7 @@
     }
 
     .clock-seconds {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       margin-left: 8px;
@@ -281,29 +298,33 @@
     }
 
     .date-gregorian {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 500;
-      margin-top: 5px;
+      margin-top: 4px;
       color: #f8fafc;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
     }
 
     .date-hijri {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       margin-top: 2px;
       color: #fde68a;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* Kad 5 Events Kalendar di Bawah Tarikh */
+    /* Kad Acara Akan Datang (lebar ikut kelebaran isi event, selagi muat dipaparkan) */
     .calendar-events-card {
+      display: inline-block;
+      width: auto;
+      max-width: 100%;
       margin-top: 10px;
       background-color: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 16px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
     }
 
     .cal-card-header {
@@ -327,11 +348,14 @@
       letter-spacing: 0.6px;
       color: #93c5fd;
       text-transform: uppercase;
+      margin-right: 16px;
+      white-space: nowrap;
     }
 
     .cal-card-status {
       font-size: 11px;
       color: #cbd5e1;
+      white-space: nowrap;
     }
 
     .cal-events-list {
@@ -349,6 +373,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 12px;
       line-height: 1.25;
+      white-space: nowrap;
     }
 
     .cal-event-row:last-child {
@@ -356,7 +381,8 @@
     }
 
     .cal-col-date {
-      width: 66px;
+      min-width: 68px;
+      margin-right: 10px;
       font-weight: 700;
       color: #fde68a;
       font-variant-numeric: tabular-nums;
@@ -364,14 +390,16 @@
     }
 
     .cal-col-day {
-      width: 62px;
+      min-width: 58px;
+      margin-right: 10px;
       font-weight: 600;
       color: #a7f3d0;
       white-space: nowrap;
     }
 
     .cal-col-time {
-      width: 82px;
+      min-width: 84px;
+      margin-right: 12px;
       font-weight: 600;
       color: #93c5fd;
       font-variant-numeric: tabular-nums;
@@ -379,21 +407,17 @@
     }
 
     .cal-col-title {
-      -webkit-box-flex: 1;
-      -webkit-flex: 1;
-      flex: 1;
       font-weight: 600;
       color: #ffffff;
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .cal-empty-msg {
-      padding: 8px 4px;
+      padding: 6px 4px;
       font-size: 12px;
       color: #cbd5e1;
       text-align: center;
+      white-space: nowrap;
     }
 
     /* Panel Kanan: Jadual Weather Forecast (Kekal Bahasa Jepun) + Solat Seterusnya */
@@ -405,8 +429,10 @@
       -webkit-box-direction: normal;
       -webkit-flex-direction: column;
       flex-direction: column;
-      width: 500px;
-      max-width: 53%;
+      width: 470px;
+      max-width: 49%;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
     }
 
     .weather-table-card {
@@ -518,8 +544,8 @@
     }
 
     .kid-icon-svg {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       display: block;
       margin-bottom: 1px;
     }
@@ -646,6 +672,8 @@
       -webkit-align-items: stretch;
       align-items: stretch;
       width: 100%;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
     }
 
     .prayer-card {
@@ -994,8 +1022,8 @@
     }
 
     @media screen and (max-width: 960px) {
-      .digital-clock { font-size: 76px; }
-      .clock-seconds { font-size: 30px; }
+      .digital-clock { font-size: 72px; }
+      .clock-seconds { font-size: 28px; }
       .side-widgets { width: 400px; }
       .prayer-time { font-size: 24px; }
     }
@@ -1037,18 +1065,18 @@
       </div>
     </div>
 
-    <div class="center-hero">
-      <div class="left-column">
+    <div class="center-hero" id="centerHero">
+      <div class="left-column" id="leftColumn">
         <div class="digital-clock">
           <span id="clockMain">00:00</span><span class="clock-seconds" id="clockSec">00</span>
         </div>
         <div class="date-gregorian" id="dateGregorian">Memuatkan tarikh...</div>
         <div class="date-hijri" id="dateHijri">Memuatkan tarikh Hijrah...</div>
 
-        <!-- Ruangan 5 Events Kalendar (Tarikh, Hari, Masa, Event) -->
+        <!-- Ruangan Acara Akan Datang (lebar ikut kelebaran isi event, selagi muat dipaparkan) -->
         <div class="calendar-events-card" id="calendarEventsCard">
           <div class="cal-card-header">
-            <span class="cal-card-title" id="calCardTitle">Kalendar (5 Events)</span>
+            <span class="cal-card-title" id="calCardTitle">Acara Akan Datang</span>
             <span class="cal-card-status" id="calCardStatus">Menyemak...</span>
           </div>
           <ul class="cal-events-list" id="calEventsList">
@@ -1303,11 +1331,11 @@
         fallbackTimeout: 'Tamat masa (mod sandaran)',
         hijriUnavailable: 'Tarikh Hijrah tidak tersedia',
         hijriSuffix: ' H',
-        calTitle: 'Kalendar (5 Events)',
+        calTitle: 'Acara Akan Datang',
         calChecking: 'Menyemak...',
         calSynced: 'Google Script',
         calUnavailable: 'Gagal memuatkan kalendar',
-        calEmpty: 'Tiada acara dalam tempoh terdekat.',
+        calEmpty: 'Tiada acara akan datang.',
         calAllDay: 'Sepanjang hari',
         azanEnteredPrefix: 'Telah Masuk Waktu ',
         azanTestPrefix: 'Uji Azan Penuh Makkah (',
@@ -1356,6 +1384,10 @@
           'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
           'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
         ],
+        shortMonths: [
+          'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun',
+          'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'
+        ],
         hijriMonths: [
           'Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir',
           'Jamadilawal', 'Jamadilakhir', 'Rejab', 'Syaaban',
@@ -1380,7 +1412,7 @@
         fallbackTimeout: 'Timed out (fallback mode)',
         hijriUnavailable: 'Hijri date unavailable',
         hijriSuffix: ' AH',
-        calTitle: 'Calendar (5 Events)',
+        calTitle: 'Upcoming Events',
         calChecking: 'Checking...',
         calSynced: 'Google Script',
         calUnavailable: 'Unable to load calendar',
@@ -1433,6 +1465,10 @@
           'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
           'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
         ],
+        shortMonths: [
+          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        ],
         hijriMonths: [
           'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
           'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaban',
@@ -1457,11 +1493,11 @@
         fallbackTimeout: '通信タイムアウト代替表示',
         hijriUnavailable: 'ヒジュラ暦は利用できません',
         hijriSuffix: '年（ヒジュラ）',
-        calTitle: 'カレンダー（5件）',
+        calTitle: '今後の予定',
         calChecking: '確認中...',
         calSynced: 'Google Script',
         calUnavailable: 'カレンダーを読み込めません',
-        calEmpty: '予定はありません。',
+        calEmpty: '今後の予定はありません。',
         calAllDay: '終日',
         azanEnteredPrefix: '礼拝時刻になりました：',
         azanTestPrefix: 'マッカ式アザーンテスト（',
@@ -1507,6 +1543,10 @@
         },
         days: ['日', '月', '火', '水', '木', '金', '土'],
         months: [
+          '1月', '2月', '3月', '4月', '5月', '6月',
+          '7月', '8月', '9月', '10月', '11月', '12月'
+        ],
+        shortMonths: [
           '1月', '2月', '3月', '4月', '5月', '6月',
           '7月', '8月', '9月', '10月', '11月', '12月'
         ],
@@ -1638,25 +1678,110 @@
     }
 
     /* =====================================================================
-       PAPARAN 5 EVENTS KALENDAR (FORMAT: TARIKH, HARI, MASA, EVENT)
+       PAPARAN ACARA AKAN DATANG (DD MMM / MM月DD日, HARI, MASA, EVENT)
        ===================================================================== */
-    function formatEventDateShort(dateObj) {
-      return padZero(dateObj.getDate()) + '/' + padZero(dateObj.getMonth() + 1);
+    function parseEventDateInfo(ev) {
+      var rawStart = ev.start || ev.startTime || ev.time || ev.date || '';
+      var str = String(rawStart || '').replace(/^\s+|\s+$/g, '');
+      var isAllDay = !!(ev.allDay || ev.isAllDay);
+      var hasExplicitTime = false;
+      var dateObj = null;
+      var parsedTimeStr = '';
+
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+        var dParts = str.split('-');
+        dateObj = new Date(
+          parseInt(dParts[0], 10),
+          parseInt(dParts[1], 10) - 1,
+          parseInt(dParts[2], 10),
+          0, 0, 0, 0
+        );
+        isAllDay = true;
+      } else {
+        if (/T\d{2}:\d{2}|^\d{1,2}:\d{2}(\s*(AM|PM))?$/i.test(str)) {
+          hasExplicitTime = true;
+        }
+        var dt = new Date(str);
+        if (!isNaN(dt.getTime())) {
+          dateObj = dt;
+          if (!isAllDay && (hasExplicitTime || dt.getHours() !== 0 || dt.getMinutes() !== 0)) {
+            parsedTimeStr = padZero(dt.getHours()) + ':' + padZero(dt.getMinutes());
+          }
+        }
+      }
+
+      if (!dateObj || isNaN(dateObj.getTime())) {
+        return null;
+      }
+
+      if (!isAllDay && !parsedTimeStr && ev.time) {
+        var tMatch = String(ev.time).match(/(\d{1,2}):(\d{2})/);
+        if (tMatch) {
+          parsedTimeStr = padZero(parseInt(tMatch[1], 10)) + ':' + padZero(parseInt(tMatch[2], 10));
+        }
+      }
+
+      if (!parsedTimeStr) {
+        isAllDay = true;
+      }
+
+      return {
+        title: ev.title || ev.summary || '(Event)',
+        startObj: dateObj,
+        allDay: isAllDay,
+        timeText: isAllDay ? '' : parsedTimeStr
+      };
     }
 
-    function formatEventDayLabel(dateObj) {
+    function formatCalendarDateByLang(dateObj) {
+      var pack = getPack();
+      var dayNum = padZero(dateObj.getDate());
+      var monthIdx = dateObj.getMonth();
+      if (currentLang === 'ja') {
+        return padZero(monthIdx + 1) + '月' + dayNum + '日';
+      }
+      return dayNum + ' ' + pack.shortMonths[monthIdx];
+    }
+
+    function formatCalendarDayByLang(dateObj) {
       var pack = getPack();
       return pack.days[dateObj.getDay()] || '--';
     }
 
-    function formatEventTimeLabel(ev) {
+    function formatCalendarTimeByLang(evInfo) {
       var pack = getPack();
-      if (ev.allDay) {
+      if (evInfo.allDay || !evInfo.timeText) {
         return pack.calAllDay;
       }
-      var startObj = new Date(ev.start);
-      if (isNaN(startObj.getTime())) return '--:--';
-      return padZero(startObj.getHours()) + ':' + padZero(startObj.getMinutes());
+      return evInfo.timeText;
+    }
+
+    function fitCalendarEventsToSpace() {
+      var listEl = document.getElementById('calEventsList');
+      var leftCol = document.getElementById('leftColumn');
+      var cardEl = document.getElementById('calendarEventsCard');
+      if (!listEl || !leftCol || !cardEl) return;
+
+      var rows = listEl.getElementsByClassName('cal-event-row');
+      if (!rows || rows.length === 0) return;
+
+      var i;
+      for (i = 0; i < rows.length; i++) {
+        rows[i].style.display = 'flex';
+      }
+
+      var colRect = leftCol.getBoundingClientRect();
+      var cardRect = cardEl.getBoundingClientRect();
+      var maxBottom = colRect.bottom - 4;
+
+      if (cardRect.bottom > maxBottom) {
+        for (i = rows.length - 1; i >= 1; i--) {
+          rows[i].style.display = 'none';
+          if (cardEl.getBoundingClientRect().bottom <= maxBottom) {
+            break;
+          }
+        }
+      }
     }
 
     function renderCalendarEvents() {
@@ -1683,18 +1808,20 @@
         return;
       }
 
-      var nowMs = new Date().getTime();
+      var nowObj = new Date();
+      var startOfTodayMs = new Date(nowObj.getFullYear(), nowObj.getMonth(), nowObj.getDate(), 0, 0, 0, 0).getTime();
+      var nowMs = nowObj.getTime();
       var upcoming = [];
       var i;
+
       for (i = 0; i < calendarEventsRaw.length; i++) {
-        var ev = calendarEventsRaw[i];
-        var st = new Date(ev.start);
-        if (!isNaN(st.getTime()) && st.getTime() >= nowMs - 30 * 60 * 1000) {
-          upcoming.push({
-            title: ev.title || '(Event)',
-            startObj: st,
-            allDay: !!ev.allDay
-          });
+        var parsed = parseEventDateInfo(calendarEventsRaw[i]);
+        if (!parsed) continue;
+        var compareMs = parsed.allDay
+          ? (parsed.startObj.getTime() + 24 * 3600 * 1000 - 1)
+          : parsed.startObj.getTime();
+        if (compareMs >= Math.min(nowMs - 30 * 60 * 1000, startOfTodayMs)) {
+          upcoming.push(parsed);
         }
       }
 
@@ -1702,18 +1829,17 @@
         return a.startObj.getTime() - b.startObj.getTime();
       });
 
-      var topFive = upcoming.slice(0, 5);
-      if (topFive.length === 0) {
+      if (upcoming.length === 0) {
         listEl.innerHTML = '<li class="cal-empty-msg">' + escapeHtmlText(pack.calEmpty) + '</li>';
         return;
       }
 
       var html = '';
-      for (i = 0; i < topFive.length; i++) {
-        var item = topFive[i];
-        var dStr = formatEventDateShort(item.startObj);
-        var dayStr = formatEventDayLabel(item.startObj);
-        var tStr = formatEventTimeLabel(item);
+      for (i = 0; i < upcoming.length; i++) {
+        var item = upcoming[i];
+        var dStr = formatCalendarDateByLang(item.startObj);
+        var dayStr = formatCalendarDayByLang(item.startObj);
+        var tStr = formatCalendarTimeByLang(item);
         html += '<li class="cal-event-row">' +
           '<span class="cal-col-date">' + escapeHtmlText(dStr) + '</span>' +
           '<span class="cal-col-day">' + escapeHtmlText(dayStr) + '</span>' +
@@ -1723,6 +1849,7 @@
       }
 
       listEl.innerHTML = html;
+      fitCalendarEventsToSpace();
     }
 
     function fetchCalendarEvents() {
@@ -1746,8 +1873,14 @@
         if (xhr.status >= 200 && xhr.status < 300) {
           try {
             var json = JSON.parse(xhr.responseText);
+            var rawList = null;
             if (json && json.events && json.events.length !== undefined) {
-              calendarEventsRaw = json.events;
+              rawList = json.events;
+            } else if (json && json.length !== undefined) {
+              rawList = json;
+            }
+            if (rawList) {
+              calendarEventsRaw = rawList;
               calendarStatusKind = 'synced';
               renderCalendarEvents();
               return;
@@ -2911,6 +3044,10 @@
 
       document.getElementById('btnDimManual').onclick = function () {
         setDimMode('manual');
+      };
+
+      window.onresize = function () {
+        fitCalendarEventsToSpace();
       };
     }
 
