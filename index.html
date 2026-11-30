@@ -958,6 +958,50 @@
       user-select: text;
     }
 
+    .cal-sub-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .cal-limit-wrap {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .cal-limit-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+
+    .cal-count-input {
+      width: 78px;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
     .current-loc-btn {
       background-color: #2563eb;
       border: 1px solid #60a5fa;
@@ -971,10 +1015,23 @@
       cursor: pointer;
     }
 
+    .save-cal-btn {
+      background-color: #059669;
+      border: 1px solid #34d399;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
     .loc-hint {
       font-size: 11px;
       color: #94a3b8;
       margin-top: 6px;
+      word-break: break-all;
     }
 
     .search-results-list {
@@ -1221,6 +1278,21 @@
         <div class="search-results-list" id="locSearchResults" style="display:none;"></div>
       </div>
 
+      <div class="modal-section-label" id="secCalLabel">Tetapan Kalendar (URL &amp; Jumlah Event)</div>
+      <div class="loc-form-box">
+        <div class="loc-search-row">
+          <input type="text" class="loc-search-input" id="inputCalendarWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="cal-sub-row">
+          <div class="cal-limit-wrap">
+            <span class="cal-limit-label" id="calLimitLabel">Jumlah Event:</span>
+            <input type="number" class="cal-count-input" id="inputCalendarLimit" min="0" max="50" placeholder="Semua">
+          </div>
+          <button type="button" class="save-cal-btn" id="btnSaveCalendar">Simpan</button>
+        </div>
+        <div class="loc-hint" id="calSettingHint">Masukkan Calendar Web App URL. Kosongkan atau isi 0 pada Jumlah Event untuk papar semua yang muat.</div>
+      </div>
+
       <div class="modal-section-label" id="secBgLabel">Pilihan Gambar Background</div>
       <div class="modal-actions">
         <button type="button" class="modal-btn" id="btnBgMosqueOnline">Gambar Masjid Dunia (Online)</button>
@@ -1258,7 +1330,8 @@
       longitude: 136.6836,
       method: 3, // Muslim World League
       slideIntervalMs: 15000,
-      calendarWebAppUrl: 'https://script.google.com/macros/s/AKfycbyVrDWAOANrp34Sl7odT7D2kXB9h7tDuOzxnYqkcdUEKLIBfvynyALOO5nNUo3etkUW/exec'
+      calendarWebAppUrl: '',
+      calendarLimit: 0 // 0 = tiada had (papar semua yang muat)
     };
 
     var CONFIG = {
@@ -1267,7 +1340,8 @@
       longitude: DEFAULT_CONFIG.longitude,
       method: DEFAULT_CONFIG.method,
       slideIntervalMs: DEFAULT_CONFIG.slideIntervalMs,
-      calendarWebAppUrl: DEFAULT_CONFIG.calendarWebAppUrl
+      calendarWebAppUrl: DEFAULT_CONFIG.calendarWebAppUrl,
+      calendarLimit: DEFAULT_CONFIG.calendarLimit
     };
 
     var AZAN_AUDIO = {
@@ -1337,6 +1411,13 @@
         calUnavailable: 'Gagal memuatkan kalendar',
         calEmpty: 'Tiada acara akan datang.',
         calAllDay: 'Sepanjang hari',
+        secCal: 'Tetapan Kalendar (URL & Jumlah Event)',
+        calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
+        calLimitLabel: 'Jumlah Event:',
+        calLimitPlaceholder: 'Semua',
+        saveCalBtn: 'Simpan',
+        calHintDefault: 'Masukkan Calendar Web App URL. Kosongkan atau isi 0 pada Jumlah Event untuk papar semua yang muat.',
+        calHintSaved: 'Tetapan kalendar disimpan & sedang dikemas kini...',
         azanEnteredPrefix: 'Telah Masuk Waktu ',
         azanTestPrefix: 'Uji Azan Penuh Makkah (',
         azanSub: 'Azan penuh gaya Makkah',
@@ -1418,6 +1499,13 @@
         calUnavailable: 'Unable to load calendar',
         calEmpty: 'No upcoming events.',
         calAllDay: 'All day',
+        secCal: 'Calendar Settings (URL & Event Count)',
+        calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
+        calLimitLabel: 'Event Count:',
+        calLimitPlaceholder: 'All',
+        saveCalBtn: 'Save',
+        calHintDefault: 'Enter Calendar Web App URL. Leave blank or enter 0 in Event Count to show all events that fit.',
+        calHintSaved: 'Calendar settings saved & refreshing...',
         azanEnteredPrefix: 'Prayer Time Entered: ',
         azanTestPrefix: 'Test Full Makkah Azan (',
         azanSub: 'Full Makkah style Azan',
@@ -1499,6 +1587,13 @@
         calUnavailable: 'カレンダーを読み込めません',
         calEmpty: '今後の予定はありません。',
         calAllDay: '終日',
+        secCal: 'カレンダー設定（URL・表示件数）',
+        calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
+        calLimitLabel: '表示件数：',
+        calLimitPlaceholder: 'すべて',
+        saveCalBtn: '保存',
+        calHintDefault: 'Apps Script の Web App URL を入力してください。表示件数を空白または0にすると収まる範囲ですべて表示します。',
+        calHintSaved: 'カレンダー設定を保存して更新中...',
         azanEnteredPrefix: '礼拝時刻になりました：',
         azanTestPrefix: 'マッカ式アザーンテスト（',
         azanSub: 'マッカ式フル・アザーン',
@@ -1756,6 +1851,16 @@
       return evInfo.timeText;
     }
 
+    function getCalendarCardTitleText() {
+      var pack = getPack();
+      var limit = parseInt(CONFIG.calendarLimit, 10) || 0;
+      if (limit > 0) {
+        if (currentLang === 'ja') return pack.calTitle + '（' + limit + '件）';
+        return pack.calTitle + ' (' + limit + ')';
+      }
+      return pack.calTitle;
+    }
+
     function fitCalendarEventsToSpace() {
       var listEl = document.getElementById('calEventsList');
       var leftCol = document.getElementById('leftColumn');
@@ -1790,7 +1895,7 @@
       var statusEl = document.getElementById('calCardStatus');
       var listEl = document.getElementById('calEventsList');
 
-      if (titleEl) titleEl.textContent = pack.calTitle;
+      if (titleEl) titleEl.textContent = getCalendarCardTitleText();
 
       if (statusEl) {
         if (calendarStatusKind === 'synced') statusEl.textContent = pack.calSynced;
@@ -1829,14 +1934,17 @@
         return a.startObj.getTime() - b.startObj.getTime();
       });
 
-      if (upcoming.length === 0) {
+      var limit = parseInt(CONFIG.calendarLimit, 10) || 0;
+      var filtered = (limit > 0) ? upcoming.slice(0, limit) : upcoming;
+
+      if (filtered.length === 0) {
         listEl.innerHTML = '<li class="cal-empty-msg">' + escapeHtmlText(pack.calEmpty) + '</li>';
         return;
       }
 
       var html = '';
-      for (i = 0; i < upcoming.length; i++) {
-        var item = upcoming[i];
+      for (i = 0; i < filtered.length; i++) {
+        var item = filtered[i];
         var dStr = formatCalendarDateByLang(item.startObj);
         var dayStr = formatCalendarDayByLang(item.startObj);
         var tStr = formatCalendarTimeByLang(item);
@@ -1909,6 +2017,41 @@
       }
     }
 
+    function saveCalendarSettingsFromModal(closeModal) {
+      var pack = getPack();
+      var urlInput = document.getElementById('inputCalendarWebAppUrl');
+      var limitInput = document.getElementById('inputCalendarLimit');
+      var hintEl = document.getElementById('calSettingHint');
+
+      var newUrl = urlInput ? urlInput.value.replace(/^\s+|\s+$/g, '') : '';
+      var rawLimit = limitInput ? parseInt(limitInput.value, 10) : 0;
+      var newLimit = (!isNaN(rawLimit) && rawLimit > 0) ? Math.min(rawLimit, 50) : 0;
+
+      CONFIG.calendarWebAppUrl = newUrl;
+      CONFIG.calendarLimit = newLimit;
+
+      savePref('kiosk_cal_url', CONFIG.calendarWebAppUrl);
+      savePref('kiosk_cal_limit', String(CONFIG.calendarLimit));
+
+      if (urlInput) {
+        urlInput.value = CONFIG.calendarWebAppUrl;
+      }
+      if (limitInput) {
+        limitInput.value = newLimit > 0 ? String(newLimit) : '';
+      }
+      if (hintEl) {
+        hintEl.textContent = pack.calHintSaved;
+      }
+
+      renderCalendarEvents();
+      fetchCalendarEvents();
+
+      if (closeModal) {
+        var modal = document.getElementById('settingsModal');
+        if (modal) modal.className = 'modal-backdrop';
+      }
+    }
+
     /* =====================================================================
        KEMAS KINI TEKS MENGIKUT BAHASA (KECUALI WEATHER FORECAST)
        ===================================================================== */
@@ -1965,6 +2108,13 @@
       document.getElementById('inputLocSearch').placeholder = pack.locPlaceholder;
       document.getElementById('btnUseCurrentLoc').textContent = pack.currentLocBtn;
       document.getElementById('locSearchHint').textContent = pack.locHintDefault;
+
+      document.getElementById('secCalLabel').textContent = pack.secCal;
+      document.getElementById('inputCalendarWebAppUrl').placeholder = pack.calUrlPlaceholder;
+      document.getElementById('calLimitLabel').textContent = pack.calLimitLabel;
+      document.getElementById('inputCalendarLimit').placeholder = pack.calLimitPlaceholder;
+      document.getElementById('btnSaveCalendar').textContent = pack.saveCalBtn;
+      document.getElementById('calSettingHint').textContent = pack.calHintDefault;
 
       document.getElementById('secBgLabel').textContent = pack.secBg;
       document.getElementById('btnBgMosqueOnline').textContent = pack.bgMosqueOnline;
@@ -2924,6 +3074,8 @@
       var modal = document.getElementById('settingsModal');
       var audioEl = document.getElementById('azanAudio');
       var searchInput = document.getElementById('inputLocSearch');
+      var calUrlInput = document.getElementById('inputCalendarWebAppUrl');
+      var calLimitInput = document.getElementById('inputCalendarLimit');
       var albumInput = document.getElementById('ipadAlbumInput');
 
       document.getElementById('unlockAudioBtn').onclick = function () {
@@ -2953,6 +3105,16 @@
         if (searchInput) {
           searchInput.value = '';
         }
+        if (calUrlInput) {
+          calUrlInput.value = CONFIG.calendarWebAppUrl || '';
+        }
+        if (calLimitInput) {
+          calLimitInput.value = (parseInt(CONFIG.calendarLimit, 10) > 0) ? String(CONFIG.calendarLimit) : '';
+        }
+        var calHintEl = document.getElementById('calSettingHint');
+        if (calHintEl) {
+          calHintEl.textContent = pack.calHintDefault;
+        }
         var listEl = document.getElementById('locSearchResults');
         if (listEl) {
           listEl.style.display = 'none';
@@ -2963,6 +3125,10 @@
           hintEl.textContent = pack.locHintActivePrefix + CONFIG.cityName;
         }
         modal.className = 'modal-backdrop open';
+      };
+
+      document.getElementById('btnSaveCalendar').onclick = function () {
+        saveCalendarSettingsFromModal(false);
       };
 
       document.getElementById('closeSettingsBtn').onclick = function () {
@@ -3067,6 +3233,12 @@
       CONFIG.cityName = savedName || DEFAULT_CONFIG.cityName;
       CONFIG.latitude = !isNaN(savedLat) ? savedLat : DEFAULT_CONFIG.latitude;
       CONFIG.longitude = !isNaN(savedLon) ? savedLon : DEFAULT_CONFIG.longitude;
+
+      var savedCalUrl = loadPref('kiosk_cal_url', '');
+      var savedCalLimit = parseInt(loadPref('kiosk_cal_limit', '0'), 10);
+      CONFIG.calendarWebAppUrl = savedCalUrl ? savedCalUrl.replace(/^\s+|\s+$/g, '') : '';
+      CONFIG.calendarLimit = (!isNaN(savedCalLimit) && savedCalLimit > 0) ? savedCalLimit : 0;
+
 
       applyLocationHeader();
 
