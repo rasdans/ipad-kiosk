@@ -2831,10 +2831,10 @@
 
         var badgeEl = cardEl.getElementsByClassName('prayer-badge')[0];
 
-        if (!allPassedToday && pKey === nextKey) {
+        if (pKey === nextKey) {
           cardEl.className = 'prayer-card upcoming';
           if (badgeEl) badgeEl.textContent = pack.badgeNext;
-          foundUpcoming = true;
+          if (!allPassedToday) foundUpcoming = true;
         } else if (pKey === currentActiveKey) {
           cardEl.className = 'prayer-card active-prayer';
           if (badgeEl) badgeEl.textContent = pack.badgeActive;
