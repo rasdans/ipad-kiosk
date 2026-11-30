@@ -988,9 +988,9 @@
       white-space: nowrap;
     }
 
-    .cal-count-input {
-      width: 78px;
-      padding: 8px;
+    .cal-count-select {
+      min-width: 112px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background-color: #0f172a;
@@ -998,8 +998,7 @@
       font-size: 14px;
       font-weight: 700;
       text-align: center;
-      -webkit-user-select: text;
-      user-select: text;
+      cursor: pointer;
     }
 
     .current-loc-btn {
@@ -1286,11 +1285,23 @@
         <div class="cal-sub-row">
           <div class="cal-limit-wrap">
             <span class="cal-limit-label" id="calLimitLabel">Jumlah Event:</span>
-            <input type="number" class="cal-count-input" id="inputCalendarLimit" min="0" max="50" placeholder="Semua">
+            <select class="cal-count-select" id="selectCalendarLimit">
+              <option value="0" id="optCalAll">0 (Semua)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
           </div>
           <button type="button" class="save-cal-btn" id="btnSaveCalendar">Simpan</button>
         </div>
-        <div class="loc-hint" id="calSettingHint">Masukkan Calendar Web App URL. Kosongkan atau isi 0 pada Jumlah Event untuk papar semua yang muat.</div>
+        <div class="loc-hint" id="calSettingHint">Masukkan Calendar Web App URL. Pilih 0 pada Jumlah Event untuk papar semua yang muat.</div>
       </div>
 
       <div class="modal-section-label" id="secBgLabel">Pilihan Gambar Background</div>
@@ -1330,8 +1341,8 @@
       longitude: 136.6836,
       method: 3, // Muslim World League
       slideIntervalMs: 15000,
-      calendarWebAppUrl: '',
-      calendarLimit: 0 // 0 = tiada had (papar semua yang muat)
+      calendarWebAppUrl: '', // Dibaca daripada tetapan (localStorage)
+      calendarLimit: 0 // 0 = semua yang muat, atau 1~10
     };
 
     var CONFIG = {
@@ -1414,9 +1425,9 @@
         secCal: 'Tetapan Kalendar (URL & Jumlah Event)',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Jumlah Event:',
-        calLimitPlaceholder: 'Semua',
+        calOptAll: '0 (Semua)',
         saveCalBtn: 'Simpan',
-        calHintDefault: 'Masukkan Calendar Web App URL. Kosongkan atau isi 0 pada Jumlah Event untuk papar semua yang muat.',
+        calHintDefault: 'Masukkan Calendar Web App URL. Pilih 0 pada Jumlah Event untuk papar semua yang muat.',
         calHintSaved: 'Tetapan kalendar disimpan & sedang dikemas kini...',
         azanEnteredPrefix: 'Telah Masuk Waktu ',
         azanTestPrefix: 'Uji Azan Penuh Makkah (',
@@ -1502,9 +1513,9 @@
         secCal: 'Calendar Settings (URL & Event Count)',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Event Count:',
-        calLimitPlaceholder: 'All',
+        calOptAll: '0 (All)',
         saveCalBtn: 'Save',
-        calHintDefault: 'Enter Calendar Web App URL. Leave blank or enter 0 in Event Count to show all events that fit.',
+        calHintDefault: 'Enter Calendar Web App URL. Select 0 in Event Count to show all events that fit.',
         calHintSaved: 'Calendar settings saved & refreshing...',
         azanEnteredPrefix: 'Prayer Time Entered: ',
         azanTestPrefix: 'Test Full Makkah Azan (',
@@ -1590,9 +1601,9 @@
         secCal: 'カレンダー設定（URL・表示件数）',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: '表示件数：',
-        calLimitPlaceholder: 'すべて',
+        calOptAll: '0（すべて）',
         saveCalBtn: '保存',
-        calHintDefault: 'Apps Script の Web App URL を入力してください。表示件数を空白または0にすると収まる範囲ですべて表示します。',
+        calHintDefault: 'Apps Script の Web App URL を入力してください。表示件数を0にすると収まる範囲ですべて表示します。',
         calHintSaved: 'カレンダー設定を保存して更新中...',
         azanEnteredPrefix: '礼拝時刻になりました：',
         azanTestPrefix: 'マッカ式アザーンテスト（',
@@ -1707,6 +1718,13 @@
 
     function getPack() {
       return I18N[currentLang] || I18N.ms;
+    }
+
+    function clampCalendarLimit(val) {
+      var num = parseInt(val, 10);
+      if (isNaN(num) || num < 0) return 0;
+      if (num > 10) return 10;
+      return num;
     }
 
     /* =====================================================================
@@ -1853,7 +1871,7 @@
 
     function getCalendarCardTitleText() {
       var pack = getPack();
-      var limit = parseInt(CONFIG.calendarLimit, 10) || 0;
+      var limit = clampCalendarLimit(CONFIG.calendarLimit);
       if (limit > 0) {
         if (currentLang === 'ja') return pack.calTitle + '（' + limit + '件）';
         return pack.calTitle + ' (' + limit + ')';
@@ -1934,7 +1952,7 @@
         return a.startObj.getTime() - b.startObj.getTime();
       });
 
-      var limit = parseInt(CONFIG.calendarLimit, 10) || 0;
+      var limit = clampCalendarLimit(CONFIG.calendarLimit);
       var filtered = (limit > 0) ? upcoming.slice(0, limit) : upcoming;
 
       if (filtered.length === 0) {
@@ -2020,12 +2038,11 @@
     function saveCalendarSettingsFromModal(closeModal) {
       var pack = getPack();
       var urlInput = document.getElementById('inputCalendarWebAppUrl');
-      var limitInput = document.getElementById('inputCalendarLimit');
+      var limitSelect = document.getElementById('selectCalendarLimit');
       var hintEl = document.getElementById('calSettingHint');
 
       var newUrl = urlInput ? urlInput.value.replace(/^\s+|\s+$/g, '') : '';
-      var rawLimit = limitInput ? parseInt(limitInput.value, 10) : 0;
-      var newLimit = (!isNaN(rawLimit) && rawLimit > 0) ? Math.min(rawLimit, 50) : 0;
+      var newLimit = limitSelect ? clampCalendarLimit(limitSelect.value) : 0;
 
       CONFIG.calendarWebAppUrl = newUrl;
       CONFIG.calendarLimit = newLimit;
@@ -2036,8 +2053,8 @@
       if (urlInput) {
         urlInput.value = CONFIG.calendarWebAppUrl;
       }
-      if (limitInput) {
-        limitInput.value = newLimit > 0 ? String(newLimit) : '';
+      if (limitSelect) {
+        limitSelect.value = String(newLimit);
       }
       if (hintEl) {
         hintEl.textContent = pack.calHintSaved;
@@ -2112,7 +2129,8 @@
       document.getElementById('secCalLabel').textContent = pack.secCal;
       document.getElementById('inputCalendarWebAppUrl').placeholder = pack.calUrlPlaceholder;
       document.getElementById('calLimitLabel').textContent = pack.calLimitLabel;
-      document.getElementById('inputCalendarLimit').placeholder = pack.calLimitPlaceholder;
+      var optAllEl = document.getElementById('optCalAll');
+      if (optAllEl) optAllEl.textContent = pack.calOptAll;
       document.getElementById('btnSaveCalendar').textContent = pack.saveCalBtn;
       document.getElementById('calSettingHint').textContent = pack.calHintDefault;
 
@@ -3075,7 +3093,7 @@
       var audioEl = document.getElementById('azanAudio');
       var searchInput = document.getElementById('inputLocSearch');
       var calUrlInput = document.getElementById('inputCalendarWebAppUrl');
-      var calLimitInput = document.getElementById('inputCalendarLimit');
+      var calLimitSelect = document.getElementById('selectCalendarLimit');
       var albumInput = document.getElementById('ipadAlbumInput');
 
       document.getElementById('unlockAudioBtn').onclick = function () {
@@ -3108,8 +3126,8 @@
         if (calUrlInput) {
           calUrlInput.value = CONFIG.calendarWebAppUrl || '';
         }
-        if (calLimitInput) {
-          calLimitInput.value = (parseInt(CONFIG.calendarLimit, 10) > 0) ? String(CONFIG.calendarLimit) : '';
+        if (calLimitSelect) {
+          calLimitSelect.value = String(clampCalendarLimit(CONFIG.calendarLimit));
         }
         var calHintEl = document.getElementById('calSettingHint');
         if (calHintEl) {
@@ -3235,10 +3253,9 @@
       CONFIG.longitude = !isNaN(savedLon) ? savedLon : DEFAULT_CONFIG.longitude;
 
       var savedCalUrl = loadPref('kiosk_cal_url', '');
-      var savedCalLimit = parseInt(loadPref('kiosk_cal_limit', '0'), 10);
-      CONFIG.calendarWebAppUrl = savedCalUrl ? savedCalUrl.replace(/^\s+|\s+$/g, '') : '';
-      CONFIG.calendarLimit = (!isNaN(savedCalLimit) && savedCalLimit > 0) ? savedCalLimit : 0;
-
+      var savedCalLimit = clampCalendarLimit(loadPref('kiosk_cal_limit', '0'));
+      CONFIG.calendarWebAppUrl = savedCalUrl ? String(savedCalUrl).replace(/^\s+|\s+$/g, '') : '';
+      CONFIG.calendarLimit = savedCalLimit;
 
       applyLocationHeader();
 
