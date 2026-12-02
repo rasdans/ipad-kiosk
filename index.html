@@ -281,7 +281,7 @@
     }
 
     .digital-clock {
-      font-size: 88px;
+      font-size: 84px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: -3px;
@@ -290,7 +290,7 @@
     }
 
     .clock-seconds {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       margin-left: 8px;
@@ -313,16 +313,16 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* Kad Acara Akan Datang (lebar ikut kelebaran isi event, selagi muat dipaparkan) */
+    /* Kad Acara */
     .calendar-events-card {
       display: inline-block;
       width: auto;
       max-width: 100%;
       margin-top: 10px;
-      background-color: rgba(15, 23, 42, 0.82);
+      background-color: rgba(15, 23, 42, 0.84);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 16px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
       overflow: hidden;
     }
@@ -337,13 +337,13 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      padding-bottom: 5px;
-      margin-bottom: 4px;
+      padding-bottom: 6px;
+      margin-bottom: 5px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .cal-card-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.6px;
       color: #93c5fd;
@@ -353,7 +353,7 @@
     }
 
     .cal-card-status {
-      font-size: 11px;
+      font-size: 12px;
       color: #cbd5e1;
       white-space: nowrap;
     }
@@ -362,6 +362,7 @@
       list-style: none;
     }
 
+    /* Saiz font semua event dibesarkan */
     .cal-event-row {
       display: -webkit-box;
       display: -webkit-flex;
@@ -369,19 +370,44 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      padding: 4px 2px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 12px;
-      line-height: 1.25;
+      padding: 7px 10px;
+      margin-bottom: 5px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: rgba(30, 41, 59, 0.45);
+      font-size: 16px;
+      line-height: 1.3;
       white-space: nowrap;
     }
 
     .cal-event-row:last-child {
-      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    /* Event lepas (< 2 hari): dikekalkan tetapi lebih malap */
+    .cal-event-row.cal-event-past {
+      opacity: 0.48;
+      background-color: rgba(148, 163, 184, 0.08);
+      border-left: 4px solid #94a3b8;
+    }
+
+    /* Event seterusnya: highlight jelas */
+    .cal-event-row.cal-event-next {
+      opacity: 1;
+      background-color: rgba(16, 185, 129, 0.28);
+      border: 2px solid #34d399;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
+      font-weight: 700;
+    }
+
+    .cal-event-row.cal-event-next .cal-col-date,
+    .cal-event-row.cal-event-next .cal-col-time,
+    .cal-event-row.cal-event-next .cal-col-title {
+      color: #ffffff;
     }
 
     .cal-col-date {
-      min-width: 68px;
+      min-width: 78px;
       margin-right: 10px;
       font-weight: 700;
       color: #fde68a;
@@ -390,7 +416,7 @@
     }
 
     .cal-col-day {
-      min-width: 58px;
+      min-width: 66px;
       margin-right: 10px;
       font-weight: 600;
       color: #a7f3d0;
@@ -398,7 +424,7 @@
     }
 
     .cal-col-time {
-      min-width: 84px;
+      min-width: 96px;
       margin-right: 12px;
       font-weight: 600;
       color: #93c5fd;
@@ -412,9 +438,22 @@
       white-space: nowrap;
     }
 
+    .cal-next-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #fde047;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      vertical-align: middle;
+    }
+
     .cal-empty-msg {
-      padding: 6px 4px;
-      font-size: 12px;
+      padding: 7px 6px;
+      font-size: 14px;
       color: #cbd5e1;
       text-align: center;
       white-space: nowrap;
@@ -1082,6 +1121,7 @@
       .clock-seconds { font-size: 28px; }
       .side-widgets { width: 400px; }
       .prayer-time { font-size: 24px; }
+      .cal-event-row { font-size: 14px; }
     }
   </style>
 </head>
@@ -1129,10 +1169,10 @@
         <div class="date-gregorian" id="dateGregorian">Memuatkan tarikh...</div>
         <div class="date-hijri" id="dateHijri">Memuatkan tarikh Hijrah...</div>
 
-        <!-- Ruangan Acara Akan Datang (lebar ikut kelebaran isi event, selagi muat dipaparkan) -->
+        <!-- Ruangan Acara (lebar ikut kelebaran isi event, selagi muat dipaparkan) -->
         <div class="calendar-events-card" id="calendarEventsCard">
           <div class="cal-card-header">
-            <span class="cal-card-title" id="calCardTitle">Acara Akan Datang</span>
+            <span class="cal-card-title" id="calCardTitle">Jadual &amp; Acara</span>
             <span class="cal-card-status" id="calCardStatus">Menyemak...</span>
           </div>
           <ul class="cal-events-list" id="calEventsList">
@@ -1416,12 +1456,13 @@
         fallbackTimeout: 'Tamat masa (mod sandaran)',
         hijriUnavailable: 'Tarikh Hijrah tidak tersedia',
         hijriSuffix: ' H',
-        calTitle: 'Acara Akan Datang',
+        calTitle: 'Jadual & Acara',
         calChecking: 'Menyemak...',
         calSynced: 'Google Script',
         calUnavailable: 'Gagal memuatkan kalendar',
-        calEmpty: 'Tiada acara akan datang.',
+        calEmpty: 'Tiada acara dalam tempoh ini.',
         calAllDay: 'Sepanjang hari',
+        calNextBadge: 'Seterusnya',
         secCal: 'Tetapan Kalendar (URL & Jumlah Event)',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Jumlah Event:',
@@ -1504,12 +1545,13 @@
         fallbackTimeout: 'Timed out (fallback mode)',
         hijriUnavailable: 'Hijri date unavailable',
         hijriSuffix: ' AH',
-        calTitle: 'Upcoming Events',
+        calTitle: 'Schedule & Events',
         calChecking: 'Checking...',
         calSynced: 'Google Script',
         calUnavailable: 'Unable to load calendar',
-        calEmpty: 'No upcoming events.',
+        calEmpty: 'No events in this window.',
         calAllDay: 'All day',
+        calNextBadge: 'Next',
         secCal: 'Calendar Settings (URL & Event Count)',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Event Count:',
@@ -1592,12 +1634,13 @@
         fallbackTimeout: '通信タイムアウト代替表示',
         hijriUnavailable: 'ヒジュラ暦は利用できません',
         hijriSuffix: '年（ヒジュラ）',
-        calTitle: '今後の予定',
+        calTitle: 'スケジュール・予定',
         calChecking: '確認中...',
         calSynced: 'Google Script',
         calUnavailable: 'カレンダーを読み込めません',
-        calEmpty: '今後の予定はありません。',
+        calEmpty: '表示対象の予定はありません。',
         calAllDay: '終日',
+        calNextBadge: '次',
         secCal: 'カレンダー設定（URL・表示件数）',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: '表示件数：',
@@ -1791,58 +1834,85 @@
     }
 
     /* =====================================================================
-       PAPARAN ACARA AKAN DATANG (DD MMM / MM月DD日, HARI, MASA, EVENT)
+       PAPARAN ACARA (KEKAL 2 HARI LEPAS + HIGHLIGHT EVENT SETERUSNYA)
        ===================================================================== */
-    function parseEventDateInfo(ev) {
-      var rawStart = ev.start || ev.startTime || ev.time || ev.date || '';
-      var str = String(rawStart || '').replace(/^\s+|\s+$/g, '');
-      var isAllDay = !!(ev.allDay || ev.isAllDay);
-      var hasExplicitTime = false;
-      var dateObj = null;
-      var parsedTimeStr = '';
+    function parseSingleDateValue(rawVal, isAllDayHint) {
+      if (!rawVal) return { dateObj: null, hasTime: false, timeStr: '' };
+      var str = String(rawVal).replace(/^\s+|\s+$/g, '');
+      if (!str) return { dateObj: null, hasTime: false, timeStr: '' };
 
       if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
         var dParts = str.split('-');
-        dateObj = new Date(
-          parseInt(dParts[0], 10),
-          parseInt(dParts[1], 10) - 1,
-          parseInt(dParts[2], 10),
-          0, 0, 0, 0
-        );
-        isAllDay = true;
-      } else {
-        if (/T\d{2}:\d{2}|^\d{1,2}:\d{2}(\s*(AM|PM))?$/i.test(str)) {
-          hasExplicitTime = true;
-        }
-        var dt = new Date(str);
-        if (!isNaN(dt.getTime())) {
-          dateObj = dt;
-          if (!isAllDay && (hasExplicitTime || dt.getHours() !== 0 || dt.getMinutes() !== 0)) {
-            parsedTimeStr = padZero(dt.getHours()) + ':' + padZero(dt.getMinutes());
-          }
-        }
+        return {
+          dateObj: new Date(
+            parseInt(dParts[0], 10),
+            parseInt(dParts[1], 10) - 1,
+            parseInt(dParts[2], 10),
+            0, 0, 0, 0
+          ),
+          hasTime: false,
+          timeStr: ''
+        };
       }
 
-      if (!dateObj || isNaN(dateObj.getTime())) {
+      var hasExplicitTime = !isAllDayHint && (/T\d{2}:\d{2}|^\d{1,2}:\d{2}(\s*(AM|PM))?$/i.test(str));
+      var dt = new Date(str);
+      if (isNaN(dt.getTime())) {
+        return { dateObj: null, hasTime: false, timeStr: '' };
+      }
+
+      var tStr = '';
+      if (!isAllDayHint && (hasExplicitTime || dt.getHours() !== 0 || dt.getMinutes() !== 0)) {
+        tStr = padZero(dt.getHours()) + ':' + padZero(dt.getMinutes());
+      }
+
+      return {
+        dateObj: dt,
+        hasTime: !!tStr,
+        timeStr: tStr
+      };
+    }
+
+    function parseEventDateInfo(ev) {
+      var isAllDay = !!(ev.allDay || ev.isAllDay);
+      var startInfo = parseSingleDateValue(ev.start || ev.startTime || ev.time || ev.date || '', isAllDay);
+      if (!startInfo.dateObj) {
         return null;
       }
 
-      if (!isAllDay && !parsedTimeStr && ev.time) {
+      var timeText = startInfo.timeStr;
+      if (!isAllDay && !timeText && ev.time) {
         var tMatch = String(ev.time).match(/(\d{1,2}):(\d{2})/);
         if (tMatch) {
-          parsedTimeStr = padZero(parseInt(tMatch[1], 10)) + ':' + padZero(parseInt(tMatch[2], 10));
+          timeText = padZero(parseInt(tMatch[1], 10)) + ':' + padZero(parseInt(tMatch[2], 10));
         }
       }
 
-      if (!parsedTimeStr) {
+      if (!timeText) {
         isAllDay = true;
+      }
+
+      var endInfo = parseSingleDateValue(ev.end || ev.endTime || '', isAllDay);
+      var endMs;
+      if (endInfo.dateObj) {
+        endMs = endInfo.dateObj.getTime();
+      } else if (isAllDay) {
+        endMs = new Date(
+          startInfo.dateObj.getFullYear(),
+          startInfo.dateObj.getMonth(),
+          startInfo.dateObj.getDate(),
+          23, 59, 59, 999
+        ).getTime();
+      } else {
+        endMs = startInfo.dateObj.getTime();
       }
 
       return {
         title: ev.title || ev.summary || '(Event)',
-        startObj: dateObj,
+        startObj: startInfo.dateObj,
+        endMs: endMs,
         allDay: isAllDay,
-        timeText: isAllDay ? '' : parsedTimeStr
+        timeText: isAllDay ? '' : timeText
       };
     }
 
@@ -1931,29 +2001,42 @@
         return;
       }
 
-      var nowObj = new Date();
-      var startOfTodayMs = new Date(nowObj.getFullYear(), nowObj.getMonth(), nowObj.getDate(), 0, 0, 0, 0).getTime();
-      var nowMs = nowObj.getTime();
-      var upcoming = [];
+      var nowMs = new Date().getTime();
+      var twoDaysMs = 2 * 24 * 3600 * 1000;
+      var minKeepEndMs = nowMs - twoDaysMs;
+      var candidates = [];
       var i;
 
+      // 1. Kekalkan event yang tarikh/masa tamatnya >= (sekarang - 2 hari)
       for (i = 0; i < calendarEventsRaw.length; i++) {
         var parsed = parseEventDateInfo(calendarEventsRaw[i]);
         if (!parsed) continue;
-        var compareMs = parsed.allDay
-          ? (parsed.startObj.getTime() + 24 * 3600 * 1000 - 1)
-          : parsed.startObj.getTime();
-        if (compareMs >= Math.min(nowMs - 30 * 60 * 1000, startOfTodayMs)) {
-          upcoming.push(parsed);
+        if (parsed.endMs >= minKeepEndMs) {
+          candidates.push(parsed);
         }
       }
 
-      upcoming.sort(function (a, b) {
+      // Susun mengikut masa mula paling awal
+      candidates.sort(function (a, b) {
         return a.startObj.getTime() - b.startObj.getTime();
       });
 
+      // 2. Kenal pasti event seterusnya (event pertama yang endMs >= nowMs)
+      var nextIndex = -1;
+      for (i = 0; i < candidates.length; i++) {
+        if (candidates[i].endMs >= nowMs) {
+          nextIndex = i;
+          break;
+        }
+      }
+
+      for (i = 0; i < candidates.length; i++) {
+        candidates[i].isPast = (candidates[i].endMs < nowMs);
+        candidates[i].isNext = (i === nextIndex);
+      }
+
       var limit = clampCalendarLimit(CONFIG.calendarLimit);
-      var filtered = (limit > 0) ? upcoming.slice(0, limit) : upcoming;
+      var filtered = (limit > 0) ? candidates.slice(0, limit) : candidates;
 
       if (filtered.length === 0) {
         listEl.innerHTML = '<li class="cal-empty-msg">' + escapeHtmlText(pack.calEmpty) + '</li>';
@@ -1966,11 +2049,23 @@
         var dStr = formatCalendarDateByLang(item.startObj);
         var dayStr = formatCalendarDayByLang(item.startObj);
         var tStr = formatCalendarTimeByLang(item);
-        html += '<li class="cal-event-row">' +
+        var rowClasses = 'cal-event-row';
+
+        if (item.isNext) {
+          rowClasses += ' cal-event-next';
+        } else if (item.isPast) {
+          rowClasses += ' cal-event-past';
+        }
+
+        var badgeHtml = item.isNext
+          ? '<span class="cal-next-badge">' + escapeHtmlText(pack.calNextBadge) + '</span>'
+          : '';
+
+        html += '<li class="' + rowClasses + '">' +
           '<span class="cal-col-date">' + escapeHtmlText(dStr) + '</span>' +
           '<span class="cal-col-day">' + escapeHtmlText(dayStr) + '</span>' +
           '<span class="cal-col-time">' + escapeHtmlText(tStr) + '</span>' +
-          '<span class="cal-col-title">' + escapeHtmlText(item.title) + '</span>' +
+          '<span class="cal-col-title">' + escapeHtmlText(item.title) + badgeHtml + '</span>' +
           '</li>';
       }
 
