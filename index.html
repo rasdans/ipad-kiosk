@@ -105,7 +105,7 @@
       z-index: 3;
       width: 100%;
       height: 100%;
-      padding: 16px 32px 16px 32px;
+      padding: 14px 32px 14px 32px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -255,7 +255,7 @@
       -webkit-align-items: center;
       align-items: center;
       min-height: 0;
-      padding: 8px 0 12px 0;
+      padding: 6px 0 10px 0;
     }
 
     /* Kolum Kiri: Jam, Tarikh & Acara Akan Datang */
@@ -281,7 +281,7 @@
     }
 
     .digital-clock {
-      font-size: 84px;
+      font-size: 80px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: -3px;
@@ -290,7 +290,7 @@
     }
 
     .clock-seconds {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       margin-left: 8px;
@@ -298,7 +298,7 @@
     }
 
     .date-gregorian {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 500;
       margin-top: 4px;
       color: #f8fafc;
@@ -480,8 +480,8 @@
       -webkit-box-direction: normal;
       -webkit-flex-direction: column;
       flex-direction: column;
-      width: 470px;
-      max-width: 49%;
+      width: 480px;
+      max-width: 50%;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
@@ -491,13 +491,13 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .w-table-top {
       background-color: rgba(30, 41, 59, 0.95);
-      padding: 7px 14px;
+      padding: 6px 14px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -531,7 +531,7 @@
     .w-grid-table th,
     .w-grid-table td {
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 6px;
+      padding: 4px 6px;
       text-align: center;
       vertical-align: middle;
     }
@@ -544,13 +544,13 @@
     }
 
     .w-grid-table th.col-item {
-      width: 24%;
+      width: 23%;
       background-color: rgba(51, 65, 85, 0.72);
       color: #cbd5e1;
     }
 
     .w-grid-table th.col-day {
-      width: 38%;
+      width: 38.5%;
     }
 
     .w-grid-table th.col-day.today-col {
@@ -596,8 +596,8 @@
     }
 
     .kid-icon-svg {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       display: block;
       margin-right: 5px;
     }
@@ -640,27 +640,27 @@
       color: #60a5fa;
     }
 
-    /* Graf Column Menegak Hujan (X-axis: 8am~4pm, Y-axis: 0~rainMaxMm) */
-    .rain-vchart-cell {
-      padding: 6px 6px 4px 6px !important;
+    /* Graf Column Menegak (降水量 & 風速: X-axis 8am~4pm, Y-axis 0~max) */
+    .vchart-cell {
+      padding: 5px 6px 3px 6px !important;
       vertical-align: middle;
     }
 
-    .rain-vchart-wrap {
+    .vchart-wrap {
       width: 100%;
     }
 
-    .rain-vchart-body {
+    .vchart-body {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
       -webkit-box-align: stretch;
       -webkit-align-items: stretch;
       align-items: stretch;
-      height: 68px;
+      height: 54px;
     }
 
-    .rain-y-axis {
+    .vchart-y-axis {
       width: 20px;
       display: -webkit-box;
       display: -webkit-flex;
@@ -683,7 +683,7 @@
       flex-shrink: 0;
     }
 
-    .rain-plot-area {
+    .vchart-plot-area {
       position: relative;
       -webkit-box-flex: 1;
       -webkit-flex: 1;
@@ -700,7 +700,7 @@
       padding: 0 2px;
     }
 
-    .rain-grid-top {
+    .vchart-grid-top {
       position: absolute;
       top: 0;
       left: 0;
@@ -710,7 +710,7 @@
       z-index: 1;
     }
 
-    .rain-grid-mid {
+    .vchart-grid-mid {
       position: absolute;
       top: 50%;
       left: 0;
@@ -720,7 +720,7 @@
       z-index: 1;
     }
 
-    .rain-col-slot {
+    .vchart-col-slot {
       position: relative;
       z-index: 2;
       -webkit-box-flex: 1;
@@ -743,27 +743,45 @@
       margin: 0 1px;
     }
 
-    .rain-col-val {
-      font-size: 7.5px;
+    .vchart-col-val {
+      font-size: 7px;
       font-weight: 700;
-      color: #bae6fd;
       line-height: 1;
       margin-bottom: 1px;
       font-variant-numeric: tabular-nums;
     }
 
-    .rain-col-bar {
+    .vchart-col-val.rain-val {
+      color: #bae6fd;
+    }
+
+    .vchart-col-val.wind-val {
+      color: #fef08a;
+    }
+
+    .vchart-col-bar {
       width: 100%;
       max-width: 11px;
-      background-color: #38bdf8;
       border-radius: 2px 2px 0 0;
     }
 
-    .rain-col-bar.rain-heavy {
+    .vchart-col-bar.rain-bar {
+      background-color: #38bdf8;
+    }
+
+    .vchart-col-bar.rain-heavy {
       background-color: #f59e0b;
     }
 
-    .rain-x-axis-row {
+    .vchart-col-bar.wind-bar {
+      background-color: #34d399;
+    }
+
+    .vchart-col-bar.wind-strong {
+      background-color: #fb923c;
+    }
+
+    .vchart-x-axis-row {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -773,13 +791,13 @@
       margin-top: 2px;
     }
 
-    .rain-x-spacer {
+    .vchart-x-spacer {
       width: 20px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
 
-    .rain-x-labels {
+    .vchart-x-labels {
       -webkit-box-flex: 1;
       -webkit-flex: 1;
       flex: 1;
@@ -789,7 +807,7 @@
       padding: 0 2px;
     }
 
-    .rain-x-tick {
+    .vchart-x-tick {
       -webkit-box-flex: 1;
       -webkit-flex: 1;
       flex: 1;
@@ -801,38 +819,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .wind-inline {
-      display: -webkit-box;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-box-pack: center;
-      -webkit-justify-content: center;
-      justify-content: center;
-      line-height: 1.2;
-    }
-
-    .wind-dir-jp {
-      font-size: 12px;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-right: 6px;
-    }
-
-    .wind-spd-jp {
-      font-size: 12px;
-      font-weight: 700;
-      color: #fde047;
-    }
-
     /* Kad Kiraan Detik Solat Seterusnya */
     .next-prayer-box {
       background-color: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 18px;
-      padding: 11px 18px;
+      padding: 10px 18px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -858,7 +850,7 @@
     }
 
     .next-name {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
       margin-top: 1px;
       color: #ffffff;
@@ -866,7 +858,7 @@
     }
 
     .next-countdown {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 700;
       color: #fde047;
       font-variant-numeric: tabular-nums;
@@ -895,7 +887,7 @@
       background-color: rgba(15, 23, 42, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
-      padding: 13px 8px;
+      padding: 12px 8px;
       margin: 0 7px;
       text-align: center;
       display: -webkit-box;
@@ -936,13 +928,13 @@
       font-weight: 600;
       color: rgba(248, 250, 252, 0.9);
       letter-spacing: 0.5px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .prayer-time {
       width: 100%;
       text-align: center;
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -951,7 +943,7 @@
 
     .prayer-badge {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 5px;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -1036,7 +1028,7 @@
       background-color: #1e293b;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
-      width: 560px;
+      width: 580px;
       max-width: 92%;
       max-height: 90%;
       overflow-y: auto;
@@ -1216,7 +1208,7 @@
     }
 
     .cal-count-select {
-      min-width: 88px;
+      min-width: 82px;
       padding: 8px 8px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -1229,7 +1221,7 @@
     }
 
     .cal-gap-input {
-      width: 68px;
+      width: 64px;
       padding: 8px 8px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -1327,10 +1319,10 @@
     }
 
     @media screen and (max-width: 960px) {
-      .digital-clock { font-size: 72px; }
-      .clock-seconds { font-size: 28px; }
-      .side-widgets { width: 400px; }
-      .prayer-time { font-size: 24px; }
+      .digital-clock { font-size: 70px; }
+      .clock-seconds { font-size: 26px; }
+      .side-widgets { width: 410px; }
+      .prayer-time { font-size: 23px; }
       .cal-event-row { font-size: 14px; }
     }
   </style>
@@ -1396,7 +1388,7 @@
         <div class="weather-table-card" id="weatherBox">
           <div class="w-table-top">
             <span class="w-table-heading" id="weatherTitleJp">天気予報（今日・明日）</span>
-            <span class="w-table-sub" id="weatherStatusJp">8〜16時 降水量・9〜15時 風速</span>
+            <span class="w-table-sub" id="weatherStatusJp">8〜16時 降水量・風速</span>
           </div>
 
           <table class="w-grid-table">
@@ -1432,26 +1424,19 @@
               </tr>
               <tr>
                 <td class="w-row-label" id="wRainRowLabel">
-                  降水量<br>(0〜5mm)
+                  降水量<br>(0〜6mm)
                   <span class="w-rain-sublabel">8時〜16時</span>
                 </td>
-                <td class="rain-vchart-cell" id="wTodayRainChart"></td>
-                <td class="rain-vchart-cell" id="wTomorrowRainChart"></td>
+                <td class="vchart-cell" id="wTodayRainChart"></td>
+                <td class="vchart-cell" id="wTomorrowRainChart"></td>
               </tr>
               <tr>
-                <td class="w-row-label">風向・風速<br>(9〜15時 最大)</td>
-                <td>
-                  <div class="wind-inline">
-                    <span class="wind-dir-jp" id="wTodayWindDir">北北東</span>
-                    <span class="wind-spd-jp" id="wTodayWindSpd">2 m/s</span>
-                  </div>
+                <td class="w-row-label" id="wWindRowLabel">
+                  風速<br>(0〜6m/s)
+                  <span class="w-rain-sublabel">8時〜16時</span>
                 </td>
-                <td>
-                  <div class="wind-inline">
-                    <span class="wind-dir-jp" id="wTomorrowWindDir">北北東</span>
-                    <span class="wind-spd-jp" id="wTomorrowWindSpd">2 m/s</span>
-                  </div>
-                </td>
+                <td class="vchart-cell" id="wTodayWindChart"></td>
+                <td class="vchart-cell" id="wTomorrowWindChart"></td>
               </tr>
             </tbody>
           </table>
@@ -1530,7 +1515,7 @@
         <div class="search-results-list" id="locSearchResults" style="display:none;"></div>
       </div>
 
-      <div class="modal-section-label" id="secCalLabel">Tetapan Kalendar &amp; Skala Hujan</div>
+      <div class="modal-section-label" id="secCalLabel">Tetapan Kalendar &amp; Skala Graf Cuaca</div>
       <div class="loc-form-box">
         <div class="loc-search-row">
           <input type="text" class="loc-search-input" id="inputCalendarWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec">
@@ -1559,19 +1544,29 @@
               <span class="cal-unit-px">px</span>
             </div>
             <div class="cal-limit-wrap">
-              <span class="cal-limit-label" id="rainScaleLabel">Skala Hujan Maks:</span>
+              <span class="cal-limit-label" id="rainScaleLabel">MaxRainMm:</span>
               <select class="cal-count-select" id="selectRainMaxMm">
-                <option value="5">5 mm</option>
-                <option value="9">9 mm</option>
-                <option value="15">15 mm</option>
-                <option value="20">20 mm</option>
-                <option value="30">30 mm</option>
+                <option value="2">2 mm</option>
+                <option value="4">4 mm</option>
+                <option value="6">6 mm</option>
+                <option value="8">8 mm</option>
+                <option value="10">10 mm</option>
+              </select>
+            </div>
+            <div class="cal-limit-wrap">
+              <span class="cal-limit-label" id="windScaleLabel">MaxSpeed:</span>
+              <select class="cal-count-select" id="selectWindMaxMs">
+                <option value="2">2 m/s</option>
+                <option value="4">4 m/s</option>
+                <option value="6">6 m/s</option>
+                <option value="8">8 m/s</option>
+                <option value="10">10 m/s</option>
               </select>
             </div>
           </div>
           <button type="button" class="save-cal-btn" id="btnSaveCalendar">Simpan</button>
         </div>
-        <div class="loc-hint" id="calSettingHint">Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event, serta skala maksimum paksi-Y hujan.</div>
+        <div class="loc-hint" id="calSettingHint">Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event, serta skala maksimum hujan (mm) &amp; angin (m/s).</div>
       </div>
 
       <div class="modal-section-label" id="secBgLabel">Pilihan Gambar Background</div>
@@ -1614,7 +1609,8 @@
       calendarWebAppUrl: 'https://script.google.com/macros/s/AKfycbyVrDWAOANrp34Sl7odT7D2kXB9h7tDuOzxnYqkcdUEKLIBfvynyALOO5nNUo3etkUW/exec',
       calendarLimit: 0, // 0 = semua yang muat, atau 1~10
       calendarGapPx: 9, // Satu nilai (px) untuk jarak tarikh-hari-masa-event
-      rainMaxMm: 5 // Skala maksimum paksi-Y hujan (mm)
+      rainMaxMm: 6, // Skala pilihan: 2, 4, 6, 8, 10 mm
+      windMaxMs: 6  // Skala pilihan: 2, 4, 6, 8, 10 m/s
     };
 
     var CONFIG = {
@@ -1626,7 +1622,8 @@
       calendarWebAppUrl: DEFAULT_CONFIG.calendarWebAppUrl,
       calendarLimit: DEFAULT_CONFIG.calendarLimit,
       calendarGapPx: DEFAULT_CONFIG.calendarGapPx,
-      rainMaxMm: DEFAULT_CONFIG.rainMaxMm
+      rainMaxMm: DEFAULT_CONFIG.rainMaxMm,
+      windMaxMs: DEFAULT_CONFIG.windMaxMs
     };
 
     var AZAN_AUDIO = {
@@ -1651,14 +1648,14 @@
       Isha: '18:13'
     };
 
-    var RAIN_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
-    var ALLOWED_RAIN_SCALES = [2, 4, 6, 8, 10];
+    var CHART_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
+    var ALLOWED_SCALES_2_TO_10 = [2, 4, 6, 8, 10];
 
-    function createZeroRainHourly() {
+    function createZeroSeriesHourly() {
       var list = [];
       var i;
-      for (i = 0; i < RAIN_HOURS.length; i++) {
-        list.push({ hour: RAIN_HOURS[i], mm: 0 });
+      for (i = 0; i < CHART_HOURS.length; i++) {
+        list.push({ hour: CHART_HOURS[i], val: 0 });
       }
       return list;
     }
@@ -1668,19 +1665,17 @@
         cond: '晴れ',
         high: 12,
         low: 7,
-        rainHourly: createZeroRainHourly(),
-        windDir: '北北東',
-        windSpd: 2
+        rainHourly: createZeroSeriesHourly(),
+        windHourly: createZeroSeriesHourly()
       },
       tomorrow: {
         cond: '晴れ',
         high: 14,
         low: 3,
-        rainHourly: createZeroRainHourly(),
-        windDir: '北北東',
-        windSpd: 2
+        rainHourly: createZeroSeriesHourly(),
+        windHourly: createZeroSeriesHourly()
       },
-      sourceLabel: '8〜16時 降水量・9〜15時 風速'
+      sourceLabel: '8〜16時 降水量・風速'
     };
 
     var I18N = {
@@ -1709,14 +1704,15 @@
         calEmpty: 'Tiada acara dalam tempoh ini.',
         calAllDay: 'Sepanjang hari',
         calNextBadge: 'Seterusnya',
-        secCal: 'Tetapan Kalendar & Skala Hujan',
+        secCal: 'Tetapan Kalendar & Skala Graf Cuaca',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Jumlah Event:',
         calGapLabel: 'Jarak:',
-        rainScaleLabel: 'Skala Hujan Maks:',
+        rainScaleLabel: 'MaxRainMm:',
+        windScaleLabel: 'MaxSpeed:',
         calOptAll: '0 (Semua)',
         saveCalBtn: 'Simpan',
-        calHintDefault: 'Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event, serta skala maksimum paksi-Y hujan.',
+        calHintDefault: 'Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event, serta skala maksimum hujan (mm) & angin (m/s).',
         calHintSaved: 'Tetapan disimpan & sedang dikemas kini...',
         azanEnteredPrefix: 'Telah Masuk Waktu ',
         azanTestPrefix: 'Uji Azan Penuh Makkah (',
@@ -1800,14 +1796,15 @@
         calEmpty: 'No events in this window.',
         calAllDay: 'All day',
         calNextBadge: 'Next',
-        secCal: 'Calendar Settings & Rain Scale',
+        secCal: 'Calendar & Weather Chart Scales',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Event Count:',
         calGapLabel: 'Gap:',
-        rainScaleLabel: 'Max Rain Scale:',
+        rainScaleLabel: 'MaxRainMm:',
+        windScaleLabel: 'MaxSpeed:',
         calOptAll: '0 (All)',
         saveCalBtn: 'Save',
-        calHintDefault: 'Single value (e.g. 9 px) for date – day – time – event spacing, plus rain Y-axis max scale.',
+        calHintDefault: 'Single value (e.g. 9 px) for date – day – time – event spacing, plus rain (mm) & wind (m/s) max scales.',
         calHintSaved: 'Settings saved & refreshing...',
         azanEnteredPrefix: 'Prayer Time Entered: ',
         azanTestPrefix: 'Test Full Makkah Azan (',
@@ -1891,14 +1888,15 @@
         calEmpty: '表示対象の予定はありません。',
         calAllDay: '終日',
         calNextBadge: '次',
-        secCal: 'カレンダー設定・降水量スケール',
+        secCal: 'カレンダー設定・グラフ最大値',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: '表示件数：',
         calGapLabel: '間隔：',
-        rainScaleLabel: '降水量最大：',
+        rainScaleLabel: 'MaxRainMm:',
+        windScaleLabel: 'MaxSpeed:',
         calOptAll: '0（すべて）',
         saveCalBtn: '保存',
-        calHintDefault: '日付・曜日・時刻・予定の間隔（例：9 px）と降水量Y軸の最大値を設定します。',
+        calHintDefault: '日付・曜日・時刻・予定の間隔（例：9 px）と降水量・風速のY軸最大値を設定します。',
         calHintSaved: '設定を保存して更新中...',
         azanEnteredPrefix: '礼拝時刻になりました：',
         azanTestPrefix: 'マッカ式アザーンテスト（',
@@ -1970,19 +1968,17 @@
         cond: '晴れ',
         high: 12,
         low: 7,
-        rainHourly: createZeroRainHourly(),
-        windDir: '北北東',
-        windSpd: 2
+        rainHourly: createZeroSeriesHourly(),
+        windHourly: createZeroSeriesHourly()
       },
       tomorrow: {
         cond: '晴れ',
         high: 14,
         low: 3,
-        rainHourly: createZeroRainHourly(),
-        windDir: '北北東',
-        windSpd: 2
+        rainHourly: createZeroSeriesHourly(),
+        windHourly: createZeroSeriesHourly()
       },
-      sourceLabel: '8〜16時 降水量・9〜15時 風速'
+      sourceLabel: '8〜16時 降水量・風速'
     };
     var calendarEventsRaw = [];
     var calendarStatusKind = 'checking'; // 'checking' | 'synced' | 'unavailable'
@@ -2043,34 +2039,26 @@
       return num;
     }
 
-    function normalizeRainMaxMm(val) {
-      var num = parseFloat(val);
+    function normalizeScale2to10(val, fallbackVal) {
+      var num = parseInt(val, 10);
       var i;
       if (!isNaN(num)) {
-        for (i = 0; i < ALLOWED_RAIN_SCALES.length; i++) {
-          if (ALLOWED_RAIN_SCALES[i] === num) return num;
-        }
-        if (num > 0 && num <= 100) {
-          return Math.round(num * 10) / 10;
+        for (i = 0; i < ALLOWED_SCALES_2_TO_10.length; i++) {
+          if (ALLOWED_SCALES_2_TO_10[i] === num) return num;
         }
       }
-      return DEFAULT_CONFIG.rainMaxMm;
+      return fallbackVal;
     }
 
-    function formatMidTick(maxVal) {
-      var mid = maxVal / 2;
-      return (Math.round(mid * 10) / 10).toString();
-    }
-
-    function formatMaxTick(maxVal) {
-      return (Math.round(maxVal * 10) / 10).toString();
-    }
-
-    function updateRainRowHeaderLabel() {
-      var el = document.getElementById('wRainRowLabel');
-      if (!el) return;
-      var maxText = formatMaxTick(CONFIG.rainMaxMm);
-      el.innerHTML = '降水量<br>(0〜' + maxText + 'mm)<span class="w-rain-sublabel">8時〜16時</span>';
+    function updateWeatherRowHeaderLabels() {
+      var rainEl = document.getElementById('wRainRowLabel');
+      var windEl = document.getElementById('wWindRowLabel');
+      if (rainEl) {
+        rainEl.innerHTML = '降水量<br>(0〜' + CONFIG.rainMaxMm + 'mm)<span class="w-rain-sublabel">8時〜16時</span>';
+      }
+      if (windEl) {
+        windEl.innerHTML = '風速<br>(0〜' + CONFIG.windMaxMs + 'm/s)<span class="w-rain-sublabel">8時〜16時</span>';
+      }
     }
 
     function applyCalendarGapPx() {
@@ -2331,7 +2319,6 @@
       var candidates = [];
       var i;
 
-      // 1. Kekalkan event yang tarikh/masa tamatnya >= (sekarang - 2 hari)
       for (i = 0; i < calendarEventsRaw.length; i++) {
         var parsed = parseEventDateInfo(calendarEventsRaw[i]);
         if (!parsed) continue;
@@ -2340,12 +2327,10 @@
         }
       }
 
-      // Susun mengikut masa mula paling awal
       candidates.sort(function (a, b) {
         return a.startObj.getTime() - b.startObj.getTime();
       });
 
-      // 2. Kenal pasti event seterusnya (event pertama yang endMs >= nowMs)
       var nextIndex = -1;
       for (i = 0; i < candidates.length; i++) {
         if (candidates[i].endMs >= nowMs) {
@@ -2456,48 +2441,36 @@
       }
     }
 
-    function syncRainScaleSelectOption(selectEl, scaleVal) {
-      if (!selectEl) return;
-      var strVal = String(scaleVal);
-      var found = false;
-      var i;
-      for (i = 0; i < selectEl.options.length; i++) {
-        if (selectEl.options[i].value === strVal) {
-          found = true;
-          break;
-        }
-      }
-      if (!found) {
-        var opt = document.createElement('option');
-        opt.value = strVal;
-        opt.text = strVal + ' mm';
-        selectEl.appendChild(opt);
-      }
-      selectEl.value = strVal;
-    }
-
     function saveCalendarSettingsFromModal(closeModal) {
       var pack = getPack();
       var urlInput = document.getElementById('inputCalendarWebAppUrl');
       var limitSelect = document.getElementById('selectCalendarLimit');
       var gapInput = document.getElementById('inputCalendarGapPx');
       var rainScaleSelect = document.getElementById('selectRainMaxMm');
+      var windScaleSelect = document.getElementById('selectWindMaxMs');
       var hintEl = document.getElementById('calSettingHint');
 
       var newUrl = urlInput ? urlInput.value.replace(/^\s+|\s+$/g, '') : '';
       var newLimit = limitSelect ? clampCalendarLimit(limitSelect.value) : 0;
       var newGapPx = gapInput ? clampCalendarGapPx(gapInput.value) : DEFAULT_CONFIG.calendarGapPx;
-      var newRainMaxMm = rainScaleSelect ? normalizeRainMaxMm(rainScaleSelect.value) : CONFIG.rainMaxMm;
+      var newRainMaxMm = rainScaleSelect
+        ? normalizeScale2to10(rainScaleSelect.value, DEFAULT_CONFIG.rainMaxMm)
+        : CONFIG.rainMaxMm;
+      var newWindMaxMs = windScaleSelect
+        ? normalizeScale2to10(windScaleSelect.value, DEFAULT_CONFIG.windMaxMs)
+        : CONFIG.windMaxMs;
 
       CONFIG.calendarWebAppUrl = newUrl;
       CONFIG.calendarLimit = newLimit;
       CONFIG.calendarGapPx = newGapPx;
       CONFIG.rainMaxMm = newRainMaxMm;
+      CONFIG.windMaxMs = newWindMaxMs;
 
       savePref('kiosk_cal_url', CONFIG.calendarWebAppUrl);
       savePref('kiosk_cal_limit', String(CONFIG.calendarLimit));
       savePref('kiosk_cal_gap_px', String(CONFIG.calendarGapPx));
       savePref('kiosk_rain_max_mm', String(CONFIG.rainMaxMm));
+      savePref('kiosk_wind_max_ms', String(CONFIG.windMaxMs));
 
       if (urlInput) {
         urlInput.value = CONFIG.calendarWebAppUrl;
@@ -2509,7 +2482,10 @@
         gapInput.value = String(newGapPx);
       }
       if (rainScaleSelect) {
-        syncRainScaleSelectOption(rainScaleSelect, newRainMaxMm);
+        rainScaleSelect.value = String(newRainMaxMm);
+      }
+      if (windScaleSelect) {
+        windScaleSelect.value = String(newWindMaxMs);
       }
       if (hintEl) {
         hintEl.textContent = pack.calHintSaved;
@@ -2587,6 +2563,7 @@
       document.getElementById('calLimitLabel').textContent = pack.calLimitLabel;
       document.getElementById('calGapLabel').textContent = pack.calGapLabel;
       document.getElementById('rainScaleLabel').textContent = pack.rainScaleLabel;
+      document.getElementById('windScaleLabel').textContent = pack.windScaleLabel;
       var optAllEl = document.getElementById('optCalAll');
       if (optAllEl) optAllEl.textContent = pack.calOptAll;
       document.getElementById('btnSaveCalendar').textContent = pack.saveCalBtn;
@@ -2842,7 +2819,7 @@
 
     /* =====================================================================
        WEATHER FORECAST (KEKAL BAHASA JEPUN: 今日・明日 / 晴れ・曇り・雨)
-       + GRAF COLUMN HUJAN (X: 8am~4pm, Y: 0~CONFIG.rainMaxMm)
+       + GRAF COLUMN HUJAN & ANGIN (X: 8am~4pm, Y: 0~Max)
        ===================================================================== */
     function normalizeCondJp(condText) {
       var s = condText || '';
@@ -2860,14 +2837,6 @@
         return '雨';
       }
       return '晴れ';
-    }
-
-    function degToJpWindDir(deg) {
-      var num = parseFloat(deg);
-      if (isNaN(num)) return '北北東';
-      var dirs = ['北', '北北東', '北東', '東北東', '東', '東南東', '南東', '南南東', '南', '南南西', '南西', '西南西', '西', '西北西', '北西', '北北西'];
-      var idx = Math.round(((num % 360) + 360) % 360 / 22.5) % 16;
-      return dirs[idx];
     }
 
     function getKidWeatherSvg(condJp) {
@@ -2910,13 +2879,18 @@
         '</div>';
     }
 
-    function renderHourlyRainColumnChart(containerEl, hourlyList) {
+    function renderHourlyColumnChart(containerEl, hourlyList, maxVal, kind) {
       if (!containerEl) return;
-      var maxMm = normalizeRainMaxMm(CONFIG.rainMaxMm);
-      var maxText = formatMaxTick(maxMm);
-      var midText = formatMidTick(maxMm);
+      var maxNum = parseFloat(maxVal);
+      if (isNaN(maxNum) || maxNum <= 0) maxNum = 6;
+      var midNum = maxNum / 2;
 
-      var list = (hourlyList && hourlyList.length > 0) ? hourlyList : createZeroRainHourly();
+      var isWind = (kind === 'wind');
+      var valClass = isWind ? 'vchart-col-val wind-val' : 'vchart-col-val rain-val';
+      var baseBarClass = isWind ? 'vchart-col-bar wind-bar' : 'vchart-col-bar rain-bar';
+      var overBarClass = isWind ? 'vchart-col-bar wind-strong' : 'vchart-col-bar rain-heavy';
+
+      var list = (hourlyList && hourlyList.length > 0) ? hourlyList : createZeroSeriesHourly();
       var barsHtml = '';
       var xLabelsHtml = '';
       var i;
@@ -2924,66 +2898,58 @@
       for (i = 0; i < list.length; i++) {
         var entry = list[i];
         var hr = entry.hour;
-        var val = parseFloat(entry.mm);
-        if (isNaN(val) || val < 0) val = 0;
-        var roundedVal = Math.round(val * 10) / 10;
+        var rawV = parseFloat(entry.val);
+        if (isNaN(rawV) || rawV < 0) rawV = 0;
+        var roundedVal = Math.round(rawV * 10) / 10;
 
-        var pct = (roundedVal / maxMm) * 100;
+        var pct = (roundedVal / maxNum) * 100;
         if (pct > 100) pct = 100;
-        if (roundedVal > 0 && pct < 6) pct = 6; // Supaya gerimis 0.1mm masih kelihatan
+        if (roundedVal > 0 && pct < 6) pct = 6;
 
-        var barClass = roundedVal > maxMm ? 'rain-col-bar rain-heavy' : 'rain-col-bar';
+        var barClass = roundedVal > maxNum ? overBarClass : baseBarClass;
         var valHtml = roundedVal > 0
-          ? '<span class="rain-col-val">' + roundedVal.toFixed(1) + '</span>'
+          ? '<span class="' + valClass + '">' + roundedVal.toFixed(1) + '</span>'
           : '';
         var barHtml = roundedVal > 0
           ? '<div class="' + barClass + '" style="height:' + pct + '%;"></div>'
           : '';
 
-        barsHtml += '<div class="rain-col-slot">' + valHtml + barHtml + '</div>';
+        barsHtml += '<div class="vchart-col-slot">' + valHtml + barHtml + '</div>';
 
-        // Papar label jam genap (8, 10, 12, 14, 16) supaya tidak bertindih
         var tickText = (hr % 2 === 0) ? String(hr) : '';
-        xLabelsHtml += '<span class="rain-x-tick">' + tickText + '</span>';
+        xLabelsHtml += '<span class="vchart-x-tick">' + tickText + '</span>';
       }
 
-      var html = '<div class="rain-vchart-wrap">' +
-        '<div class="rain-vchart-body">' +
-          '<div class="rain-y-axis">' +
-            '<span>' + escapeHtmlText(maxText) + '</span>' +
-            '<span>' + escapeHtmlText(midText) + '</span>' +
+      var html = '<div class="vchart-wrap">' +
+        '<div class="vchart-body">' +
+          '<div class="vchart-y-axis">' +
+            '<span>' + escapeHtmlText(String(maxNum)) + '</span>' +
+            '<span>' + escapeHtmlText(String(midNum)) + '</span>' +
             '<span>0</span>' +
           '</div>' +
-          '<div class="rain-plot-area">' +
-            '<div class="rain-grid-top"></div>' +
-            '<div class="rain-grid-mid"></div>' +
+          '<div class="vchart-plot-area">' +
+            '<div class="vchart-grid-top"></div>' +
+            '<div class="vchart-grid-mid"></div>' +
             barsHtml +
           '</div>' +
         '</div>' +
-        '<div class="rain-x-axis-row">' +
-          '<span class="rain-x-spacer"></span>' +
-          '<div class="rain-x-labels">' + xLabelsHtml + '</div>' +
+        '<div class="vchart-x-axis-row">' +
+          '<span class="vchart-x-spacer"></span>' +
+          '<div class="vchart-x-labels">' + xLabelsHtml + '</div>' +
         '</div>' +
       '</div>';
 
       containerEl.innerHTML = html;
     }
 
-    function formatWindSpd(val) {
-      var num = parseFloat(val);
-      if (isNaN(num)) return '2 m/s';
-      var rounded = Math.round(num * 10) / 10;
-      return rounded + ' m/s';
-    }
-
     function renderWeatherJp() {
       var now = new Date();
       var tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
 
-      updateRainRowHeaderLabel();
+      updateWeatherRowHeaderLabels();
       document.getElementById('thToday').textContent = formatJpDayHeader('今日', now);
       document.getElementById('thTomorrow').textContent = formatJpDayHeader('明日', tomorrow);
-      document.getElementById('weatherStatusJp').textContent = weatherDataJp.sourceLabel || '8〜16時 降水量・9〜15時 風速';
+      document.getElementById('weatherStatusJp').textContent = weatherDataJp.sourceLabel || '8〜16時 降水量・風速';
 
       renderWeatherCell(document.getElementById('cellTodayWeather'), weatherDataJp.today.cond);
       renderWeatherCell(document.getElementById('cellTomorrowWeather'), weatherDataJp.tomorrow.cond);
@@ -2993,71 +2959,60 @@
       document.getElementById('wTomorrowHigh').textContent = Math.round(weatherDataJp.tomorrow.high) + '℃';
       document.getElementById('wTomorrowLow').textContent = Math.round(weatherDataJp.tomorrow.low) + '℃';
 
-      renderHourlyRainColumnChart(document.getElementById('wTodayRainChart'), weatherDataJp.today.rainHourly);
-      renderHourlyRainColumnChart(document.getElementById('wTomorrowRainChart'), weatherDataJp.tomorrow.rainHourly);
+      renderHourlyColumnChart(
+        document.getElementById('wTodayRainChart'),
+        weatherDataJp.today.rainHourly,
+        CONFIG.rainMaxMm,
+        'rain'
+      );
+      renderHourlyColumnChart(
+        document.getElementById('wTomorrowRainChart'),
+        weatherDataJp.tomorrow.rainHourly,
+        CONFIG.rainMaxMm,
+        'rain'
+      );
 
-      document.getElementById('wTodayWindDir').textContent = weatherDataJp.today.windDir || '北北東';
-      document.getElementById('wTodayWindSpd').textContent = formatWindSpd(weatherDataJp.today.windSpd);
-      document.getElementById('wTomorrowWindDir').textContent = weatherDataJp.tomorrow.windDir || '北北東';
-      document.getElementById('wTomorrowWindSpd').textContent = formatWindSpd(weatherDataJp.tomorrow.windSpd);
+      renderHourlyColumnChart(
+        document.getElementById('wTodayWindChart'),
+        weatherDataJp.today.windHourly,
+        CONFIG.windMaxMs,
+        'wind'
+      );
+      renderHourlyColumnChart(
+        document.getElementById('wTomorrowWindChart'),
+        weatherDataJp.tomorrow.windHourly,
+        CONFIG.windMaxMs,
+        'wind'
+      );
     }
 
-    function extractRain8to16ForDay(hourlyObj, dayDateStr) {
+    function extractHourly8to16ForDay(hourlyObj, dayDateStr, fieldName, toMs) {
       var hourMap = {};
       var i;
-      if (hourlyObj && hourlyObj.time && hourlyObj.precipitation) {
+      var arr = hourlyObj && hourlyObj[fieldName] ? hourlyObj[fieldName] : null;
+      if (hourlyObj && hourlyObj.time && arr) {
         for (i = 0; i < hourlyObj.time.length; i++) {
           var tStr = hourlyObj.time[i];
           if (tStr && tStr.indexOf(dayDateStr + 'T') === 0) {
             var hr = parseInt(tStr.substring(11, 13), 10);
             if (hr >= 8 && hr <= 16) {
-              var mmVal = parseFloat(hourlyObj.precipitation[i]);
-              hourMap[hr] = isNaN(mmVal) ? 0 : mmVal;
+              var rawNum = parseFloat(arr[i]);
+              if (isNaN(rawNum) || rawNum < 0) rawNum = 0;
+              hourMap[hr] = toMs ? (rawNum / 3.6) : rawNum;
             }
           }
         }
       }
 
       var result = [];
-      for (i = 0; i < RAIN_HOURS.length; i++) {
-        var h = RAIN_HOURS[i];
+      for (i = 0; i < CHART_HOURS.length; i++) {
+        var h = CHART_HOURS[i];
         result.push({
           hour: h,
-          mm: hourMap[h] !== undefined ? hourMap[h] : 0
+          val: hourMap[h] !== undefined ? hourMap[h] : 0
         });
       }
       return result;
-    }
-
-    function computeWind9to15ForDay(hourlyObj, dayDateStr, fallbackDir, fallbackSpd) {
-      if (!hourlyObj || !hourlyObj.time || !hourlyObj.wind_speed_10m) {
-        return { dir: fallbackDir, spd: fallbackSpd };
-      }
-      var maxSpd = null;
-      var maxDeg = null;
-      var i;
-      for (i = 0; i < hourlyObj.time.length; i++) {
-        var tStr = hourlyObj.time[i];
-        if (tStr && tStr.indexOf(dayDateStr + 'T') === 0) {
-          var hr = parseInt(tStr.substring(11, 13), 10);
-          if (hr >= 9 && hr <= 15) {
-            var kmh = parseFloat(hourlyObj.wind_speed_10m[i]);
-            if (!isNaN(kmh)) {
-              var ms = kmh / 3.6;
-              if (maxSpd === null || ms > maxSpd) {
-                maxSpd = ms;
-                if (hourlyObj.wind_direction_10m && hourlyObj.wind_direction_10m[i] !== undefined) {
-                  maxDeg = hourlyObj.wind_direction_10m[i];
-                }
-              }
-            }
-          }
-        }
-      }
-      return {
-        dir: maxDeg !== null ? degToJpWindDir(maxDeg) : fallbackDir,
-        spd: maxSpd !== null ? (Math.round(maxSpd * 10) / 10) : fallbackSpd
-      };
     }
 
     function fetchWeatherForecastJp() {
@@ -3065,7 +3020,7 @@
         '?latitude=' + CONFIG.latitude +
         '&longitude=' + CONFIG.longitude +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum' +
-        '&hourly=precipitation,wind_speed_10m,wind_direction_10m' +
+        '&hourly=precipitation,wind_speed_10m' +
         '&timezone=auto' +
         '&forecast_days=2';
 
@@ -3090,15 +3045,8 @@
               );
               weatherDataJp.today.high = data.daily.temperature_2m_max[0];
               weatherDataJp.today.low = data.daily.temperature_2m_min[0];
-              weatherDataJp.today.rainHourly = extractRain8to16ForDay(data.hourly, d0);
-              var w0 = computeWind9to15ForDay(
-                data.hourly,
-                d0,
-                DEFAULT_WEATHER_JP.today.windDir,
-                DEFAULT_WEATHER_JP.today.windSpd
-              );
-              weatherDataJp.today.windDir = w0.dir;
-              weatherDataJp.today.windSpd = w0.spd;
+              weatherDataJp.today.rainHourly = extractHourly8to16ForDay(data.hourly, d0, 'precipitation', false);
+              weatherDataJp.today.windHourly = extractHourly8to16ForDay(data.hourly, d0, 'wind_speed_10m', true);
 
               weatherDataJp.tomorrow.cond = mapWeatherCodeToJp(
                 data.daily.weather_code ? data.daily.weather_code[1] : 0,
@@ -3106,17 +3054,10 @@
               );
               weatherDataJp.tomorrow.high = data.daily.temperature_2m_max[1];
               weatherDataJp.tomorrow.low = data.daily.temperature_2m_min[1];
-              weatherDataJp.tomorrow.rainHourly = extractRain8to16ForDay(data.hourly, d1);
-              var w1 = computeWind9to15ForDay(
-                data.hourly,
-                d1,
-                DEFAULT_WEATHER_JP.tomorrow.windDir,
-                DEFAULT_WEATHER_JP.tomorrow.windSpd
-              );
-              weatherDataJp.tomorrow.windDir = w1.dir;
-              weatherDataJp.tomorrow.windSpd = w1.spd;
+              weatherDataJp.tomorrow.rainHourly = extractHourly8to16ForDay(data.hourly, d1, 'precipitation', false);
+              weatherDataJp.tomorrow.windHourly = extractHourly8to16ForDay(data.hourly, d1, 'wind_speed_10m', true);
 
-              weatherDataJp.sourceLabel = '8〜16時 降水量・9〜15時 風速';
+              weatherDataJp.sourceLabel = '8〜16時 降水量・風速';
               renderWeatherJp();
               return;
             }
@@ -3635,6 +3576,7 @@
       var calLimitSelect = document.getElementById('selectCalendarLimit');
       var calGapInput = document.getElementById('inputCalendarGapPx');
       var rainScaleSelect = document.getElementById('selectRainMaxMm');
+      var windScaleSelect = document.getElementById('selectWindMaxMs');
       var albumInput = document.getElementById('ipadAlbumInput');
 
       document.getElementById('unlockAudioBtn').onclick = function () {
@@ -3674,7 +3616,10 @@
           calGapInput.value = String(clampCalendarGapPx(CONFIG.calendarGapPx));
         }
         if (rainScaleSelect) {
-          syncRainScaleSelectOption(rainScaleSelect, CONFIG.rainMaxMm);
+          rainScaleSelect.value = String(normalizeScale2to10(CONFIG.rainMaxMm, DEFAULT_CONFIG.rainMaxMm));
+        }
+        if (windScaleSelect) {
+          windScaleSelect.value = String(normalizeScale2to10(CONFIG.windMaxMs, DEFAULT_CONFIG.windMaxMs));
         }
         var calHintEl = document.getElementById('calSettingHint');
         if (calHintEl) {
@@ -3802,12 +3747,20 @@
       var savedCalUrl = loadPref('kiosk_cal_url', DEFAULT_CONFIG.calendarWebAppUrl);
       var savedCalLimit = clampCalendarLimit(loadPref('kiosk_cal_limit', String(DEFAULT_CONFIG.calendarLimit)));
       var savedCalGapPx = clampCalendarGapPx(loadPref('kiosk_cal_gap_px', String(DEFAULT_CONFIG.calendarGapPx)));
-      var savedRainMaxMm = normalizeRainMaxMm(loadPref('kiosk_rain_max_mm', String(DEFAULT_CONFIG.rainMaxMm)));
+      var savedRainMaxMm = normalizeScale2to10(
+        loadPref('kiosk_rain_max_mm', String(DEFAULT_CONFIG.rainMaxMm)),
+        DEFAULT_CONFIG.rainMaxMm
+      );
+      var savedWindMaxMs = normalizeScale2to10(
+        loadPref('kiosk_wind_max_ms', String(DEFAULT_CONFIG.windMaxMs)),
+        DEFAULT_CONFIG.windMaxMs
+      );
 
       CONFIG.calendarWebAppUrl = savedCalUrl ? String(savedCalUrl).replace(/^\s+|\s+$/g, '') : DEFAULT_CONFIG.calendarWebAppUrl;
       CONFIG.calendarLimit = savedCalLimit;
       CONFIG.calendarGapPx = savedCalGapPx;
       CONFIG.rainMaxMm = savedRainMaxMm;
+      CONFIG.windMaxMs = savedWindMaxMs;
 
       applyLocationHeader();
 
