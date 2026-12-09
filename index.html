@@ -370,8 +370,8 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      padding: 6px 10px;
-      margin-bottom: 5px;
+      padding: 6px 10px;     /* <-- Jarak dalaman atas/bawah & kiri/kanan baris event */
+      margin-bottom: 5px;    /* <-- Jarak menegak antara satu baris event dengan baris bawahnya */
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       background-color: rgba(30, 41, 59, 0.45);
@@ -408,7 +408,7 @@
     }
 
     .cal-col-date {
-      margin-right: 7px;
+      margin-right: 7px;   /* <-- [1] JARAK ANTARA TARIKH DAN HARI */
       font-weight: 700;
       color: #fde68a;
       font-variant-numeric: tabular-nums;
@@ -418,7 +418,7 @@
     }
 
     .cal-col-day {
-      margin-right: 7px;
+      margin-right: 7px;   /* <-- [2] JARAK ANTARA HARI DAN MASA */
       font-weight: 600;
       color: #a7f3d0;
       white-space: nowrap;
@@ -427,7 +427,7 @@
     }
 
     .cal-col-time {
-      margin-right: 7px;
+      margin-right: 7px;   /* <-- [3] JARAK ANTARA MASA DAN EVENT (TAJUK) */
       font-weight: 600;
       color: #93c5fd;
       font-variant-numeric: tabular-nums;
