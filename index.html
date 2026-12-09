@@ -640,7 +640,7 @@
       color: #60a5fa;
     }
 
-    /* Graf Column Menegak Hujan (X-axis: 8am~4pm, Y-axis: 0~9mm) */
+    /* Graf Column Menegak Hujan (X-axis: 8am~4pm, Y-axis: 0~rainMaxMm) */
     .rain-vchart-cell {
       padding: 6px 6px 4px 6px !important;
       vertical-align: middle;
@@ -661,7 +661,7 @@
     }
 
     .rain-y-axis {
-      width: 18px;
+      width: 20px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -774,7 +774,7 @@
     }
 
     .rain-x-spacer {
-      width: 18px;
+      width: 20px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
@@ -1216,7 +1216,7 @@
     }
 
     .cal-count-select {
-      min-width: 96px;
+      min-width: 88px;
       padding: 8px 8px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -1431,8 +1431,8 @@
                 </td>
               </tr>
               <tr>
-                <td class="w-row-label">
-                  降水量<br>(0〜9mm)
+                <td class="w-row-label" id="wRainRowLabel">
+                  降水量<br>(0〜5mm)
                   <span class="w-rain-sublabel">8時〜16時</span>
                 </td>
                 <td class="rain-vchart-cell" id="wTodayRainChart"></td>
@@ -1530,7 +1530,7 @@
         <div class="search-results-list" id="locSearchResults" style="display:none;"></div>
       </div>
 
-      <div class="modal-section-label" id="secCalLabel">Tetapan Kalendar (URL, Jumlah Event &amp; Jarak)</div>
+      <div class="modal-section-label" id="secCalLabel">Tetapan Kalendar &amp; Skala Hujan</div>
       <div class="loc-form-box">
         <div class="loc-search-row">
           <input type="text" class="loc-search-input" id="inputCalendarWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec">
@@ -1558,10 +1558,20 @@
               <input type="number" class="cal-gap-input" id="inputCalendarGapPx" min="0" max="60" step="1" value="9">
               <span class="cal-unit-px">px</span>
             </div>
+            <div class="cal-limit-wrap">
+              <span class="cal-limit-label" id="rainScaleLabel">Skala Hujan Maks:</span>
+              <select class="cal-count-select" id="selectRainMaxMm">
+                <option value="5">5 mm</option>
+                <option value="9">9 mm</option>
+                <option value="15">15 mm</option>
+                <option value="20">20 mm</option>
+                <option value="30">30 mm</option>
+              </select>
+            </div>
           </div>
           <button type="button" class="save-cal-btn" id="btnSaveCalendar">Simpan</button>
         </div>
-        <div class="loc-hint" id="calSettingHint">Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event sekaligus.</div>
+        <div class="loc-hint" id="calSettingHint">Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event, serta skala maksimum paksi-Y hujan.</div>
       </div>
 
       <div class="modal-section-label" id="secBgLabel">Pilihan Gambar Background</div>
@@ -1603,7 +1613,8 @@
       slideIntervalMs: 15000,
       calendarWebAppUrl: 'https://script.google.com/macros/s/AKfycbyVrDWAOANrp34Sl7odT7D2kXB9h7tDuOzxnYqkcdUEKLIBfvynyALOO5nNUo3etkUW/exec',
       calendarLimit: 0, // 0 = semua yang muat, atau 1~10
-      calendarGapPx: 9 // Satu nilai (px) untuk jarak tarikh-hari-masa-event
+      calendarGapPx: 9, // Satu nilai (px) untuk jarak tarikh-hari-masa-event
+      rainMaxMm: 5 // Skala maksimum paksi-Y hujan (mm)
     };
 
     var CONFIG = {
@@ -1614,7 +1625,8 @@
       slideIntervalMs: DEFAULT_CONFIG.slideIntervalMs,
       calendarWebAppUrl: DEFAULT_CONFIG.calendarWebAppUrl,
       calendarLimit: DEFAULT_CONFIG.calendarLimit,
-      calendarGapPx: DEFAULT_CONFIG.calendarGapPx
+      calendarGapPx: DEFAULT_CONFIG.calendarGapPx,
+      rainMaxMm: DEFAULT_CONFIG.rainMaxMm
     };
 
     var AZAN_AUDIO = {
@@ -1640,7 +1652,7 @@
     };
 
     var RAIN_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
-    var RAIN_MAX_MM = 9;
+    var ALLOWED_RAIN_SCALES = [5, 9, 15, 20, 30];
 
     function createZeroRainHourly() {
       var list = [];
@@ -1697,14 +1709,15 @@
         calEmpty: 'Tiada acara dalam tempoh ini.',
         calAllDay: 'Sepanjang hari',
         calNextBadge: 'Seterusnya',
-        secCal: 'Tetapan Kalendar (URL, Jumlah Event & Jarak)',
+        secCal: 'Tetapan Kalendar & Skala Hujan',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Jumlah Event:',
         calGapLabel: 'Jarak:',
+        rainScaleLabel: 'Skala Hujan Maks:',
         calOptAll: '0 (Semua)',
         saveCalBtn: 'Simpan',
-        calHintDefault: 'Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event sekaligus.',
-        calHintSaved: 'Tetapan kalendar disimpan & sedang dikemas kini...',
+        calHintDefault: 'Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event, serta skala maksimum paksi-Y hujan.',
+        calHintSaved: 'Tetapan disimpan & sedang dikemas kini...',
         azanEnteredPrefix: 'Telah Masuk Waktu ',
         azanTestPrefix: 'Uji Azan Penuh Makkah (',
         azanSub: 'Azan penuh gaya Makkah',
@@ -1787,14 +1800,15 @@
         calEmpty: 'No events in this window.',
         calAllDay: 'All day',
         calNextBadge: 'Next',
-        secCal: 'Calendar Settings (URL, Event Count & Gap)',
+        secCal: 'Calendar Settings & Rain Scale',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Event Count:',
         calGapLabel: 'Gap:',
+        rainScaleLabel: 'Max Rain Scale:',
         calOptAll: '0 (All)',
         saveCalBtn: 'Save',
-        calHintDefault: 'Single value (e.g. 9 px) for date – day – time – event spacing at once.',
-        calHintSaved: 'Calendar settings saved & refreshing...',
+        calHintDefault: 'Single value (e.g. 9 px) for date – day – time – event spacing, plus rain Y-axis max scale.',
+        calHintSaved: 'Settings saved & refreshing...',
         azanEnteredPrefix: 'Prayer Time Entered: ',
         azanTestPrefix: 'Test Full Makkah Azan (',
         azanSub: 'Full Makkah style Azan',
@@ -1877,14 +1891,15 @@
         calEmpty: '表示対象の予定はありません。',
         calAllDay: '終日',
         calNextBadge: '次',
-        secCal: 'カレンダー設定（URL・表示件数・間隔）',
+        secCal: 'カレンダー設定・降水量スケール',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: '表示件数：',
         calGapLabel: '間隔：',
+        rainScaleLabel: '降水量最大：',
         calOptAll: '0（すべて）',
         saveCalBtn: '保存',
-        calHintDefault: '日付・曜日・時刻・予定の間隔を1つの値（例：9 px）で一括調整します。',
-        calHintSaved: 'カレンダー設定を保存して更新中...',
+        calHintDefault: '日付・曜日・時刻・予定の間隔（例：9 px）と降水量Y軸の最大値を設定します。',
+        calHintSaved: '設定を保存して更新中...',
         azanEnteredPrefix: '礼拝時刻になりました：',
         azanTestPrefix: 'マッカ式アザーンテスト（',
         azanSub: 'マッカ式フル・アザーン',
@@ -2026,6 +2041,36 @@
       if (isNaN(num) || num < 0) return DEFAULT_CONFIG.calendarGapPx;
       if (num > 60) return 60;
       return num;
+    }
+
+    function normalizeRainMaxMm(val) {
+      var num = parseFloat(val);
+      var i;
+      if (!isNaN(num)) {
+        for (i = 0; i < ALLOWED_RAIN_SCALES.length; i++) {
+          if (ALLOWED_RAIN_SCALES[i] === num) return num;
+        }
+        if (num > 0 && num <= 100) {
+          return Math.round(num * 10) / 10;
+        }
+      }
+      return DEFAULT_CONFIG.rainMaxMm;
+    }
+
+    function formatMidTick(maxVal) {
+      var mid = maxVal / 2;
+      return (Math.round(mid * 10) / 10).toString();
+    }
+
+    function formatMaxTick(maxVal) {
+      return (Math.round(maxVal * 10) / 10).toString();
+    }
+
+    function updateRainRowHeaderLabel() {
+      var el = document.getElementById('wRainRowLabel');
+      if (!el) return;
+      var maxText = formatMaxTick(CONFIG.rainMaxMm);
+      el.innerHTML = '降水量<br>(0〜' + maxText + 'mm)<span class="w-rain-sublabel">8時〜16時</span>';
     }
 
     function applyCalendarGapPx() {
@@ -2411,24 +2456,48 @@
       }
     }
 
+    function syncRainScaleSelectOption(selectEl, scaleVal) {
+      if (!selectEl) return;
+      var strVal = String(scaleVal);
+      var found = false;
+      var i;
+      for (i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === strVal) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        var opt = document.createElement('option');
+        opt.value = strVal;
+        opt.text = strVal + ' mm';
+        selectEl.appendChild(opt);
+      }
+      selectEl.value = strVal;
+    }
+
     function saveCalendarSettingsFromModal(closeModal) {
       var pack = getPack();
       var urlInput = document.getElementById('inputCalendarWebAppUrl');
       var limitSelect = document.getElementById('selectCalendarLimit');
       var gapInput = document.getElementById('inputCalendarGapPx');
+      var rainScaleSelect = document.getElementById('selectRainMaxMm');
       var hintEl = document.getElementById('calSettingHint');
 
       var newUrl = urlInput ? urlInput.value.replace(/^\s+|\s+$/g, '') : '';
       var newLimit = limitSelect ? clampCalendarLimit(limitSelect.value) : 0;
       var newGapPx = gapInput ? clampCalendarGapPx(gapInput.value) : DEFAULT_CONFIG.calendarGapPx;
+      var newRainMaxMm = rainScaleSelect ? normalizeRainMaxMm(rainScaleSelect.value) : CONFIG.rainMaxMm;
 
       CONFIG.calendarWebAppUrl = newUrl;
       CONFIG.calendarLimit = newLimit;
       CONFIG.calendarGapPx = newGapPx;
+      CONFIG.rainMaxMm = newRainMaxMm;
 
       savePref('kiosk_cal_url', CONFIG.calendarWebAppUrl);
       savePref('kiosk_cal_limit', String(CONFIG.calendarLimit));
       savePref('kiosk_cal_gap_px', String(CONFIG.calendarGapPx));
+      savePref('kiosk_rain_max_mm', String(CONFIG.rainMaxMm));
 
       if (urlInput) {
         urlInput.value = CONFIG.calendarWebAppUrl;
@@ -2439,10 +2508,14 @@
       if (gapInput) {
         gapInput.value = String(newGapPx);
       }
+      if (rainScaleSelect) {
+        syncRainScaleSelectOption(rainScaleSelect, newRainMaxMm);
+      }
       if (hintEl) {
         hintEl.textContent = pack.calHintSaved;
       }
 
+      renderWeatherJp();
       renderCalendarEvents();
       fetchCalendarEvents();
 
@@ -2513,6 +2586,7 @@
       document.getElementById('inputCalendarWebAppUrl').placeholder = pack.calUrlPlaceholder;
       document.getElementById('calLimitLabel').textContent = pack.calLimitLabel;
       document.getElementById('calGapLabel').textContent = pack.calGapLabel;
+      document.getElementById('rainScaleLabel').textContent = pack.rainScaleLabel;
       var optAllEl = document.getElementById('optCalAll');
       if (optAllEl) optAllEl.textContent = pack.calOptAll;
       document.getElementById('btnSaveCalendar').textContent = pack.saveCalBtn;
@@ -2768,7 +2842,7 @@
 
     /* =====================================================================
        WEATHER FORECAST (KEKAL BAHASA JEPUN: 今日・明日 / 晴れ・曇り・雨)
-       + GRAF COLUMN HUJAN (X: 8am~4pm, Y: 0~9mm)
+       + GRAF COLUMN HUJAN (X: 8am~4pm, Y: 0~CONFIG.rainMaxMm)
        ===================================================================== */
     function normalizeCondJp(condText) {
       var s = condText || '';
@@ -2838,6 +2912,10 @@
 
     function renderHourlyRainColumnChart(containerEl, hourlyList) {
       if (!containerEl) return;
+      var maxMm = normalizeRainMaxMm(CONFIG.rainMaxMm);
+      var maxText = formatMaxTick(maxMm);
+      var midText = formatMidTick(maxMm);
+
       var list = (hourlyList && hourlyList.length > 0) ? hourlyList : createZeroRainHourly();
       var barsHtml = '';
       var xLabelsHtml = '';
@@ -2850,11 +2928,11 @@
         if (isNaN(val) || val < 0) val = 0;
         var roundedVal = Math.round(val * 10) / 10;
 
-        var pct = (roundedVal / RAIN_MAX_MM) * 100;
+        var pct = (roundedVal / maxMm) * 100;
         if (pct > 100) pct = 100;
         if (roundedVal > 0 && pct < 6) pct = 6; // Supaya gerimis 0.1mm masih kelihatan
 
-        var barClass = roundedVal > RAIN_MAX_MM ? 'rain-col-bar rain-heavy' : 'rain-col-bar';
+        var barClass = roundedVal > maxMm ? 'rain-col-bar rain-heavy' : 'rain-col-bar';
         var valHtml = roundedVal > 0
           ? '<span class="rain-col-val">' + roundedVal.toFixed(1) + '</span>'
           : '';
@@ -2872,8 +2950,8 @@
       var html = '<div class="rain-vchart-wrap">' +
         '<div class="rain-vchart-body">' +
           '<div class="rain-y-axis">' +
-            '<span>9</span>' +
-            '<span>4.5</span>' +
+            '<span>' + escapeHtmlText(maxText) + '</span>' +
+            '<span>' + escapeHtmlText(midText) + '</span>' +
             '<span>0</span>' +
           '</div>' +
           '<div class="rain-plot-area">' +
@@ -2902,6 +2980,7 @@
       var now = new Date();
       var tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
 
+      updateRainRowHeaderLabel();
       document.getElementById('thToday').textContent = formatJpDayHeader('今日', now);
       document.getElementById('thTomorrow').textContent = formatJpDayHeader('明日', tomorrow);
       document.getElementById('weatherStatusJp').textContent = weatherDataJp.sourceLabel || '8〜16時 降水量・9〜15時 風速';
@@ -3555,6 +3634,7 @@
       var calUrlInput = document.getElementById('inputCalendarWebAppUrl');
       var calLimitSelect = document.getElementById('selectCalendarLimit');
       var calGapInput = document.getElementById('inputCalendarGapPx');
+      var rainScaleSelect = document.getElementById('selectRainMaxMm');
       var albumInput = document.getElementById('ipadAlbumInput');
 
       document.getElementById('unlockAudioBtn').onclick = function () {
@@ -3592,6 +3672,9 @@
         }
         if (calGapInput) {
           calGapInput.value = String(clampCalendarGapPx(CONFIG.calendarGapPx));
+        }
+        if (rainScaleSelect) {
+          syncRainScaleSelectOption(rainScaleSelect, CONFIG.rainMaxMm);
         }
         var calHintEl = document.getElementById('calSettingHint');
         if (calHintEl) {
@@ -3719,10 +3802,12 @@
       var savedCalUrl = loadPref('kiosk_cal_url', DEFAULT_CONFIG.calendarWebAppUrl);
       var savedCalLimit = clampCalendarLimit(loadPref('kiosk_cal_limit', String(DEFAULT_CONFIG.calendarLimit)));
       var savedCalGapPx = clampCalendarGapPx(loadPref('kiosk_cal_gap_px', String(DEFAULT_CONFIG.calendarGapPx)));
+      var savedRainMaxMm = normalizeRainMaxMm(loadPref('kiosk_rain_max_mm', String(DEFAULT_CONFIG.rainMaxMm)));
 
       CONFIG.calendarWebAppUrl = savedCalUrl ? String(savedCalUrl).replace(/^\s+|\s+$/g, '') : DEFAULT_CONFIG.calendarWebAppUrl;
       CONFIG.calendarLimit = savedCalLimit;
       CONFIG.calendarGapPx = savedCalGapPx;
+      CONFIG.rainMaxMm = savedRainMaxMm;
 
       applyLocationHeader();
 
