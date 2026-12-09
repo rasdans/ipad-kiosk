@@ -362,7 +362,7 @@
       list-style: none;
     }
 
-    /* Jarak antara tarikh-hari, hari-masa, dan masa-event diselaraskan sama rapat */
+    /* Jarak antara tarikh, hari, masa, dan event dikawal melalui JS (default 9px) */
     .cal-event-row {
       display: -webkit-box;
       display: -webkit-flex;
@@ -370,8 +370,8 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      padding: 6px 10px;     /* <-- Jarak dalaman atas/bawah & kiri/kanan baris event */
-      margin-bottom: 5px;    /* <-- Jarak menegak antara satu baris event dengan baris bawahnya */
+      padding: 6px 10px;
+      margin-bottom: 5px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       background-color: rgba(30, 41, 59, 0.45);
@@ -408,7 +408,7 @@
     }
 
     .cal-col-date {
-      margin-right: 9px;   /* <-- [1] JARAK ANTARA TARIKH DAN HARI */
+      margin-right: 9px;
       font-weight: 700;
       color: #fde68a;
       font-variant-numeric: tabular-nums;
@@ -418,7 +418,7 @@
     }
 
     .cal-col-day {
-      margin-right: 9px;   /* <-- [2] JARAK ANTARA HARI DAN MASA */
+      margin-right: 9px;
       font-weight: 600;
       color: #a7f3d0;
       white-space: nowrap;
@@ -427,7 +427,7 @@
     }
 
     .cal-col-time {
-      margin-right: 9px;   /* <-- [3] JARAK ANTARA MASA DAN EVENT (TAJUK) */
+      margin-right: 9px;
       font-weight: 600;
       color: #93c5fd;
       font-variant-numeric: tabular-nums;
@@ -1020,6 +1020,19 @@
       -webkit-align-items: center;
       align-items: center;
       margin-top: 8px;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .cal-controls-left {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
     }
 
     .cal-limit-wrap {
@@ -1029,19 +1042,21 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
+      margin-right: 12px;
+      margin-top: 4px;
     }
 
     .cal-limit-label {
       font-size: 12px;
       font-weight: 600;
       color: #cbd5e1;
-      margin-right: 8px;
+      margin-right: 6px;
       white-space: nowrap;
     }
 
     .cal-count-select {
-      min-width: 112px;
-      padding: 8px 10px;
+      min-width: 96px;
+      padding: 8px 8px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background-color: #0f172a;
@@ -1050,6 +1065,27 @@
       font-weight: 700;
       text-align: center;
       cursor: pointer;
+    }
+
+    .cal-gap-input {
+      width: 68px;
+      padding: 8px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .cal-unit-px {
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-left: 4px;
     }
 
     .current-loc-btn {
@@ -1074,6 +1110,7 @@
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
+      margin-top: 4px;
       cursor: pointer;
     }
 
@@ -1329,31 +1366,38 @@
         <div class="search-results-list" id="locSearchResults" style="display:none;"></div>
       </div>
 
-      <div class="modal-section-label" id="secCalLabel">Tetapan Kalendar (URL &amp; Jumlah Event)</div>
+      <div class="modal-section-label" id="secCalLabel">Tetapan Kalendar (URL, Jumlah Event &amp; Jarak)</div>
       <div class="loc-form-box">
         <div class="loc-search-row">
           <input type="text" class="loc-search-input" id="inputCalendarWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec">
         </div>
         <div class="cal-sub-row">
-          <div class="cal-limit-wrap">
-            <span class="cal-limit-label" id="calLimitLabel">Jumlah Event:</span>
-            <select class="cal-count-select" id="selectCalendarLimit">
-              <option value="0" id="optCalAll">0 (Semua)</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-              <option value="6">6</option>
-              <option value="7">7</option>
-              <option value="8">8</option>
-              <option value="9">9</option>
-              <option value="10">10</option>
-            </select>
+          <div class="cal-controls-left">
+            <div class="cal-limit-wrap">
+              <span class="cal-limit-label" id="calLimitLabel">Jumlah Event:</span>
+              <select class="cal-count-select" id="selectCalendarLimit">
+                <option value="0" id="optCalAll">0 (Semua)</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+            <div class="cal-limit-wrap">
+              <span class="cal-limit-label" id="calGapLabel">Jarak:</span>
+              <input type="number" class="cal-gap-input" id="inputCalendarGapPx" min="0" max="60" step="1" value="9">
+              <span class="cal-unit-px">px</span>
+            </div>
           </div>
           <button type="button" class="save-cal-btn" id="btnSaveCalendar">Simpan</button>
         </div>
-        <div class="loc-hint" id="calSettingHint">Masukkan Calendar Web App URL. Pilih 0 pada Jumlah Event untuk papar semua yang muat.</div>
+        <div class="loc-hint" id="calSettingHint">Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event sekaligus.</div>
       </div>
 
       <div class="modal-section-label" id="secBgLabel">Pilihan Gambar Background</div>
@@ -1393,8 +1437,9 @@
       longitude: 136.6836,
       method: 3, // Muslim World League
       slideIntervalMs: 15000,
-      calendarWebAppUrl: 'https://script.google.com/macros/s/AKfycbyVrDWAOANrp34Sl7odT7D2kXB9h7tDuOzxnYqkcdUEKLIBfvynyALOO5nNUo3etkUW/exec', // Dibaca daripada tetapan (localStorage)
-      calendarLimit: 0 // 0 = semua yang muat, atau 1~10
+      calendarWebAppUrl: 'https://script.google.com/macros/s/AKfycbyVrDWAOANrp34Sl7odT7D2kXB9h7tDuOzxnYqkcdUEKLIBfvynyALOO5nNUo3etkUW/exec',
+      calendarLimit: 0, // 0 = semua yang muat, atau 1~10
+      calendarGapPx: 9 // Satu nilai (px) untuk jarak tarikh-hari-masa-event
     };
 
     var CONFIG = {
@@ -1404,7 +1449,8 @@
       method: DEFAULT_CONFIG.method,
       slideIntervalMs: DEFAULT_CONFIG.slideIntervalMs,
       calendarWebAppUrl: DEFAULT_CONFIG.calendarWebAppUrl,
-      calendarLimit: DEFAULT_CONFIG.calendarLimit
+      calendarLimit: DEFAULT_CONFIG.calendarLimit,
+      calendarGapPx: DEFAULT_CONFIG.calendarGapPx
     };
 
     var AZAN_AUDIO = {
@@ -1475,12 +1521,13 @@
         calEmpty: 'Tiada acara dalam tempoh ini.',
         calAllDay: 'Sepanjang hari',
         calNextBadge: 'Seterusnya',
-        secCal: 'Tetapan Kalendar (URL & Jumlah Event)',
+        secCal: 'Tetapan Kalendar (URL, Jumlah Event & Jarak)',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Jumlah Event:',
+        calGapLabel: 'Jarak:',
         calOptAll: '0 (Semua)',
         saveCalBtn: 'Simpan',
-        calHintDefault: 'Masukkan Calendar Web App URL. Pilih 0 pada Jumlah Event untuk papar semua yang muat.',
+        calHintDefault: 'Satu nilai (cth: 9 px) untuk jarak tarikh – hari – masa – event sekaligus.',
         calHintSaved: 'Tetapan kalendar disimpan & sedang dikemas kini...',
         azanEnteredPrefix: 'Telah Masuk Waktu ',
         azanTestPrefix: 'Uji Azan Penuh Makkah (',
@@ -1564,12 +1611,13 @@
         calEmpty: 'No events in this window.',
         calAllDay: 'All day',
         calNextBadge: 'Next',
-        secCal: 'Calendar Settings (URL & Event Count)',
+        secCal: 'Calendar Settings (URL, Event Count & Gap)',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: 'Event Count:',
+        calGapLabel: 'Gap:',
         calOptAll: '0 (All)',
         saveCalBtn: 'Save',
-        calHintDefault: 'Enter Calendar Web App URL. Select 0 in Event Count to show all events that fit.',
+        calHintDefault: 'Single value (e.g. 9 px) for date – day – time – event spacing at once.',
         calHintSaved: 'Calendar settings saved & refreshing...',
         azanEnteredPrefix: 'Prayer Time Entered: ',
         azanTestPrefix: 'Test Full Makkah Azan (',
@@ -1653,12 +1701,13 @@
         calEmpty: '表示対象の予定はありません。',
         calAllDay: '終日',
         calNextBadge: '次',
-        secCal: 'カレンダー設定（URL・表示件数）',
+        secCal: 'カレンダー設定（URL・表示件数・間隔）',
         calUrlPlaceholder: 'https://script.google.com/macros/s/.../exec',
         calLimitLabel: '表示件数：',
+        calGapLabel: '間隔：',
         calOptAll: '0（すべて）',
         saveCalBtn: '保存',
-        calHintDefault: 'Apps Script の Web App URL を入力してください。表示件数を0にすると収まる範囲ですべて表示します。',
+        calHintDefault: '日付・曜日・時刻・予定の間隔を1つの値（例：9 px）で一括調整します。',
         calHintSaved: 'カレンダー設定を保存して更新中...',
         azanEnteredPrefix: '礼拝時刻になりました：',
         azanTestPrefix: 'マッカ式アザーンテスト（',
@@ -1780,6 +1829,34 @@
       if (isNaN(num) || num < 0) return 0;
       if (num > 10) return 10;
       return num;
+    }
+
+    function clampCalendarGapPx(val) {
+      var num = parseInt(val, 10);
+      if (isNaN(num) || num < 0) return DEFAULT_CONFIG.calendarGapPx;
+      if (num > 60) return 60;
+      return num;
+    }
+
+    function applyCalendarGapPx() {
+      var px = clampCalendarGapPx(CONFIG.calendarGapPx) + 'px';
+      var listEl = document.getElementById('calEventsList');
+      if (!listEl) return;
+
+      var dateCols = listEl.getElementsByClassName('cal-col-date');
+      var dayCols = listEl.getElementsByClassName('cal-col-day');
+      var timeCols = listEl.getElementsByClassName('cal-col-time');
+      var i;
+
+      for (i = 0; i < dateCols.length; i++) {
+        dateCols[i].style.marginRight = px;
+      }
+      for (i = 0; i < dayCols.length; i++) {
+        dayCols[i].style.marginRight = px;
+      }
+      for (i = 0; i < timeCols.length; i++) {
+        timeCols[i].style.marginRight = px;
+      }
     }
 
     /* =====================================================================
@@ -2083,6 +2160,7 @@
       }
 
       listEl.innerHTML = html;
+      applyCalendarGapPx();
       fitCalendarEventsToSpace();
     }
 
@@ -2147,22 +2225,29 @@
       var pack = getPack();
       var urlInput = document.getElementById('inputCalendarWebAppUrl');
       var limitSelect = document.getElementById('selectCalendarLimit');
+      var gapInput = document.getElementById('inputCalendarGapPx');
       var hintEl = document.getElementById('calSettingHint');
 
       var newUrl = urlInput ? urlInput.value.replace(/^\s+|\s+$/g, '') : '';
       var newLimit = limitSelect ? clampCalendarLimit(limitSelect.value) : 0;
+      var newGapPx = gapInput ? clampCalendarGapPx(gapInput.value) : DEFAULT_CONFIG.calendarGapPx;
 
       CONFIG.calendarWebAppUrl = newUrl;
       CONFIG.calendarLimit = newLimit;
+      CONFIG.calendarGapPx = newGapPx;
 
       savePref('kiosk_cal_url', CONFIG.calendarWebAppUrl);
       savePref('kiosk_cal_limit', String(CONFIG.calendarLimit));
+      savePref('kiosk_cal_gap_px', String(CONFIG.calendarGapPx));
 
       if (urlInput) {
         urlInput.value = CONFIG.calendarWebAppUrl;
       }
       if (limitSelect) {
         limitSelect.value = String(newLimit);
+      }
+      if (gapInput) {
+        gapInput.value = String(newGapPx);
       }
       if (hintEl) {
         hintEl.textContent = pack.calHintSaved;
@@ -2237,6 +2322,7 @@
       document.getElementById('secCalLabel').textContent = pack.secCal;
       document.getElementById('inputCalendarWebAppUrl').placeholder = pack.calUrlPlaceholder;
       document.getElementById('calLimitLabel').textContent = pack.calLimitLabel;
+      document.getElementById('calGapLabel').textContent = pack.calGapLabel;
       var optAllEl = document.getElementById('optCalAll');
       if (optAllEl) optAllEl.textContent = pack.calOptAll;
       document.getElementById('btnSaveCalendar').textContent = pack.saveCalBtn;
@@ -3202,6 +3288,7 @@
       var searchInput = document.getElementById('inputLocSearch');
       var calUrlInput = document.getElementById('inputCalendarWebAppUrl');
       var calLimitSelect = document.getElementById('selectCalendarLimit');
+      var calGapInput = document.getElementById('inputCalendarGapPx');
       var albumInput = document.getElementById('ipadAlbumInput');
 
       document.getElementById('unlockAudioBtn').onclick = function () {
@@ -3236,6 +3323,9 @@
         }
         if (calLimitSelect) {
           calLimitSelect.value = String(clampCalendarLimit(CONFIG.calendarLimit));
+        }
+        if (calGapInput) {
+          calGapInput.value = String(clampCalendarGapPx(CONFIG.calendarGapPx));
         }
         var calHintEl = document.getElementById('calSettingHint');
         if (calHintEl) {
@@ -3360,10 +3450,13 @@
       CONFIG.latitude = !isNaN(savedLat) ? savedLat : DEFAULT_CONFIG.latitude;
       CONFIG.longitude = !isNaN(savedLon) ? savedLon : DEFAULT_CONFIG.longitude;
 
-      var savedCalUrl = loadPref('kiosk_cal_url', '');
-      var savedCalLimit = clampCalendarLimit(loadPref('kiosk_cal_limit', '0'));
-      CONFIG.calendarWebAppUrl = savedCalUrl ? String(savedCalUrl).replace(/^\s+|\s+$/g, '') : '';
+      var savedCalUrl = loadPref('kiosk_cal_url', DEFAULT_CONFIG.calendarWebAppUrl);
+      var savedCalLimit = clampCalendarLimit(loadPref('kiosk_cal_limit', String(DEFAULT_CONFIG.calendarLimit)));
+      var savedCalGapPx = clampCalendarGapPx(loadPref('kiosk_cal_gap_px', String(DEFAULT_CONFIG.calendarGapPx)));
+
+      CONFIG.calendarWebAppUrl = savedCalUrl ? String(savedCalUrl).replace(/^\s+|\s+$/g, '') : DEFAULT_CONFIG.calendarWebAppUrl;
       CONFIG.calendarLimit = savedCalLimit;
+      CONFIG.calendarGapPx = savedCalGapPx;
 
       applyLocationHeader();
 
