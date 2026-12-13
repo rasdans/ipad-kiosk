@@ -362,7 +362,6 @@
       list-style: none;
     }
 
-    /* Jarak antara tarikh, hari, masa, dan event dikawal melalui JS (default 9px) */
     .cal-event-row {
       display: -webkit-box;
       display: -webkit-flex;
@@ -385,14 +384,12 @@
       margin-bottom: 0;
     }
 
-    /* Event lepas (< 2 hari): dikekalkan tetapi lebih malap */
     .cal-event-row.cal-event-past {
       opacity: 0.48;
       background-color: rgba(148, 163, 184, 0.08);
       border-left: 4px solid #94a3b8;
     }
 
-    /* Event seterusnya: highlight jelas */
     .cal-event-row.cal-event-next {
       opacity: 1;
       background-color: rgba(16, 185, 129, 0.28);
@@ -480,8 +477,8 @@
       -webkit-box-direction: normal;
       -webkit-flex-direction: column;
       flex-direction: column;
-      width: 480px;
-      max-width: 50%;
+      width: 495px;
+      max-width: 51%;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
@@ -491,13 +488,13 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .w-table-top {
       background-color: rgba(30, 41, 59, 0.95);
-      padding: 6px 14px;
+      padding: 5px 14px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -531,7 +528,7 @@
     .w-grid-table th,
     .w-grid-table td {
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 4px 6px;
+      padding: 3px 5px;
       text-align: center;
       vertical-align: middle;
     }
@@ -544,13 +541,13 @@
     }
 
     .w-grid-table th.col-item {
-      width: 23%;
+      width: 21%;
       background-color: rgba(51, 65, 85, 0.72);
       color: #cbd5e1;
     }
 
     .w-grid-table th.col-day {
-      width: 38.5%;
+      width: 39.5%;
     }
 
     .w-grid-table th.col-day.today-col {
@@ -568,7 +565,7 @@
       font-size: 11px;
       font-weight: 700;
       color: #e2e8f0;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .w-rain-sublabel {
@@ -596,8 +593,8 @@
     }
 
     .kid-icon-svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       display: block;
       margin-right: 5px;
     }
@@ -609,40 +606,75 @@
       letter-spacing: 0.5px;
     }
 
-    .temp-inline {
+    /* Graf Garisan Suhu 00〜23時 (Hanya Max Merah & Min Biru) */
+    .temp-line-cell {
+      padding: 4px 5px 2px 5px !important;
+      vertical-align: middle;
+    }
+
+    .tchart-wrap {
+      width: 100%;
+    }
+
+    .tchart-body {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-box-pack: center;
-      -webkit-justify-content: center;
-      justify-content: center;
-      font-variant-numeric: tabular-nums;
+      -webkit-box-align: stretch;
+      -webkit-align-items: stretch;
+      align-items: stretch;
+      height: 46px;
     }
 
-    .temp-high-red {
-      font-size: 14px;
+    .tchart-y-axis {
+      width: 24px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      text-align: right;
+      padding-right: 3px;
+      font-size: 7.5px;
       font-weight: 700;
-      color: #f87171;
-    }
-
-    .temp-sep {
-      font-size: 12px;
       color: #94a3b8;
-      margin: 0 5px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
     }
 
-    .temp-low-blue {
-      font-size: 14px;
-      font-weight: 700;
-      color: #60a5fa;
+    .tchart-plot-box {
+      position: relative;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      border-left: 1px solid rgba(148, 163, 184, 0.55);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.55);
+      background-color: rgba(30, 41, 59, 0.55);
+      overflow: hidden;
     }
 
-    /* Graf Column Menegak (降水量 & 風速: X-axis 8am~4pm, Y-axis 0~max) */
+    .tchart-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tchart-x-spacer {
+      width: 24px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    /* Graf Column Menegak (降水量 & 風速: X-axis 00〜23時, Y-axis 0~max) */
     .vchart-cell {
-      padding: 5px 6px 3px 6px !important;
+      padding: 4px 5px 2px 5px !important;
       vertical-align: middle;
     }
 
@@ -657,11 +689,11 @@
       -webkit-box-align: stretch;
       -webkit-align-items: stretch;
       align-items: stretch;
-      height: 54px;
+      height: 44px;
     }
 
     .vchart-y-axis {
-      width: 20px;
+      width: 24px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -673,8 +705,8 @@
       -webkit-justify-content: space-between;
       justify-content: space-between;
       text-align: right;
-      padding-right: 4px;
-      font-size: 8px;
+      padding-right: 3px;
+      font-size: 7.5px;
       font-weight: 700;
       color: #94a3b8;
       line-height: 1;
@@ -697,7 +729,7 @@
       -webkit-box-align: end;
       -webkit-align-items: flex-end;
       align-items: flex-end;
-      padding: 0 2px;
+      padding: 0 1px;
     }
 
     .vchart-grid-top {
@@ -740,29 +772,13 @@
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
-      margin: 0 1px;
-    }
-
-    .vchart-col-val {
-      font-size: 7px;
-      font-weight: 700;
-      line-height: 1;
-      margin-bottom: 1px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .vchart-col-val.rain-val {
-      color: #bae6fd;
-    }
-
-    .vchart-col-val.wind-val {
-      color: #fef08a;
+      margin: 0 0.5px;
     }
 
     .vchart-col-bar {
       width: 100%;
-      max-width: 11px;
-      border-radius: 2px 2px 0 0;
+      max-width: 6px;
+      border-radius: 1.5px 1.5px 0 0;
     }
 
     .vchart-col-bar.rain-bar {
@@ -792,7 +808,7 @@
     }
 
     .vchart-x-spacer {
-      width: 20px;
+      width: 24px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
@@ -804,7 +820,7 @@
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
-      padding: 0 2px;
+      padding: 0 1px;
     }
 
     .vchart-x-tick {
@@ -812,7 +828,7 @@
       -webkit-flex: 1;
       flex: 1;
       text-align: center;
-      font-size: 8px;
+      font-size: 7.5px;
       font-weight: 700;
       color: #cbd5e1;
       line-height: 1.1;
@@ -824,7 +840,7 @@
       background-color: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 18px;
-      padding: 10px 18px;
+      padding: 9px 18px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -1332,6 +1348,7 @@
   <div id="bgLayer1" class="bg-layer active"></div>
   <div id="bgLayer2" class="bg-layer"></div>
   <div class="bg-overlay"></div>
+  <div class="dim-overlay" id="dimOverlay"></div>
 
   <!-- Input Tersembunyi untuk Pilih Gambar dari Album Photos iPad -->
   <input type="file" id="ipadAlbumInput" accept="image/*" multiple style="display:none;">
@@ -1388,7 +1405,7 @@
         <div class="weather-table-card" id="weatherBox">
           <div class="w-table-top">
             <span class="w-table-heading" id="weatherTitleJp">天気予報（今日・明日）</span>
-            <span class="w-table-sub" id="weatherStatusJp">8〜16時 降水量・風速</span>
+            <span class="w-table-sub" id="weatherStatusJp">0〜23時 気温・降水量・風速</span>
           </div>
 
           <table class="w-grid-table">
@@ -1406,26 +1423,17 @@
                 <td id="cellTomorrowWeather"></td>
               </tr>
               <tr>
-                <td class="w-row-label">気温 (℃)</td>
-                <td>
-                  <div class="temp-inline">
-                    <span class="temp-high-red" id="wTodayHigh">12℃</span>
-                    <span class="temp-sep">/</span>
-                    <span class="temp-low-blue" id="wTodayLow">7℃</span>
-                  </div>
+                <td class="w-row-label" id="wTempRowLabel">
+                  気温 (℃)
+                  <span class="w-rain-sublabel">0時〜23時</span>
                 </td>
-                <td>
-                  <div class="temp-inline">
-                    <span class="temp-high-red" id="wTomorrowHigh">14℃</span>
-                    <span class="temp-sep">/</span>
-                    <span class="temp-low-blue" id="wTomorrowLow">3℃</span>
-                  </div>
-                </td>
+                <td class="temp-line-cell" id="wTodayTempChart"></td>
+                <td class="temp-line-cell" id="wTomorrowTempChart"></td>
               </tr>
               <tr>
                 <td class="w-row-label" id="wRainRowLabel">
                   降水量<br>(0〜6mm)
-                  <span class="w-rain-sublabel">8時〜16時</span>
+                  <span class="w-rain-sublabel">0時〜23時</span>
                 </td>
                 <td class="vchart-cell" id="wTodayRainChart"></td>
                 <td class="vchart-cell" id="wTomorrowRainChart"></td>
@@ -1433,7 +1441,7 @@
               <tr>
                 <td class="w-row-label" id="wWindRowLabel">
                   風速<br>(0〜6m/s)
-                  <span class="w-rain-sublabel">8時〜16時</span>
+                  <span class="w-rain-sublabel">0時〜23時</span>
                 </td>
                 <td class="vchart-cell" id="wTodayWindChart"></td>
                 <td class="vchart-cell" id="wTomorrowWindChart"></td>
@@ -1486,9 +1494,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Lapisan Mod Malap -->
-  <div class="dim-overlay" id="dimOverlay"></div>
 
   <!-- Modal Tetapan -->
   <div class="modal-backdrop" id="settingsModal">
@@ -1604,13 +1609,13 @@
       cityName: 'Kuwana, Mie, Japan',
       latitude: 35.0622,
       longitude: 136.6836,
-      method: 3, // Muslim World League
+      method: 3,
       slideIntervalMs: 15000,
       calendarWebAppUrl: 'https://script.google.com/macros/s/AKfycbyVrDWAOANrp34Sl7odT7D2kXB9h7tDuOzxnYqkcdUEKLIBfvynyALOO5nNUo3etkUW/exec',
-      calendarLimit: 0, // 0 = semua yang muat, atau 1~10
-      calendarGapPx: 9, // Satu nilai (px) untuk jarak tarikh-hari-masa-event
-      rainMaxMm: 6, // Skala pilihan: 2, 4, 6, 8, 10 mm
-      windMaxMs: 6  // Skala pilihan: 2, 4, 6, 8, 10 m/s
+      calendarLimit: 0,
+      calendarGapPx: 9,
+      rainMaxMm: 6,
+      windMaxMs: 6
     };
 
     var CONFIG = {
@@ -1648,35 +1653,34 @@
       Isha: '18:13'
     };
 
-    var CHART_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
+    var CHART_HOURS_0_TO_23 = [
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+      12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+    ];
     var ALLOWED_SCALES_2_TO_10 = [2, 4, 6, 8, 10];
 
-    function createZeroSeriesHourly() {
+    function createZeroSeries0to23() {
       var list = [];
       var i;
-      for (i = 0; i < CHART_HOURS.length; i++) {
-        list.push({ hour: CHART_HOURS[i], val: 0 });
+      for (i = 0; i < CHART_HOURS_0_TO_23.length; i++) {
+        list.push({ hour: CHART_HOURS_0_TO_23[i], val: 0 });
       }
       return list;
     }
 
-    var DEFAULT_WEATHER_JP = {
-      today: {
-        cond: '晴れ',
-        high: 12,
-        low: 7,
-        rainHourly: createZeroSeriesHourly(),
-        windHourly: createZeroSeriesHourly()
-      },
-      tomorrow: {
-        cond: '晴れ',
-        high: 14,
-        low: 3,
-        rainHourly: createZeroSeriesHourly(),
-        windHourly: createZeroSeriesHourly()
-      },
-      sourceLabel: '8〜16時 降水量・風速'
-    };
+    function createSampleTempSeries0to23(highVal, lowVal) {
+      var list = [];
+      var h;
+      var mid = (highVal + lowVal) / 2;
+      var amp = (highVal - lowVal) / 2;
+      for (h = 0; h < 24; h++) {
+        /* Minimum sekitar jam 5 pagi, maksimum sekitar jam 14 petang */
+        var rad = ((h - 14) / 24) * 2 * Math.PI;
+        var v = mid + amp * Math.cos(rad);
+        list.push({ hour: h, val: Math.round(v * 10) / 10 });
+      }
+      return list;
+    }
 
     var I18N = {
       ms: {
@@ -1732,7 +1736,7 @@
         locHintPick: 'Ketik pilihan lokasi di bawah untuk kemas kini waktu solat & cuaca:',
         locHintDetecting: 'Mengesan lokasi semasa...',
         locHintGeoUnsupported: 'Pelayar ini tidak menyokong Lokasi Semasa.',
-        locHintGeoFailed: 'Gagal mengesan lokasi semasa. Pastikan kebaran lokasi dibenarkan atau taip nama lokasi.',
+        locHintGeoFailed: 'Gagal mengesan lokasi semasa. Pastikan kebenaran lokasi dibenarkan atau taip nama lokasi.',
         secBg: 'Pilihan Gambar Background',
         bgMosqueOnline: 'Gambar Masjid Dunia (Online)',
         bgIpadAlbum: 'Gambar dari Album Photos iPad',
@@ -1968,20 +1972,22 @@
         cond: '晴れ',
         high: 12,
         low: 7,
-        rainHourly: createZeroSeriesHourly(),
-        windHourly: createZeroSeriesHourly()
+        tempHourly: createSampleTempSeries0to23(12, 7),
+        rainHourly: createZeroSeries0to23(),
+        windHourly: createZeroSeries0to23()
       },
       tomorrow: {
         cond: '晴れ',
         high: 14,
         low: 3,
-        rainHourly: createZeroSeriesHourly(),
-        windHourly: createZeroSeriesHourly()
+        tempHourly: createSampleTempSeries0to23(14, 3),
+        rainHourly: createZeroSeries0to23(),
+        windHourly: createZeroSeries0to23()
       },
-      sourceLabel: '8〜16時 降水量・風速'
+      sourceLabel: '0〜23時 気温・降水量・風速'
     };
     var calendarEventsRaw = [];
-    var calendarStatusKind = 'checking'; // 'checking' | 'synced' | 'unavailable'
+    var calendarStatusKind = 'checking';
     var lastHijriObj = null;
     var lastStatusKind = 'checking';
     var lastUpdatedTimeStr = '';
@@ -2000,9 +2006,6 @@
     var searchDebounceTimer = null;
     var activeSearchXhr = null;
 
-    /* =====================================================================
-       STORAN SELAMAT (localStorage)
-       ===================================================================== */
     function loadPref(key, defaultVal) {
       try {
         if (window.localStorage) {
@@ -2054,10 +2057,10 @@
       var rainEl = document.getElementById('wRainRowLabel');
       var windEl = document.getElementById('wWindRowLabel');
       if (rainEl) {
-        rainEl.innerHTML = '降水量<br>(0〜' + CONFIG.rainMaxMm + 'mm)<span class="w-rain-sublabel">8時〜16時</span>';
+        rainEl.innerHTML = '降水量<br>(0〜' + CONFIG.rainMaxMm + 'mm)<span class="w-rain-sublabel">0時〜23時</span>';
       }
       if (windEl) {
-        windEl.innerHTML = '風速<br>(0〜' + CONFIG.windMaxMs + 'm/s)<span class="w-rain-sublabel">8時〜16時</span>';
+        windEl.innerHTML = '風速<br>(0〜' + CONFIG.windMaxMs + 'm/s)<span class="w-rain-sublabel">0時〜23時</span>';
       }
     }
 
@@ -2082,9 +2085,6 @@
       }
     }
 
-    /* =====================================================================
-       BANTUAN FORMAT MASA & TARIKH
-       ===================================================================== */
     function padZero(num) {
       return num < 10 ? '0' + num : '' + num;
     }
@@ -2145,9 +2145,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* =====================================================================
-       PAPARAN ACARA (KEKAL 2 HARI LEPAS + HIGHLIGHT EVENT SETERUSNYA)
-       ===================================================================== */
     function parseSingleDateValue(rawVal, isAllDayHint) {
       if (!rawVal) return { dateObj: null, hasTime: false, timeStr: '' };
       var str = String(rawVal).replace(/^\s+|\s+$/g, '');
@@ -2472,24 +2469,12 @@
       savePref('kiosk_rain_max_mm', String(CONFIG.rainMaxMm));
       savePref('kiosk_wind_max_ms', String(CONFIG.windMaxMs));
 
-      if (urlInput) {
-        urlInput.value = CONFIG.calendarWebAppUrl;
-      }
-      if (limitSelect) {
-        limitSelect.value = String(newLimit);
-      }
-      if (gapInput) {
-        gapInput.value = String(newGapPx);
-      }
-      if (rainScaleSelect) {
-        rainScaleSelect.value = String(newRainMaxMm);
-      }
-      if (windScaleSelect) {
-        windScaleSelect.value = String(newWindMaxMs);
-      }
-      if (hintEl) {
-        hintEl.textContent = pack.calHintSaved;
-      }
+      if (urlInput) urlInput.value = CONFIG.calendarWebAppUrl;
+      if (limitSelect) limitSelect.value = String(newLimit);
+      if (gapInput) gapInput.value = String(newGapPx);
+      if (rainScaleSelect) rainScaleSelect.value = String(newRainMaxMm);
+      if (windScaleSelect) windScaleSelect.value = String(newWindMaxMs);
+      if (hintEl) hintEl.textContent = pack.calHintSaved;
 
       renderWeatherJp();
       renderCalendarEvents();
@@ -2501,9 +2486,6 @@
       }
     }
 
-    /* =====================================================================
-       KEMAS KINI TEKS MENGIKUT BAHASA (KECUALI WEATHER FORECAST)
-       ===================================================================== */
     function renderApiStatusLabel() {
       var pack = getPack();
       var el = document.getElementById('apiStatus');
@@ -2602,9 +2584,6 @@
       applyLanguageUI();
     }
 
-    /* =====================================================================
-       PENGURUSAN LOKASI: CARIAN TAIP TERUS & LOKASI SEMASA
-       ===================================================================== */
     function applyLocationHeader() {
       document.getElementById('locationLabel').textContent = CONFIG.cityName;
       document.title = 'Paparan Meja - ' + CONFIG.cityName;
@@ -2818,8 +2797,9 @@
     }
 
     /* =====================================================================
-       WEATHER FORECAST (KEKAL BAHASA JEPUN: 今日・明日 / 晴れ・曇り・雨)
-       + GRAF COLUMN HUJAN & ANGIN (X: 8am~4pm, Y: 0~Max)
+       WEATHER FORECAST (KEKAL BAHASA JEPUN)
+       - 気温 (℃): Graf Garisan 0〜23時, hanya Max (merah) & Min (biru) dilabel
+       - 降水量 & 風速: Graf Column 0〜23時
        ===================================================================== */
     function normalizeCondJp(condText) {
       var s = condText || '';
@@ -2879,18 +2859,148 @@
         '</div>';
     }
 
-    function renderHourlyColumnChart(containerEl, hourlyList, maxVal, kind) {
+    function renderTempLineChart0to23(containerEl, tempHourlyList, fallbackHigh, fallbackLow) {
+      if (!containerEl) return;
+
+      var list = (tempHourlyList && tempHourlyList.length === 24)
+        ? tempHourlyList
+        : createSampleTempSeries0to23(fallbackHigh, fallbackLow);
+
+      var minVal = Infinity;
+      var maxVal = -Infinity;
+      var maxIdx = 0;
+      var minIdx = 0;
+      var i;
+
+      for (i = 0; i < list.length; i++) {
+        var v = parseFloat(list[i].val);
+        if (isNaN(v)) v = 0;
+        if (v > maxVal) {
+          maxVal = v;
+          maxIdx = i;
+        }
+        if (v < minVal) {
+          minVal = v;
+          minIdx = i;
+        }
+      }
+
+      if (!isFinite(minVal) || !isFinite(maxVal)) {
+        minVal = 0;
+        maxVal = 15;
+      }
+
+      var yMin = Math.floor(minVal) - 1;
+      var yMax = Math.ceil(maxVal) + 1;
+      if (yMax - yMin < 3) {
+        yMax = yMin + 3;
+      }
+      var yMid = Math.round(((yMax + yMin) / 2) * 10) / 10;
+
+      var svgW = 168;
+      var svgH = 46;
+      var padLeft = 6;
+      var padRight = 6;
+      var padTop = 9;
+      var padBottom = 6;
+      var plotW = svgW - padLeft - padRight;
+      var plotH = svgH - padTop - padBottom;
+
+      function getX(idx) {
+        return padLeft + (idx / 23) * plotW;
+      }
+
+      function getY(val) {
+        var ratio = (val - yMin) / (yMax - yMin);
+        if (ratio < 0) ratio = 0;
+        if (ratio > 1) ratio = 1;
+        return padTop + (1 - ratio) * plotH;
+      }
+
+      var polyPoints = [];
+      for (i = 0; i < list.length; i++) {
+        var valNum = parseFloat(list[i].val);
+        if (isNaN(valNum)) valNum = yMin;
+        polyPoints.push(getX(i).toFixed(1) + ',' + getY(valNum).toFixed(1));
+      }
+
+      var maxX = getX(maxIdx);
+      var maxY = getY(parseFloat(list[maxIdx].val));
+      var minX = getX(minIdx);
+      var minY = getY(parseFloat(list[minIdx].val));
+
+      var maxLabelText = Math.round(parseFloat(list[maxIdx].val)) + '℃';
+      var minLabelText = Math.round(parseFloat(list[minIdx].val)) + '℃';
+
+      /* Elak label terkeluar dari tepi kiri/kanan SVG */
+      var maxTextX = maxX;
+      var maxAnchor = 'middle';
+      if (maxX < 22) {
+        maxTextX = padLeft;
+        maxAnchor = 'start';
+      } else if (maxX > svgW - 22) {
+        maxTextX = svgW - padRight;
+        maxAnchor = 'end';
+      }
+      var maxTextY = maxY - 3;
+      if (maxTextY < 7) maxTextY = 7;
+
+      var minTextX = minX;
+      var minAnchor = 'middle';
+      if (minX < 22) {
+        minTextX = padLeft;
+        minAnchor = 'start';
+      } else if (minX > svgW - 22) {
+        minTextX = svgW - padRight;
+        minAnchor = 'end';
+      }
+      var minTextY = minY + 8;
+      if (minTextY > svgH - 1) minTextY = svgH - 1;
+
+      var midLineY = (svgH * 0.5).toFixed(1);
+
+      var svgHtml = '<svg class="tchart-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" preserveAspectRatio="none" aria-hidden="true">' +
+        '<line x1="0" y1="' + midLineY + '" x2="' + svgW + '" y2="' + midLineY + '" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>' +
+        '<polyline fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" points="' + polyPoints.join(' ') + '"/>' +
+        '<circle cx="' + maxX.toFixed(1) + '" cy="' + maxY.toFixed(1) + '" r="2.6" fill="#ef4444" stroke="#ffffff" stroke-width="0.7"/>' +
+        '<circle cx="' + minX.toFixed(1) + '" cy="' + minY.toFixed(1) + '" r="2.6" fill="#3b82f6" stroke="#ffffff" stroke-width="0.7"/>' +
+        '<text x="' + maxTextX.toFixed(1) + '" y="' + maxTextY.toFixed(1) + '" text-anchor="' + maxAnchor + '" fill="#f87171" font-size="8.5" font-weight="800">' + escapeHtmlText(maxLabelText) + '</text>' +
+        '<text x="' + minTextX.toFixed(1) + '" y="' + minTextY.toFixed(1) + '" text-anchor="' + minAnchor + '" fill="#60a5fa" font-size="8.5" font-weight="800">' + escapeHtmlText(minLabelText) + '</text>' +
+        '</svg>';
+
+      var xLabelsHtml = '';
+      for (i = 0; i < 24; i++) {
+        var tickText = (i % 4 === 0) ? String(i) : '';
+        xLabelsHtml += '<span class="vchart-x-tick">' + tickText + '</span>';
+      }
+
+      containerEl.innerHTML = '<div class="tchart-wrap">' +
+        '<div class="tchart-body">' +
+          '<div class="tchart-y-axis">' +
+            '<span>' + escapeHtmlText(String(yMax)) + '</span>' +
+            '<span>' + escapeHtmlText(String(yMid)) + '</span>' +
+            '<span>' + escapeHtmlText(String(yMin)) + '</span>' +
+          '</div>' +
+          '<div class="tchart-plot-box">' + svgHtml + '</div>' +
+        '</div>' +
+        '<div class="vchart-x-axis-row">' +
+          '<span class="tchart-x-spacer"></span>' +
+          '<div class="vchart-x-labels">' + xLabelsHtml + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderHourlyColumnChart0to23(containerEl, hourlyList, maxVal, kind) {
       if (!containerEl) return;
       var maxNum = parseFloat(maxVal);
       if (isNaN(maxNum) || maxNum <= 0) maxNum = 6;
       var midNum = maxNum / 2;
 
       var isWind = (kind === 'wind');
-      var valClass = isWind ? 'vchart-col-val wind-val' : 'vchart-col-val rain-val';
       var baseBarClass = isWind ? 'vchart-col-bar wind-bar' : 'vchart-col-bar rain-bar';
       var overBarClass = isWind ? 'vchart-col-bar wind-strong' : 'vchart-col-bar rain-heavy';
 
-      var list = (hourlyList && hourlyList.length > 0) ? hourlyList : createZeroSeriesHourly();
+      var list = (hourlyList && hourlyList.length === 24) ? hourlyList : createZeroSeries0to23();
       var barsHtml = '';
       var xLabelsHtml = '';
       var i;
@@ -2904,19 +3014,16 @@
 
         var pct = (roundedVal / maxNum) * 100;
         if (pct > 100) pct = 100;
-        if (roundedVal > 0 && pct < 6) pct = 6;
+        if (roundedVal > 0 && pct < 8) pct = 8;
 
         var barClass = roundedVal > maxNum ? overBarClass : baseBarClass;
-        var valHtml = roundedVal > 0
-          ? '<span class="' + valClass + '">' + roundedVal.toFixed(1) + '</span>'
-          : '';
         var barHtml = roundedVal > 0
           ? '<div class="' + barClass + '" style="height:' + pct + '%;"></div>'
           : '';
 
-        barsHtml += '<div class="vchart-col-slot">' + valHtml + barHtml + '</div>';
+        barsHtml += '<div class="vchart-col-slot">' + barHtml + '</div>';
 
-        var tickText = (hr % 2 === 0) ? String(hr) : '';
+        var tickText = (hr % 4 === 0) ? String(hr) : '';
         xLabelsHtml += '<span class="vchart-x-tick">' + tickText + '</span>';
       }
 
@@ -2949,36 +3056,44 @@
       updateWeatherRowHeaderLabels();
       document.getElementById('thToday').textContent = formatJpDayHeader('今日', now);
       document.getElementById('thTomorrow').textContent = formatJpDayHeader('明日', tomorrow);
-      document.getElementById('weatherStatusJp').textContent = weatherDataJp.sourceLabel || '8〜16時 降水量・風速';
+      document.getElementById('weatherStatusJp').textContent = weatherDataJp.sourceLabel || '0〜23時 気温・降水量・風速';
 
       renderWeatherCell(document.getElementById('cellTodayWeather'), weatherDataJp.today.cond);
       renderWeatherCell(document.getElementById('cellTomorrowWeather'), weatherDataJp.tomorrow.cond);
 
-      document.getElementById('wTodayHigh').textContent = Math.round(weatherDataJp.today.high) + '℃';
-      document.getElementById('wTodayLow').textContent = Math.round(weatherDataJp.today.low) + '℃';
-      document.getElementById('wTomorrowHigh').textContent = Math.round(weatherDataJp.tomorrow.high) + '℃';
-      document.getElementById('wTomorrowLow').textContent = Math.round(weatherDataJp.tomorrow.low) + '℃';
+      renderTempLineChart0to23(
+        document.getElementById('wTodayTempChart'),
+        weatherDataJp.today.tempHourly,
+        weatherDataJp.today.high,
+        weatherDataJp.today.low
+      );
+      renderTempLineChart0to23(
+        document.getElementById('wTomorrowTempChart'),
+        weatherDataJp.tomorrow.tempHourly,
+        weatherDataJp.tomorrow.high,
+        weatherDataJp.tomorrow.low
+      );
 
-      renderHourlyColumnChart(
+      renderHourlyColumnChart0to23(
         document.getElementById('wTodayRainChart'),
         weatherDataJp.today.rainHourly,
         CONFIG.rainMaxMm,
         'rain'
       );
-      renderHourlyColumnChart(
+      renderHourlyColumnChart0to23(
         document.getElementById('wTomorrowRainChart'),
         weatherDataJp.tomorrow.rainHourly,
         CONFIG.rainMaxMm,
         'rain'
       );
 
-      renderHourlyColumnChart(
+      renderHourlyColumnChart0to23(
         document.getElementById('wTodayWindChart'),
         weatherDataJp.today.windHourly,
         CONFIG.windMaxMs,
         'wind'
       );
-      renderHourlyColumnChart(
+      renderHourlyColumnChart0to23(
         document.getElementById('wTomorrowWindChart'),
         weatherDataJp.tomorrow.windHourly,
         CONFIG.windMaxMs,
@@ -2986,7 +3101,7 @@
       );
     }
 
-    function extractHourly8to16ForDay(hourlyObj, dayDateStr, fieldName, toMs) {
+    function extractHourly0to23ForDay(hourlyObj, dayDateStr, fieldName, toMs) {
       var hourMap = {};
       var i;
       var arr = hourlyObj && hourlyObj[fieldName] ? hourlyObj[fieldName] : null;
@@ -2995,9 +3110,10 @@
           var tStr = hourlyObj.time[i];
           if (tStr && tStr.indexOf(dayDateStr + 'T') === 0) {
             var hr = parseInt(tStr.substring(11, 13), 10);
-            if (hr >= 8 && hr <= 16) {
+            if (hr >= 0 && hr <= 23) {
               var rawNum = parseFloat(arr[i]);
-              if (isNaN(rawNum) || rawNum < 0) rawNum = 0;
+              if (isNaN(rawNum)) rawNum = 0;
+              if (!toMs && rawNum < 0 && fieldName !== 'temperature_2m') rawNum = 0;
               hourMap[hr] = toMs ? (rawNum / 3.6) : rawNum;
             }
           }
@@ -3005,8 +3121,8 @@
       }
 
       var result = [];
-      for (i = 0; i < CHART_HOURS.length; i++) {
-        var h = CHART_HOURS[i];
+      for (i = 0; i < CHART_HOURS_0_TO_23.length; i++) {
+        var h = CHART_HOURS_0_TO_23[i];
         result.push({
           hour: h,
           val: hourMap[h] !== undefined ? hourMap[h] : 0
@@ -3020,7 +3136,7 @@
         '?latitude=' + CONFIG.latitude +
         '&longitude=' + CONFIG.longitude +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum' +
-        '&hourly=precipitation,wind_speed_10m' +
+        '&hourly=temperature_2m,precipitation,wind_speed_10m' +
         '&timezone=auto' +
         '&forecast_days=2';
 
@@ -3045,8 +3161,9 @@
               );
               weatherDataJp.today.high = data.daily.temperature_2m_max[0];
               weatherDataJp.today.low = data.daily.temperature_2m_min[0];
-              weatherDataJp.today.rainHourly = extractHourly8to16ForDay(data.hourly, d0, 'precipitation', false);
-              weatherDataJp.today.windHourly = extractHourly8to16ForDay(data.hourly, d0, 'wind_speed_10m', true);
+              weatherDataJp.today.tempHourly = extractHourly0to23ForDay(data.hourly, d0, 'temperature_2m', false);
+              weatherDataJp.today.rainHourly = extractHourly0to23ForDay(data.hourly, d0, 'precipitation', false);
+              weatherDataJp.today.windHourly = extractHourly0to23ForDay(data.hourly, d0, 'wind_speed_10m', true);
 
               weatherDataJp.tomorrow.cond = mapWeatherCodeToJp(
                 data.daily.weather_code ? data.daily.weather_code[1] : 0,
@@ -3054,10 +3171,11 @@
               );
               weatherDataJp.tomorrow.high = data.daily.temperature_2m_max[1];
               weatherDataJp.tomorrow.low = data.daily.temperature_2m_min[1];
-              weatherDataJp.tomorrow.rainHourly = extractHourly8to16ForDay(data.hourly, d1, 'precipitation', false);
-              weatherDataJp.tomorrow.windHourly = extractHourly8to16ForDay(data.hourly, d1, 'wind_speed_10m', true);
+              weatherDataJp.tomorrow.tempHourly = extractHourly0to23ForDay(data.hourly, d1, 'temperature_2m', false);
+              weatherDataJp.tomorrow.rainHourly = extractHourly0to23ForDay(data.hourly, d1, 'precipitation', false);
+              weatherDataJp.tomorrow.windHourly = extractHourly0to23ForDay(data.hourly, d1, 'wind_speed_10m', true);
 
-              weatherDataJp.sourceLabel = '8〜16時 降水量・風速';
+              weatherDataJp.sourceLabel = '0〜23時 気温・降水量・風速';
               renderWeatherJp();
               return;
             }
@@ -3081,9 +3199,6 @@
       }
     }
 
-    /* =====================================================================
-       LOGIK AZAN PENUH GAYA MAKKAH
-       ===================================================================== */
     function updateAudioBtnUI() {
       var pack = getPack();
       var btn = document.getElementById('unlockAudioBtn');
@@ -3213,9 +3328,6 @@
       }
     }
 
-    /* =====================================================================
-       JAM, MOD MALAP & KIRAAN DETIK SOLAT SETERUSNYA / AKTIF
-       ===================================================================== */
     function applyDimMode(now) {
       var shouldDim = false;
       if (dimMode === 'manual') {
@@ -3331,9 +3443,6 @@
       document.getElementById('nextPrayerCountdown').textContent = formatDuration(diffSeconds);
     }
 
-    /* =====================================================================
-       PAPARAN JADUAL WAKTU SOLAT & TARIKH HIJRAH
-       ===================================================================== */
     function renderTimings(timings) {
       var i;
       for (i = 0; i < PRAYER_KEYS.length; i++) {
@@ -3369,9 +3478,6 @@
       }
     }
 
-    /* =====================================================================
-       AMBIL DATA WAKTU SOLAT DARI ALADHAN API (XHR ES5)
-       ===================================================================== */
     function fetchPrayerTimes(isManualRefresh) {
       var now = new Date();
       var dateStr = padZero(now.getDate()) + '-' + padZero(now.getMonth() + 1) + '-' + now.getFullYear();
@@ -3431,9 +3537,6 @@
       }
     }
 
-    /* =====================================================================
-       SLIDESHOW LATAR BELAKANG (MASJID ONLINE / ALBUM PHOTOS iPAD)
-       ===================================================================== */
     function rebuildActiveSlideList() {
       if (bgMode === 'album' && ipadAlbumUrls && ipadAlbumUrls.length > 0) {
         activeSlideList = ipadAlbumUrls;
@@ -3511,9 +3614,6 @@
       }
     }
 
-    /* =====================================================================
-       TETAPAN & KAWALAN UI
-       ===================================================================== */
     function syncSettingsUI() {
       document.getElementById('btnLangMs').className = (currentLang === 'ms') ? 'lang-btn active-mode' : 'lang-btn';
       document.getElementById('btnLangEn').className = (currentLang === 'en') ? 'lang-btn active-mode' : 'lang-btn';
@@ -3603,37 +3703,21 @@
       document.getElementById('openSettingsBtn').onclick = function () {
         var pack = getPack();
         syncSettingsUI();
-        if (searchInput) {
-          searchInput.value = '';
-        }
-        if (calUrlInput) {
-          calUrlInput.value = CONFIG.calendarWebAppUrl || '';
-        }
-        if (calLimitSelect) {
-          calLimitSelect.value = String(clampCalendarLimit(CONFIG.calendarLimit));
-        }
-        if (calGapInput) {
-          calGapInput.value = String(clampCalendarGapPx(CONFIG.calendarGapPx));
-        }
-        if (rainScaleSelect) {
-          rainScaleSelect.value = String(normalizeScale2to10(CONFIG.rainMaxMm, DEFAULT_CONFIG.rainMaxMm));
-        }
-        if (windScaleSelect) {
-          windScaleSelect.value = String(normalizeScale2to10(CONFIG.windMaxMs, DEFAULT_CONFIG.windMaxMs));
-        }
+        if (searchInput) searchInput.value = '';
+        if (calUrlInput) calUrlInput.value = CONFIG.calendarWebAppUrl || '';
+        if (calLimitSelect) calLimitSelect.value = String(clampCalendarLimit(CONFIG.calendarLimit));
+        if (calGapInput) calGapInput.value = String(clampCalendarGapPx(CONFIG.calendarGapPx));
+        if (rainScaleSelect) rainScaleSelect.value = String(normalizeScale2to10(CONFIG.rainMaxMm, DEFAULT_CONFIG.rainMaxMm));
+        if (windScaleSelect) windScaleSelect.value = String(normalizeScale2to10(CONFIG.windMaxMs, DEFAULT_CONFIG.windMaxMs));
         var calHintEl = document.getElementById('calSettingHint');
-        if (calHintEl) {
-          calHintEl.textContent = pack.calHintDefault;
-        }
+        if (calHintEl) calHintEl.textContent = pack.calHintDefault;
         var listEl = document.getElementById('locSearchResults');
         if (listEl) {
           listEl.style.display = 'none';
           listEl.innerHTML = '';
         }
         var hintEl = document.getElementById('locSearchHint');
-        if (hintEl) {
-          hintEl.textContent = pack.locHintActivePrefix + CONFIG.cityName;
-        }
+        if (hintEl) hintEl.textContent = pack.locHintActivePrefix + CONFIG.cityName;
         modal.className = 'modal-backdrop open';
       };
 
@@ -3652,17 +3736,9 @@
         }
       };
 
-      document.getElementById('btnLangMs').onclick = function () {
-        setLanguage('ms');
-      };
-
-      document.getElementById('btnLangEn').onclick = function () {
-        setLanguage('en');
-      };
-
-      document.getElementById('btnLangJa').onclick = function () {
-        setLanguage('ja');
-      };
+      document.getElementById('btnLangMs').onclick = function () { setLanguage('ms'); };
+      document.getElementById('btnLangEn').onclick = function () { setLanguage('en'); };
+      document.getElementById('btnLangJa').onclick = function () { setLanguage('ja'); };
 
       if (searchInput) {
         searchInput.onkeyup = function () {
@@ -3685,9 +3761,7 @@
       };
 
       document.getElementById('btnBgIpadAlbum').onclick = function () {
-        if (albumInput) {
-          albumInput.click();
-        }
+        if (albumInput) albumInput.click();
       };
 
       if (albumInput) {
@@ -3697,39 +3771,22 @@
         };
       }
 
-      document.getElementById('btnAzanEnabled').onclick = function () {
-        setAzanEnabled(true);
-      };
-
-      document.getElementById('btnAzanDisabled').onclick = function () {
-        setAzanEnabled(false);
-      };
-
+      document.getElementById('btnAzanEnabled').onclick = function () { setAzanEnabled(true); };
+      document.getElementById('btnAzanDisabled').onclick = function () { setAzanEnabled(false); };
       document.getElementById('btnTestAzan').onclick = function () {
         modal.className = 'modal-backdrop';
         playMakkahAzan('Dhuhr', true);
       };
 
-      document.getElementById('btnDimNormal').onclick = function () {
-        setDimMode('normal');
-      };
-
-      document.getElementById('btnDimAuto').onclick = function () {
-        setDimMode('auto');
-      };
-
-      document.getElementById('btnDimManual').onclick = function () {
-        setDimMode('manual');
-      };
+      document.getElementById('btnDimNormal').onclick = function () { setDimMode('normal'); };
+      document.getElementById('btnDimAuto').onclick = function () { setDimMode('auto'); };
+      document.getElementById('btnDimManual').onclick = function () { setDimMode('manual'); };
 
       window.onresize = function () {
         fitCalendarEventsToSpace();
       };
     }
 
-    /* =====================================================================
-       INISIALISASI
-       ===================================================================== */
     function initKiosk() {
       var savedLang = loadPref('kiosk_lang', 'ms');
       if (savedLang === 'ms' || savedLang === 'en' || savedLang === 'ja') {
